@@ -9,6 +9,8 @@ import shlex
 import struct
 import subprocess
 import threading
+import shutil
+import tempfile
 
 import numpy as np
 
@@ -51,6 +53,33 @@ def verify(path, fixtures, case, key, mode):
     if (matrix>0)!=(mode!='scalar'): raise ValueError(f"unexpected committed matrix instruction count {matrix}")
     return {'seeds':rows,'committed_matrix_instructions':matrix}
 
+def simulate(gem5,config,cfg,elf,d,timeout=1200):
+    # Filename lengths in the semihosted argv affect the guest stack address.
+    # Give every variant equal-length guest arguments, independent of --out.
+    with tempfile.TemporaryDirectory(prefix="tl-ame-") as tmp:
+        stage = Path(tmp).resolve()
+        image = stage/"program.elf"
+        output = stage/"guest.bin"
+        image.symlink_to(elf.resolve())
+        cmd = [gem5.resolve(), "-d", d/"m5", config.resolve(), *cfg,
+               "--cmd="+shlex.join([str(image), str(output)])]
+        with (d/"gem5.log").open("w") as log, subprocess.Popen(
+                cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) as sim:
+            watchdog = threading.Timer(timeout, sim.kill)
+            watchdog.start()
+            try:
+                for line in sim.stdout:
+                    log.write(line)
+                    if "badaddr_responder accessed" in line or log.tell() > 4_000_000:
+                        sim.kill()
+                        raise ValueError("unexpected simulator memory access or excessive logging: "+line.strip())
+                if sim.wait() != 0:
+                    raise ValueError(f"gem5 exited with {sim.returncode}")
+            finally:
+                watchdog.cancel()
+        shutil.move(output, d/"guest.bin")
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('guests','fixtures','gem5','config','out'):
@@ -75,21 +104,7 @@ def main():
         if digest(elf)!=cases[key]['variants'][mode]: raise ValueError("changed ELF")
         row={'key':key,'mode':mode,'repeat':repeat}
         try:
-            cmd=[args.gem5.resolve(),'-d',d/'m5',args.config.resolve(),*cfg,
-                 '--cmd='+shlex.join([str(elf),str(d/'guest.bin')])]
-            with (d/'gem5.log').open('w') as log, subprocess.Popen(
-                    cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True) as sim:
-                watchdog=threading.Timer(1200,sim.kill)
-                watchdog.start()
-                try:
-                    for line in sim.stdout:
-                        log.write(line)
-                        if 'badaddr_responder accessed' in line or log.tell()>4_000_000:
-                            sim.kill()
-                            raise ValueError('unexpected simulator memory access or excessive logging: '+line.strip())
-                    if sim.wait()!=0: raise ValueError(f'gem5 exited with {sim.returncode}')
-                finally:
-                    watchdog.cancel()
+            simulate(args.gem5,args.config,cfg,elf,d)
             row.update(verify(d,args.fixtures,cases[key],key,mode),status='ok')
         except (ValueError, OSError, subprocess.SubprocessError, struct.error) as e:
             row.update(status='failed',error=str(e))

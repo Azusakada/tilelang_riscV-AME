@@ -75,20 +75,7 @@ def make_driver(path, fixtures, symbol, matrix):
     (path/"inputs.s").write_text('\n'.join(asm)+'\n')
     return [f["seed"] for f in entries]
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    for n in ('survey','fixtures','mlir','llvm','lld','plugin','gem5-src','out'):
-        p.add_argument('--'+n,type=Path,required=True)
-    p.add_argument('--dylib-dirs')
-    p.add_argument('--semihost-object',type=Path,help='prebuilt runtime.o from the AME_gem5 reference build')
-    args=p.parse_args()
-    out=args.out.resolve()
-    out.mkdir(exist_ok=False,parents=True)
-    common=args.gem5_src.resolve()/'example/common'
-    llvm=args.llvm.resolve()/'bin'
-    mlir=args.mlir.resolve()/'bin'
-    env=dict(os.environ)
-    if args.dylib_dirs: env["DYLD_LIBRARY_PATH"]=args.dylib_dirs
+def compiler_tools(llvm, common, env):
     def run(*cmd, **kwargs): return subprocess.run(cmd,check=True,env=env,**kwargs)
     flags=['--target=riscv64-unknown-elf','-march=rv64gc_zfh','-mabi=lp64d','-O2',
            '-ffreestanding','-mcmodel=medany','-ffp-contract=off','-fno-vectorize','-fno-slp-vectorize',
@@ -105,6 +92,23 @@ def main():
         run('clang','-E','-P','-x','assembler-with-cpp',src,'-o',asm)
         run(llvm/'llvm-mc','-triple=riscv64-unknown-elf','-mattr=+m,+a,+f,+d,+c,+zfh',
             '-target-abi=lp64d','-filetype=obj',asm,'-o',obj)
+    return run,object_from_ir,c_object,assemble
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    for n in ('survey','fixtures','mlir','llvm','lld','plugin','gem5-src','out'):
+        p.add_argument('--'+n,type=Path,required=True)
+    p.add_argument('--dylib-dirs')
+    p.add_argument('--semihost-object',type=Path,help='prebuilt runtime.o from the AME_gem5 reference build')
+    args=p.parse_args()
+    out=args.out.resolve()
+    out.mkdir(exist_ok=False,parents=True)
+    common=args.gem5_src.resolve()/'example/common'
+    llvm=args.llvm.resolve()/'bin'
+    mlir=args.mlir.resolve()/'bin'
+    env=dict(os.environ)
+    if args.dylib_dirs: env["DYLD_LIBRARY_PATH"]=args.dylib_dirs
+    run,object_from_ir,c_object,assemble=compiler_tools(llvm,common,env)
     assemble(common/'crt0.S',out/'crt.o')
     assemble(HERE/'tiles.S',out/'tiles.o')
     if args.semihost_object:

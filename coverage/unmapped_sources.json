@@ -1,0 +1,160 @@
+{
+  "meaning": "Source-level search in TileOPs upstream tests for local RISC-V inventory entries without test references. A match is a lead, not an execution.",
+  "revision": "67250e8172fa4a97c3ab7cb5b6c269169f12299b",
+  "entries": [
+    {
+      "name": "MLAPagedFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": [
+        "tests/test_roofline_oracle.py",
+        "tests/test_spec_reference.py"
+      ]
+    },
+    {
+      "name": "MLAVarlenFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": "3rdparty/TileOPs/src/tileops/ops/attention/mla.py",
+      "kernel_classes": [
+        "MLAVarlenPrefillFwdKernel",
+        "MLAVarlenPrefillWSFwdKernel"
+      ],
+      "upstream_test_source_references": [
+        "tests/ops/test_mla_varlen.py",
+        "tests/test_roofline_oracle.py",
+        "tests/test_spec_reference.py"
+      ]
+    },
+    {
+      "name": "MLAKVCacheWriteFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": [
+        "tests/test_roofline_oracle.py",
+        "tests/test_spec_reference.py"
+      ]
+    },
+    {
+      "name": "MergeAttentionStatesFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": [
+        "tests/test_spec_reference.py"
+      ]
+    },
+    {
+      "name": "DSAPagedFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": [
+        "tests/test_roofline_oracle.py",
+        "tests/test_spec_reference.py"
+      ]
+    },
+    {
+      "name": "GemmINT8W8A8FwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": [
+        "tests/test_signature_codegen.py"
+      ]
+    },
+    {
+      "name": "GemmW4A8FwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": []
+    },
+    {
+      "name": "CausalConv1dFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": []
+    },
+    {
+      "name": "CausalConv1dUpdateFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": []
+    },
+    {
+      "name": "SelectiveScanFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": []
+    },
+    {
+      "name": "MoEGroupedGemmFP8FwdOp",
+      "manifest_status": "implemented",
+      "op_source": "3rdparty/TileOPs/src/tileops/ops/moe/moe_grouped_gemm_fp8.py",
+      "kernel_classes": [
+        "MoEGroupedGemmFP8Kernel"
+      ],
+      "upstream_test_source_references": [
+        "tests/ops/test_moe_compile.py",
+        "tests/ops/test_moe_grouped_gemm_fp8.py",
+        "tests/test_roofline_oracle.py"
+      ]
+    },
+    {
+      "name": "FusedAddRMSNormPerTokenQuantFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": []
+    },
+    {
+      "name": "FusedQKNormRoPEFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": [
+        "tests/test_roofline_oracle.py",
+        "tests/test_spec_reference.py"
+      ]
+    },
+    {
+      "name": "INT8QuantPerTensorFwdOp",
+      "manifest_status": "implemented",
+      "op_source": "3rdparty/TileOPs/src/tileops/ops/quantization/int8_quant_per_tensor.py",
+      "kernel_classes": [
+        "INT8QuantPerTensorFwdKernel"
+      ],
+      "upstream_test_source_references": [
+        "tests/ops/test_compile_boundary.py",
+        "tests/ops/test_quantization.py",
+        "tests/test_spec_reference.py"
+      ]
+    },
+    {
+      "name": "INT4QuantPerGroupFwdOp",
+      "manifest_status": "implemented",
+      "op_source": "3rdparty/TileOPs/src/tileops/ops/quantization/int4_quant_per_group.py",
+      "kernel_classes": [
+        "INT4QuantPerGroupFwdKernel",
+        "INT4QuantPerGroupRowFwdKernel"
+      ],
+      "upstream_test_source_references": [
+        "tests/ops/test_compile_boundary.py",
+        "tests/ops/test_quantization.py",
+        "tests/test_spec_reference.py"
+      ]
+    },
+    {
+      "name": "HadamardTransformFwdOp",
+      "manifest_status": "spec-only",
+      "op_source": null,
+      "kernel_classes": [],
+      "upstream_test_source_references": []
+    }
+  ]
+}

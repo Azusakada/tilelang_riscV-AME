@@ -1,0 +1,28 @@
+--- a/src/target/codegen_riscv.cc
++++ b/src/target/codegen_riscv.cc
+@@ -2654,11 +2654,22 @@
+                                  std::vector<tir::Buffer> *buffers) const {
+     ICHECK(buffers != nullptr);
+     tir::PostOrderVisit(stmt, [&](const ObjectRef &node) {
+-      const auto *store = node.as<tir::BufferStoreNode>();
+-      if (store == nullptr || !tl::IsSharedBuffer(store->buffer)) {
++      if (const auto *store = node.as<tir::BufferStoreNode>()) {
++        if (tl::IsSharedBuffer(store->buffer)) {
++          AppendUniqueBuffer(store->buffer, buffers);
++        }
+         return;
+       }
+-      AppendUniqueBuffer(store->buffer, buffers);
++      // LowerTileAsyncCopy writes the destination region synchronously. Make
++      // that write visible to the same cross-lane dependence check as a store.
++      const auto *call = node.as<tir::CallNode>();
++      const auto *op = call ? call->op.as<OpNode>() : nullptr;
++      if (op != nullptr && op->name == "tl.tileop.async_copy") {
++        tir::Buffer dst = tl::NormalizeToBufferRegion(call->args[1])->buffer;
++        if (tl::IsSharedBuffer(dst)) {
++          AppendUniqueBuffer(dst, buffers);
++        }
++      }
+     });
+   }
+ 

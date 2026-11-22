@@ -1,0 +1,4177 @@
+{
+  "source_revision": "2204c7ec7925fea43688e448531517c5ea6ad5bb",
+  "host": "macOS arm64, TileLang 0.1.8 with pinned frontend bindings and RISC-V code generator, MLIR/LLVM 20.1.8; native host execution",
+  "source_schedule": "Quantization uses the original sm_90 vector-width decision at IR construction; target remains riscv. The two schedule-sensitive tests also passed the sm_100 vector-width choice.",
+  "suite": {
+    "tests": 499,
+    "outcomes": {
+      "upstream_numeric_pass": 496,
+      "upstream_expected_rejection_pass": 3
+    },
+    "numerical_calls": 662,
+    "unique_executed_tir": 503,
+    "unique_executed_tir_with_ame_pattern": 40,
+    "upstream_cases_with_ame_pattern": 38,
+    "isolated_call_trace": "TileOps/test_deltanet_h_recurrence.py::test_deltanet_h_recurrence_float32_runtime_compare",
+    "full_batch_process_errors": []
+  },
+  "boundary": {
+    "controls_and_nine": {
+      "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[ReluFwdKernel-<lambda>-relu-1e-06-1e-06]": {
+        "final_tir": "72a2ad1fca9860c4bb2c0c90df815e3b9124a6d8f05fe4d262ada3c30a7ecdc4",
+        "first_mlir": "19f0fb8218ae88d3d7fdb47d80a6f7ded3fa4810141bc790ccd1767b18a3dc86",
+        "inputs": {
+          "7": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "101": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          }
+        }
+      },
+      "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SiluFwdKernel-<lambda>-<lambda>-1e-05-1e-05]": {
+        "final_tir": "3b83c9a9c069dbd6e213a735647f9ebf6fadab8b75012b587ebb45d82d42b453",
+        "first_mlir": "72f4ab7c085488ddce55a122dc0ddad7463790c343aafa9e32ee7a5a37ccf1bc",
+        "inputs": {
+          "7": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "101": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          }
+        }
+      },
+      "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[NegFwdKernel-<lambda>-neg-1e-06-1e-06]": {
+        "final_tir": "b12afe454a2b2aec274e4d1ed80e450d87eb7de5ca7da05afb492baa74f131aa",
+        "first_mlir": "df9988bf789c3e2b2b0d5ed13de2210745bf068186bccab8c21874aa27950f38",
+        "inputs": {
+          "7": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "101": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          }
+        }
+      },
+      "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[AddFwdKernel-add-1e-06-1e-06]": {
+        "final_tir": "fab518dbcd69387347fc7ee5971c93e7a790f0b78892e0ec890949f41309a26c",
+        "first_mlir": "7dd010290ac382e53e3fe332de4eee3a561edf2e4288bae03da504052fe1b49e",
+        "inputs": {
+          "7": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "101": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          }
+        }
+      },
+      "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[SubFwdKernel-sub-1e-06-1e-06]": {
+        "final_tir": "0143e0ae3d011c3091328a737a83fdba84396238d928c9bb7e06e8878e147f2d",
+        "first_mlir": "8e0b528b9edbffbb7771253eed32bfaf5d123b03728689112e53b72f2b6f9ca6",
+        "inputs": {
+          "7": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null,
+            "injected_outside_tolerance": 256
+          },
+          "29": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null,
+            "injected_outside_tolerance": 256
+          },
+          "101": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null,
+            "injected_outside_tolerance": 256
+          }
+        }
+      },
+      "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[MulFwdKernel-mul-1e-06-1e-06]": {
+        "final_tir": "2ff51ceb7dfb41f5a87705327f3333b5f8ef58353d981d6f83eb895884007214",
+        "first_mlir": "e2bd12345c64985e96e43b6121a24a892045ed34fda4af19487d732a2dae44c9",
+        "inputs": {
+          "7": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "101": {
+            "output_elements": 256,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          }
+        }
+      },
+      "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype0-False-False]": {
+        "final_tir": "7507a729e9af0eab85ce91d01e3db1bf9496e21a3e2565fce0ac938f70d1fc25",
+        "first_mlir": "291fc6b1210fa8a97e627b28f7cea5bc1637c6f592fe6b11cdd1c1c478ca2ab7",
+        "inputs": {
+          "7": {
+            "output_elements": 35,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null,
+            "injected_outside_tolerance": 35
+          },
+          "29": {
+            "output_elements": 35,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null,
+            "injected_outside_tolerance": 35
+          },
+          "101": {
+            "output_elements": 35,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null,
+            "injected_outside_tolerance": 35
+          }
+        }
+      },
+      "TileOps/test_norm.py::test_rms_norm_float32_runtime_compare": {
+        "final_tir": "5a450bbd91b5de3e257a219164e68c0759ac00f25ec1cbbd44d9e80495def25f",
+        "first_mlir": "b29ac475937c3fca267b1fb7a3b776627787361ffb3dbf971826546d39b03c27",
+        "inputs": {
+          "7": {
+            "output_elements": 514,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 514,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "101": {
+            "output_elements": 514,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          }
+        }
+      },
+      "TileKernels/test_engram_fused_weight_kernel.py::test_engram_fused_weight_kernel_runtime_compare": {
+        "final_tir": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+        "first_mlir": "a93c136391fc5edbf7b8a3d3dab15c58e69523a1b60eb7c83a0219f21f1208ef",
+        "inputs": {
+          "7": {
+            "output_elements": 1024,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 1024,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "101": {
+            "output_elements": 1024,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          }
+        }
+      }
+    },
+    "original_gate": {
+      "TileKernels/test_engram_gate_kernel.py::test_engram_gate_kernel_runtime_compare": {
+        "final_tir": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+        "first_mlir": "ddd3ee7ba0890ed397ed1beb554a939991ddc74f2b139826f62cefd0e3d8c28d",
+        "inputs": {
+          "7": {
+            "output_elements": 2064,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 4128,
+            "mlir_vs_tir_outside_tolerance": 2466,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": {
+              "output": 0,
+              "index": [
+                0,
+                0,
+                8
+              ],
+              "observed": -0.47265625,
+              "reference": -0.208984375
+            }
+          },
+          "101": {
+            "output_elements": 6192,
+            "mlir_vs_tir_outside_tolerance": 4634,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": {
+              "output": 0,
+              "index": [
+                0,
+                0,
+                8
+              ],
+              "observed": 0.65234375,
+              "reference": 1.265625
+            }
+          }
+        }
+      }
+    },
+    "fixed_gate": {
+      "TileKernels/test_engram_gate_kernel.py::test_engram_gate_kernel_runtime_compare": {
+        "final_tir": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+        "first_mlir": "456db1d37123b4d37ed2178e8a0799a41decc4d0ada404a6389e1fc0bbb8bcb8",
+        "inputs": {
+          "7": {
+            "output_elements": 2064,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "29": {
+            "output_elements": 4128,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          },
+          "101": {
+            "output_elements": 6192,
+            "mlir_vs_tir_outside_tolerance": 0,
+            "tir_vs_torch_outside_tolerance": 0,
+            "first_mlir_vs_tir_difference": null
+          }
+        }
+      }
+    }
+  },
+  "boundary_archive_sha256": "3454cdba22a824edcc1a0b9cbce725e9781e2932f1b25eebec9a9e88d57e3874",
+  "selector_source_sha256": "c6bbf38d5f7bd0f1ac32ff9843b65a613f1a2de64b81858bc9f188852cf73141",
+  "hits": {
+    "01ad23a84a38175dfd07105a7b4de2a940fdea4927db119210ed67102c664888": {
+      "tl_ame_add": 1
+    },
+    "0d8488cd78f70e9c1bc66083dac0b5e01fc60d53f5630d986217457261ff30dd": {
+      "tl_ame_matmul_f16": 1
+    },
+    "0dec153a3e1dcef8799d42ea46d94a8517a59dd4a73a129eec8a1e8080aa0e7f": {
+      "tl_ame_matmul_f16": 16
+    },
+    "0fbbdd22b1b772ad4ae3f46d4cdee3ded3605129623a6bd296cf31e08fac1bbf": {
+      "tl_ame_matmul_f16": 1
+    },
+    "198549c4794b23e6940f3c963ecf23ac1535d64d3bde5de975823761732940d8": {
+      "tl_ame_matmul_f16": 1
+    },
+    "1c2024c9b581471d839738f336eb837a1a6a9ff0c54cefe6af671aaf897f86b6": {
+      "tl_ame_add": 1
+    },
+    "28ce269eef336b35ef87a94a609b70d7e97bac317d343b0dac17dc1379619213": {
+      "tl_ame_matmul_f16": 1
+    },
+    "2c208e72ae3b59d1d7e00ad4da3f82d7b2e0bdef1f053121ce4de80714765c3e": {
+      "tl_ame_matmul_f16": 2
+    },
+    "3374055f0405e764ca4249643dc7dc419423c468f049d89ea8d9cde65c42c7d1": {
+      "tl_ame_add": 1
+    },
+    "3e8de425874388dc3f776c70c400f0890030c1cf0252b3041ac9a9c14616eade": {
+      "tl_ame_neg": 1
+    },
+    "3edee6465c4f61dd5dbb9ebb23d0223d1cd6ee726456d48d41de80d7810e1452": {
+      "tl_ame_matmul_f16": 1
+    },
+    "4e60d681cafad110deba33a5be85b358eeaadf379cdc6a9a9a68b35e1ca28d44": {
+      "tl_ame_matmul_f16": 1
+    },
+    "555405ac5bda2a2cdd3306fc1fea704c83f93ca19ab1248ae0c4daa76ca69241": {
+      "tl_ame_matmul_f16": 2
+    },
+    "689071eab462b2748a23d91e638f8458739fcc849b63f8508075a3c04ffb0b00": {
+      "tl_ame_matmul_f16": 2
+    },
+    "7922d046b05aaeae8bd9a648a06cb39f2ff3856edc5b725db581087602c3f6d1": {
+      "tl_ame_matmul_f16": 3
+    },
+    "7deafbb64548bda0dc74f37821a6a0100ca07bb7c5174149f3227755f7a4526e": {
+      "tl_ame_matmul_f16": 1
+    },
+    "7e39a08754abf26c29896f5ce36553d1218d24564b602883405bfcfb00bffb39": {
+      "tl_ame_sub": 1
+    },
+    "7ea097500d634f76160377414ec8f8d6f79d54bc51661d3d805ecb5a871db121": {
+      "tl_ame_matmul_f16": 3
+    },
+    "8611cbbf9ebcf027ef3bffbe4407cbc2709f04f4b818501b8b7f04ec850827bb": {
+      "tl_ame_matmul_f16": 1
+    },
+    "8efd00f650a4f874220b5bde56fb2df84d6510485a032ab79760652eae472326": {
+      "tl_ame_matmul_f16": 1
+    },
+    "8f4a9d2157115dab2b863582070040dddedfe8d0442d39e2ee5f1929f6507e3d": {
+      "tl_ame_add": 2,
+      "tl_ame_sub": 1
+    },
+    "9457b3c2c78a352938d4b2ee0cc16f4d6bdcdabd9f2370b5961977e2089b89ab": {
+      "tl_ame_matmul_f16": 1
+    },
+    "a2aeb8c92eefc623cb73032d3bd80a58fdd47a2c6cb6ea24380d46c10a1b2a65": {
+      "tl_ame_sub": 1
+    },
+    "a2c94cd1d5ca29a36839fb1707b2ddb53619f74a5358d90ec75d0a80ac488f2c": {
+      "tl_ame_matmul_f16": 2
+    },
+    "b12677cf11b4eb26ae66d50d3918107d93140a44e6fcac9a9cd13e35f097021f": {
+      "tl_ame_matmul_f16": 3
+    },
+    "b45fbdca0d27c04052b6ca765bf4452a37d809b75c45d12ee0dd82ff1305a817": {
+      "tl_ame_mul": 1
+    },
+    "b759cb27dc3e78b8139e561b1f7b74cff9d50a8a2f5612d00cde3046faee0a58": {
+      "tl_ame_sub": 1
+    },
+    "ba4b07b50579e47ffdde268f279f234d93597b6332d01632c1d2e238de5d8d07": {
+      "tl_ame_matmul_f16": 1
+    },
+    "ba5adaa34c46b040528b67a554b70e3799d0013f06c1c681d2f435c41fb460a3": {
+      "tl_ame_matmul_f16": 2
+    },
+    "c21e633505e9b22d60e197d8509395a11ea604ff9ddafbf2c176eb1b806b8dbf": {
+      "tl_ame_matmul_f16": 1
+    },
+    "c6eb9f0370a696fd13b4b76fa95c3f920627b23f7f1379caf7347eb02909f08f": {
+      "tl_ame_matmul_f16": 2
+    },
+    "cb406f3d1e7667a066611ed3898d8a43df90f8337ce296bde055140a76a12e5c": {
+      "tl_ame_matmul_f16": 1
+    },
+    "ccef7e767556de92e65a643b36ca3ff9460560fe2af73a196fac49d51bb4deb8": {
+      "tl_ame_sub": 2
+    },
+    "ce33f0222fe85b0ac9942bf803ccd49bea9b31ee0494e38343268137e6b4e0aa": {
+      "tl_ame_matmul_f16": 16
+    },
+    "d3557958d8869d2c7c669a905ab65c89afc53da994d784cdeb2ab821123ca9aa": {
+      "tl_ame_matmul_f16": 1
+    },
+    "d38a370a65101a839ff72d268aed8e6066e6d3a9e14d216733a5eece6f632978": {
+      "tl_ame_mul": 1
+    },
+    "d4d0c0d4c24e90be3d0b25ce9ff80fb0245739357f96eebff341ecc1054275d7": {
+      "tl_ame_matmul_f16": 3
+    },
+    "efa4cc11cc7f1001546713e3b3efb542e204932d3d15cf51657f2f23838c494a": {
+      "tl_ame_add": 2,
+      "tl_ame_sub": 1
+    },
+    "f2427b9ae9e619fbdc317e3a1a0c7b18da5487f41e98c3185d4b10d350875423": {
+      "tl_ame_add": 1
+    },
+    "fb7086cf477a5ce1546bcd81ce41e9444d9db733bee48ee350a4ebd124c58fb8": {
+      "tl_ame_matmul_f16": 1
+    }
+  },
+  "cases": {
+    "TileOps/test_ada_layer_norm_zero.py::test_ada_layer_norm_zero_runtime_compare[19-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fe798167b65feebd87eb1a70b978b95e9961207410f5a3e348c284e73b405a57"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ada_layer_norm_zero.py::test_ada_layer_norm_zero_runtime_compare[19-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7410d0df4648df815505b985095e196e2ba44e469a93c5d3963d05e7ae3dd8c0"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ada_layer_norm_zero.py::test_ada_layer_norm_zero_runtime_compare[19-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "07e0a4adde46fbbb5e78fe1262c8375037d9eef05fb67eff325565bf0ef31016"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ada_layer_norm_zero.py::test_ada_layer_norm_zero_runtime_compare[256-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f78aeb3a514023875e3299f97a54e7694040b0bc70a87cd17075b234c11d7bd9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ada_layer_norm_zero.py::test_ada_layer_norm_zero_runtime_compare[256-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "70479c5e2cd150189825d15fbe61ff00efcb10082348a84a3e33cd6526d3b827"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ada_layer_norm_zero.py::test_ada_layer_norm_zero_runtime_compare[256-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0acdde19bec11d1908de64ea202e648df60927990634863b2f08271e7955dae2"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_bmm.py::test_bmm_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "99809a3a4711ed33ef4ff279a3cbe961feb5e442ab7e5ae5d75215c9cf379d87"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_cb_producer.py::test_cb_producer_float16_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d0cf9afe1f79a7702170b1999a8e4355181806a35e3283dec912b70032c86064"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_chain_speculative_sampling.py::test_chain_speculative_sampling_ragged_runtime_compare[32-1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e4589b00debac187855ec56ecad7a4f3af7759067a90c4cc902a904085d4366c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_chain_speculative_sampling.py::test_chain_speculative_sampling_ragged_runtime_compare[64-2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "bea20b6e54e49034215d0786f2565d8fdd895af68c4c0aa1284b71ec06728622"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv1d_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "dec036b8a22cb3b76a1804579951ed6cc60c71a683752d7efc86d91b2959435f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv1d_bias_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "075940b49363326129b3ebb32ca6c48f51680b4135450f8a01023fe14a759a75"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv1d_pointwise_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "89e69e82289c92d482f2d15eb1c5fb04e7c9ec583d64c0e17a5025e767013829"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_group_conv1d_depthwise_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a084598baf5960588459f62de1ce6efd46b2265412162ecd9653376296ae7e63"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv2d_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f51ba0461b19a033e3f6d60ceb2a5cb4848e6c6ffba1fd2c6c13ce4e7a782091"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv2d_bias_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5cdcb7a24d556d15ca3986a54b7034fa614e1ccd5d212561f42652179602f5cd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv2d_symmetric_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "42281286dd308d86a0e776c035dc17b6f87dab39814f8c101b5a32fca6b79899"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv2d_1x1_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e661b6f4428522613e94507e11a379aed8c61b20e537d8fcac743c756ca6da01"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv3d_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b0c1cbb2e92e9791108d6fee2ea37b12dc8b19e117216e95a66fb6dd6b93d803"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_conv3d_bias_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "58b5a33268020f72dba03d1e06a69c17f49cd5b317f1dc41826a05ca41c3feed"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_group_conv2d_depthwise_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "db5e2a30fdb07c1319995903286a8f956e1c9db4347a28d8c7be98f09ebe932e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_convolution.py::test_group_conv3d_depthwise_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9c0758a98a557d3b3fec0c6025b555364642ab2875a5c3321363e8a8961c4953"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_da_cumsum.py::test_da_cumsum_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "503de22ebfb7b1aba445d61bb35e46baa6d841cc9dd3094792e4f97a81fefb0a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_deltanet_decode_runtime_compare[False-False-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "149d308d8a911beb8a38b4930c3bd97d5a0de58d4e4c1e4e8952db21c5b75362"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_deltanet_decode_runtime_compare[False-False-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1dfd22661760262e6df7417329dd1cdf7144ffd683030cb83920ace7cde9b419"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_deltanet_decode_runtime_compare[False-True-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b99f01ab2a1bd9525815ef322fddfd1bd33ec7cbb1b107c775552b0678ecda40"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_deltanet_decode_runtime_compare[False-True-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "94232318c602a8df9f36bc05db08e7d108e107687ae4e324402b05d7cb5fb061"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_deltanet_decode_runtime_compare[True-False-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3a238810a74b9902538210491eb7a81e912f3acdb649244d95b608048322ba04"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_deltanet_decode_runtime_compare[True-False-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0cd8e5eb2f166187d04b4326c6f15c7d928c0c85c107d6f5332c4d91f97b4f87"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_deltanet_decode_runtime_compare[True-True-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "bfac78ec0667bcb9ada685422a5e216800c0549142475a256526d03cb829d505"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_deltanet_decode_runtime_compare[True-True-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "12ab2d3fc9e7b76f3e7f8c81f4a7afbc55fbfb08ea22555901e3e465076ef72e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_kda_decode_runtime_compare[False-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8ca1bcd3c109f312e0b17ee14a6043b3d3fb0dfaa8ec078b552f88399edc2c5d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_kda_decode_runtime_compare[False-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "164ddeaf9140bc19a963b319a7fc2a8b8739a458160af4008579b972c9b5f30f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_kda_decode_runtime_compare[True-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4e2ff0a505edb2bd6735fb889e0ab26cb0eff5971c37e7efa20fc624e6b0c579"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_delta_decode.py::test_kda_decode_runtime_compare[True-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7f1ba272df0c328db5987edf97afa75d6ac1439a4daf5f0b2bf4840de228394b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_deltanet_bwd.py::test_deltanet_bwd_full_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "caa6e960bb770775382e7abb73957f56686b3df519c134a8d745a64c87ce34bf",
+        "a2aeb8c92eefc623cb73032d3bd80a58fdd47a2c6cb6ea24380d46c10a1b2a65",
+        "552b0e1115be996ef9ba16871b7b0edf70add967ce264b40be7f60b14b4d8017",
+        "ccef7e767556de92e65a643b36ca3ff9460560fe2af73a196fac49d51bb4deb8",
+        "bf0d620e335eebca515f1971d64a352a50581de0890397b9f6c8838d3d288ed6",
+        "efa4cc11cc7f1001546713e3b3efb542e204932d3d15cf51657f2f23838c494a"
+      ],
+      "selected_tir": [
+        "a2aeb8c92eefc623cb73032d3bd80a58fdd47a2c6cb6ea24380d46c10a1b2a65",
+        "ccef7e767556de92e65a643b36ca3ff9460560fe2af73a196fac49d51bb4deb8",
+        "efa4cc11cc7f1001546713e3b3efb542e204932d3d15cf51657f2f23838c494a"
+      ]
+    },
+    "TileOps/test_deltanet_compute_w_u_bwd.py::test_deltanet_compute_w_u_bwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8f4a9d2157115dab2b863582070040dddedfe8d0442d39e2ee5f1929f6507e3d"
+      ],
+      "selected_tir": [
+        "8f4a9d2157115dab2b863582070040dddedfe8d0442d39e2ee5f1929f6507e3d"
+      ]
+    },
+    "TileOps/test_deltanet_fused_prepare.py::test_deltanet_fused_prepare_compute_w_u_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ccca68dbdff3e831839da08515e5b4b812a023f9a43d39d6b57d604460b6140d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_deltanet_fwd.py::test_deltanet_fwd_output_o_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ea4a1795d23cda9eaa2223531675098af2d78567ee104f9dcd044b6a9966653d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_deltanet_fwd.py::test_deltanet_fwd_kernel_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ccca68dbdff3e831839da08515e5b4b812a023f9a43d39d6b57d604460b6140d",
+        "b759cb27dc3e78b8139e561b1f7b74cff9d50a8a2f5612d00cde3046faee0a58",
+        "ea4a1795d23cda9eaa2223531675098af2d78567ee104f9dcd044b6a9966653d"
+      ],
+      "selected_tir": [
+        "b759cb27dc3e78b8139e561b1f7b74cff9d50a8a2f5612d00cde3046faee0a58"
+      ]
+    },
+    "TileOps/test_deltanet_h_recurrence.py::test_deltanet_h_recurrence_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b759cb27dc3e78b8139e561b1f7b74cff9d50a8a2f5612d00cde3046faee0a58"
+      ],
+      "selected_tir": [
+        "b759cb27dc3e78b8139e561b1f7b74cff9d50a8a2f5612d00cde3046faee0a58"
+      ]
+    },
+    "TileOps/test_deltanet_recurrence.py::test_deltanet_decode_float32_runtime_compare[DeltaNetDecodeKernel]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "70ac389c235ae87be25a1532c360be5e35af47d016782855d5b14cf0a4206a7d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_deltanet_recurrence.py::test_deltanet_decode_float32_runtime_compare[DeltaNetDecodeFP32Kernel]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "df5fb21b0d1620bc819c53fffa2be7840ae83a6ddcb71bc814d8d36e3b1ba563"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_deltanet_recurrence.py::test_deltanet_raw_decode_bfloat16_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ea9b9bfa8e25d5419822b380e94c32bc96764873c6e47935f3640e4a656ced71"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_dropout_rope.py::test_dropout_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4a1356c8a27e24963327eb92b0a315342d0be39e93d20cfd3c4bc8c02255f559",
+        "4a1356c8a27e24963327eb92b0a315342d0be39e93d20cfd3c4bc8c02255f559"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_dropout_rope.py::test_rope_float32_runtime_compare[RoPENeoxKernel-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a83457f65a4b251dc3432696e13bf5eb0078e3432dc5e4fd490527d453f4b810"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_dropout_rope.py::test_rope_float32_runtime_compare[RoPENonNeoxKernel-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e9352d42607cf442b0ed7842944b19fbee3bb8082381fa03d88e1b212e0f64f0"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_dropout_rope.py::test_rope_neox_position_ids_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "10236ac901177060b08150869b5e739b0eb6255ef1a558409caaf269a3512bdd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[ReluFwdKernel-<lambda>-relu-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "42559cb83752ed7dbb22786b8d964b99aa0caf9cd3c370144580ee62e288c4c2"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[GeluTanhFwdKernel-<lambda>-<lambda>-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d94964b668e8233d744984e5edd6711f55b331e2bf120d6c3763d2e868709eed"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[GeluFwdKernel-<lambda>-<lambda>-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e76934bb753e7ad3f21203a9243efea4b0a46d0325a3f957e52910bae28238be"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[ErfFwdKernel-<lambda>-erf-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "445b215596f346fed9241968c59cb248e4bd3afcbeddcfdcf6c7dd5920f2b9c6"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SigmoidFwdKernel-<lambda>-sigmoid-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f5efe615bd02d89d2a822bc84bca19367a239b5dc509a3ebfa05dc75f12dc5c5"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[TanhFwdKernel-<lambda>-tanh-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "26f0b10fae06ed991e6eea47fe61b37dd7ae2143f60d4f0de5baabe8cc3c7c9a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SiluFwdKernel-<lambda>-<lambda>-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "dd3b663883286825ca1ebec2d525ef25af552e42d21431b0661bbcb4e67ef430"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[ExpFwdKernel-<lambda>-exp-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fd1b400b4bc40e196ff1c8f67da911129d026932c9038796a0eaab4c69e525a8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[LogFwdKernel-<lambda>-log-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a73b2ac238eb9c0a7496881ae078621f42cec9fd05618975e4a58d3fb5b891ce"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[Log1pFwdKernel-<lambda>-log1p-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "95afe6bbe498395a92822757c18500d0e270faffa0e2d9475145174398028b25"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[Expm1FwdKernel-<lambda>-expm1-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "76d7ffd42eef9f6c0a7eb0b972e00726c094c0fa3a87e6dc88a2518f56020cf9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SqrtFwdKernel-<lambda>-sqrt-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fcbacecf87b9936a670cd0d154ede1d6d6d939ddfce20f863d0bb86a9061c1d7"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[RsqrtFwdKernel-<lambda>-rsqrt-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6637e87fa6ecb56ca9b2b2ef8a5f6d32a61859e2c2aa645716ac458710687d20"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[ReciprocalFwdKernel-<lambda>-reciprocal-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "eca1efeb34cb717797f8ee2a206e762aa42b0ff968af0d5e59582604ba65be09"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[FloorFwdKernel-<lambda>-floor-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1a5817021557fce35461c737b180611bb3c50fb8d71406e21406609e9c1fa802"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[CeilFwdKernel-<lambda>-ceil-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "67025d6355f365004603b50cfbc11be7f7e163d8b1fb99d6e3f04c5f29b7b33c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SinFwdKernel-<lambda>-sin-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2deafd9e7f835e36fcd8178e1bc607c1e9eda3138eb024e6acf8b85bf5cddab8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[CosFwdKernel-<lambda>-cos-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2d358829764e5fc1c81b4e511f41fcdd5e21523a6cb6c369bfac98db0d0eda8f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[RoundFwdKernel-<lambda>-round-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "021261940ab959b116e1265d9adbda801ea4ef474fa441bf98e3f508f77a031b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[TruncFwdKernel-<lambda>-trunc-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "47a99d7278b714660f66ef97bd4630293d49f0201a2da928db6b7d3b9c5ca6ca"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[NegFwdKernel-<lambda>-neg-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3e8de425874388dc3f776c70c400f0890030c1cf0252b3041ac9a9c14616eade"
+      ],
+      "selected_tir": [
+        "3e8de425874388dc3f776c70c400f0890030c1cf0252b3041ac9a9c14616eade"
+      ]
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[AbsFwdKernel-<lambda>-abs-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7ca16edf5db8b3b740f6e55f51db5c7e13db2799c6e281ce3b8b17a40d26007f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SignFwdKernel-<lambda>-sign-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "bb3263228f7b639a2e8e9e5121a57968fe3a2453f8e2da12d473a26822fa6b00"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[HardsigmoidFwdKernel-<lambda>-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "35a18f6673d2ded903d70042a1732ad6a37e598e643eba662c4bb8b1529f7128"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[HardswishFwdKernel-<lambda>-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "eb2ebf7db21effd4aabd11a648fd62671b1001cc9bc9c89360ea63b298511fd7"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[MishFwdKernel-<lambda>-<lambda>-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "361c45bcefbb71a33da344ab17469ab65bd9f5a3ccb384272b8092bec3c90ee3"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SeluFwdKernel-<lambda>-selu-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6c7d963a172e628964799c877c56c7f701a50971651d707b188e3ef7f60912cc"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_sigmoid_precision_and_load_paths_runtime_compare[256-dtype0-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5638dd8a8381f4f71415d69562f0310f7ced52294696c124ab693cd122eb5485"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_sigmoid_precision_and_load_paths_runtime_compare[256-dtype1-0.001]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c8fd639d04bbac5aa311355b9f0d07a033edee35ee3b954f051ef17f1fdcabcf"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_sigmoid_precision_and_load_paths_runtime_compare[256-dtype2-0.008]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fefe9679daf927abd9c956b4f9389dd8b9c6cef17593b3a87dc4ec2da3cc9f11"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_sigmoid_precision_and_load_paths_runtime_compare[257-dtype0-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7e350168682391e9264f0ea9462f52a21b5dfb23c82cccd24206ca1ee452f83c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_sigmoid_precision_and_load_paths_runtime_compare[257-dtype1-0.001]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d6469d3cdafa08ff2ada6f3af72cf96d9bae9252cdfac6fddcbbcc8bcda87c8d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_activations.py::test_sigmoid_precision_and_load_paths_runtime_compare[257-dtype2-0.008]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "46b7e1365adb5aca26dba15d961df578c1fddf4c667d1b95242fdc48573628ed"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[AddFwdKernel-add-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3374055f0405e764ca4249643dc7dc419423c468f049d89ea8d9cde65c42c7d1"
+      ],
+      "selected_tir": [
+        "3374055f0405e764ca4249643dc7dc419423c468f049d89ea8d9cde65c42c7d1"
+      ]
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[SubFwdKernel-sub-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7e39a08754abf26c29896f5ce36553d1218d24564b602883405bfcfb00bffb39"
+      ],
+      "selected_tir": [
+        "7e39a08754abf26c29896f5ce36553d1218d24564b602883405bfcfb00bffb39"
+      ]
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[MulFwdKernel-mul-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b45fbdca0d27c04052b6ca765bf4452a37d809b75c45d12ee0dd82ff1305a817"
+      ],
+      "selected_tir": [
+        "b45fbdca0d27c04052b6ca765bf4452a37d809b75c45d12ee0dd82ff1305a817"
+      ]
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[DivFwdKernel-div-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9df1976340c706190a38180a27d93cacbc1c09e352fd5ed89dfda32fef641a69"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[DivTruncFwdKernel-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2bfdb0bd406e65c713a60487c15df31fa4b38ae6fc993ca15f4ce749ac313dfe"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[FloorDivideFwdKernel-floor_divide-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "77a37577579a6e5694c18cb7d1b19cd684aacc10d94e631ef78de01c3bb71b7b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[RemainderFwdKernel-remainder-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5edd8cec831b4f6644ce9337492b936bee2a19797c33c7abf79cca1d305e1678"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[PowFwdKernel-pow-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "86b054d633ff2fadb3937605577cac25b22ca0c6a78003f264830be07a41da8b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[LerpFwdKernel-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4d93c184fd59386db165d1f1235e57cccfe41ebc429a23b4d566a89a0ca88206"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[MaximumFwdKernel-maximum-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "67a559627851f5f40c81572266adb2cef8bd0c64a868b0fe9a9d34f3f256a067"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[MinimumFwdKernel-minimum-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e7f0861e5ca9dc9167204455ec9751c1cd011710e7983686846c6b7da48410c8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_fused_gated.py::test_fused_gated_float32_runtime_compare[SiluAndMulFwdKernel-<lambda>-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6e75f2b0f475011335c8e3544a57138ce02d5a35e37199046200c36d92115b30"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_fused_gated.py::test_fused_gated_float32_runtime_compare[GeluAndMulFwdKernel-gelu-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9e10bf0e10c2859e1ad8c73e601123343cef92d93048dc5e264f2c2f67629d5a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_fused_gated.py::test_fused_gated_float32_runtime_compare[GeluTanhAndMulFwdKernel-_gelu_tanh-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "43aeb0575ad4c826978a6b027d2df74a6aacd01f308ee099b02247ac246d8123"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_comparison_float32_runtime_compare[EqFwdKernel-eq]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e92a933241588304d6691af89d09ca3750898ffc0d702e6e2a031442428d73aa"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_comparison_float32_runtime_compare[NeFwdKernel-ne]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fd9e0045dbef0bc209dbc5a36d9930e84301232658c65235cf8bc2a884822674"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_comparison_float32_runtime_compare[GtFwdKernel-gt]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "805fe6a2908ba64a4518e9e9b0d3362fd4d7a3e9a42a4b84b6a4071c032703a8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_comparison_float32_runtime_compare[LtFwdKernel-lt]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "136ee7a90049f692b30f9c1468dc449af3eee1b183778e1894fcc374d46b87b7"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_comparison_float32_runtime_compare[GeFwdKernel-ge]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1b7d408c5ba13eac2f87d0a07fd7fd2d4d2f9db4e5d830fe36b0faad4400a005"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_comparison_float32_runtime_compare[LeFwdKernel-le]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "82c6006486da3fc08c056bdcd89a2dc768ea2e86239f88ef7095977a161f20ec"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_logical_float32_runtime_compare[LogicalAndFwdKernel-logical_and]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8241e8a1d9aebceb3ea3600217434ea32957dd51e2c0fe64c4ffd55671fea8c8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_logical_float32_runtime_compare[LogicalOrFwdKernel-logical_or]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "52599a701c35cf2108e503e656851b09deb348963b629fca3438e173d1bb4acb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[EqBoolStorageFwdKernel-eq]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7fe58b8df1ace320ecabc7e2b8dd5aca500240d43b8cf15a1f00596f047db298"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[NeBoolStorageFwdKernel-ne]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b06e28f51865a2ab86f7242a06a58dbb076e77a5716c42ecbde8d6be23e8d171"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[GtBoolStorageFwdKernel-gt]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "82ab0734e674215b056c6ef1c117ccb98ae6fbcc1e33cc3c3def770311d5eff8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[LtBoolStorageFwdKernel-lt]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "33912ef0266b2d3cb2cf01fd0272f1c1c41210b8b2670cbe754f8603de64aa81"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[GeBoolStorageFwdKernel-ge]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0d1b03ff47b9e93adc94de5d58fcc0b4239b6f580af27c95755b9a5efa5868d7"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[LeBoolStorageFwdKernel-le]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a66d810869c372b4341b1e47d6efbd59b046187dd0b2af4272352163db4ed127"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[LogicalAndBoolStorageFwdKernel-logical_and]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1ba8a450ff8d7242fce4af81aa93d157a9ccd282cf539deb301157fca1499d93"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[LogicalOrBoolStorageFwdKernel-logical_or]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2ca5fcea72789c28594f4a915fdbf8019f818542f090e542ef921827c3ad8675"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[BitwiseAndBoolStorageFwdKernel-bitwise_and]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1ba8a450ff8d7242fce4af81aa93d157a9ccd282cf539deb301157fca1499d93"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[BitwiseOrBoolStorageFwdKernel-bitwise_or]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2ca5fcea72789c28594f4a915fdbf8019f818542f090e542ef921827c3ad8675"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bool_storage_binary_uint8_runtime_compare[BitwiseXorBoolStorageFwdKernel-bitwise_xor]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b06e28f51865a2ab86f7242a06a58dbb076e77a5716c42ecbde8d6be23e8d171"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bitwise_int32_runtime_compare[BitwiseAndFwdKernel-bitwise_and]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "924e7ea67e75e6db573f626885df11b7f0bdb220961b000664985e1b59414741"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bitwise_int32_runtime_compare[BitwiseOrFwdKernel-bitwise_or]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f3ccfd645ee0aaee2411c76c92fd1834075419ac4018f375a151a6f0cc03e3a1"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bitwise_int32_runtime_compare[BitwiseXorFwdKernel-bitwise_xor]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2098206b0372af78f6f2ae8f31a4ae9a929d1c0b584bad14659c348a7d455d1a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_unary_predicate_float32_runtime_compare[LogicalNotFwdKernel-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3720d06d6f9cf458f2c23bc0361b7cb2e4b3fa6b00a2d081ab4d8a161747bfbb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_unary_predicate_float32_runtime_compare[IsnanFwdKernel-isnan]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d26e43caf373812ef2b680d73e6c5e1c9df5d4c8d9dbe8557d40f3f17fa102fe"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_unary_predicate_float32_runtime_compare[IsinfFwdKernel-isinf]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c15c5ce019a225b397432dd74cb969970d3e05479cc782e0ffc880938fb09d45"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_unary_predicate_float32_runtime_compare[IsfiniteFwdKernel-isfinite]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5f04526957af7af4dffa0eb6a19c7ce342696c3dd5dfd56303917b4b3c5d26ba"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_bitwise_not_int32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4eed8d151e6de07cac85fdaef3c765fe15ba239429f651b88c7cd2a701f1b5c1"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_logical_not_bool_storage_uint8_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "eaba4e841cf4be2ed2ce47d0eb6ee04d09d7b6dc68c7c9e0751fa2a108d20e70"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_alibi_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9521bbfe9919611f59fb79adc60d9ba05b9cb0a69537b361bf4f9ccd8cb6fe1c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_sinusoidal_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "acd1ec374e60b41d8262d8f97026cb79ceb6a9a6fe2e9efe1870cc8668106e11"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_where_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b9a4b628217f4d165a4b8d10f60f4bfd0b65d48bc78b111c97848ea48d6379c0"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_masked_fill_scalar_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "90d4cff63bc27b6b14b60c2a0a894b06bcfe4e2056d5d0e9d4fee1143258d171"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_misc.py::test_masked_fill_tensor_value_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7246a772803dd594254342eb5b194341fcb188b27902ddd852de232da5a3263a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[LeakyReluFwdKernel-kernel_kwargs0-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5a76093c590962ca895a58be71a50aefc46da683fd9c9c4353af89295cfc283b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[EluFwdKernel-kernel_kwargs1-<lambda>-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "be28ddd42a9a6de61866c47bc42a3d2044630c36331ddac5bfbf064213ceebcd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[HardtanhFwdKernel-kernel_kwargs2-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1073ac29efc34dbee764f0359a7916b77f725a5063d46d48d29a4ef9bb6f7937"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[SoftplusFwdKernel-kernel_kwargs3-<lambda>-1e-05-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c3bce7f9c58ac01228a1218d64f9d850417a26eb59b4a5d44048bc6dadbec4e5"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[ClampFwdKernel-kernel_kwargs4-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c901aaa9f2eda4fcb291aab2ecb34cfae49518b4f9440fed176f9c6da0b7933c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[ClampFwdKernel-kernel_kwargs5-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5fe6ecdbbcdf1dbc90cbcf285f33126526db07f8aa5d097c76a35dcffd414bdb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[ClampFwdKernel-kernel_kwargs6-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1e47ee7340c3f005c9a84c8570ea9f3ceebbed110bb11ff5b23b1bdd20822e02"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[NanToNumFwdKernel-kernel_kwargs7-<lambda>-1e-06-1e-06]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "73caf250a191cee4506065979203205f584ea870e9a1f25f23de782dbee9b668"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_prelu_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "aa913aa1bad939b924570dc36704537f57ac69d2f051030c40c4fb9063e838ad"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_lerp_tensor_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "55959314bd9a15e3a3964362ca645d9235c8529f8146b36494ebecbc57cd190e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_elementwise_parametric.py::test_clamp_tensor_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "41b6d313b9f22fb2c22e4b2e69a633f618794866b0d3edd5abf03e87df7fd163"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_engram.py::test_engram_gate_conv_fwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "222a1526a727d84ee234f9500b7053733bb69885c8ee24648310730e9e89bf5b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_engram_bwd.py::test_engram_gate_conv_bwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ebe67d4fe8efb47b8deee8c47a8555cb80015eb2ff28815fc1e6f183eec64e34"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_engram_decode.py::test_engram_decode_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d3e9582109d68ba5a4566a4cd6548c19e12a39f6af67d8d0d4a7924ebe8d970e",
+        "6583cce6694c9b01dbe73ca543d750f5a6a5b0e74dc7e0ac304b74ee33eb9ccd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype0-2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ec1630a31b6fbed94589c4c71dd1eaae8da0969787c7d405f8f295d85b638980",
+        "ec1630a31b6fbed94589c4c71dd1eaae8da0969787c7d405f8f295d85b638980"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype0-4]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f5a28df5e7474f325140b253eb1cba3b6398be2768589cd6d3ba7b9d72a5ef85",
+        "f5a28df5e7474f325140b253eb1cba3b6398be2768589cd6d3ba7b9d72a5ef85"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype0-8]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7c77886dde87497fd8a43dd50c852e471a8fec1f744ce8c9d084460692ef9001",
+        "7c77886dde87497fd8a43dd50c852e471a8fec1f744ce8c9d084460692ef9001"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype0-16]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e73137e7221d4b01622ca286e5259fec1e7b39e26dfaf7639e9ed3df232522de",
+        "e73137e7221d4b01622ca286e5259fec1e7b39e26dfaf7639e9ed3df232522de"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype0-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "dd06ef58d27b9704e48d9323d86de2f296761d7ec78fae07d76fc3bcad617d33",
+        "dd06ef58d27b9704e48d9323d86de2f296761d7ec78fae07d76fc3bcad617d33"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype1-2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "00865f3bd7fd966a813c048543c50d88104eb2ec54dac76b0f2543f412594d6a",
+        "00865f3bd7fd966a813c048543c50d88104eb2ec54dac76b0f2543f412594d6a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype1-4]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "35a6ecc9327866fadb992c5428133568b982bf4338615e444a249abc2b013ee9",
+        "35a6ecc9327866fadb992c5428133568b982bf4338615e444a249abc2b013ee9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype1-8]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "bd1d3eb86c59256849276fa5ebc70c3402eb61d14fe7c93d111db2e092a7cfbf",
+        "bd1d3eb86c59256849276fa5ebc70c3402eb61d14fe7c93d111db2e092a7cfbf"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype1-16]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b1f93cbe5303a482a382dc8543fc10e99d7e8a616fe1459a0b82504fa9b995dd",
+        "b1f93cbe5303a482a382dc8543fc10e99d7e8a616fe1459a0b82504fa9b995dd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fft.py::test_fft_c2c_runtime_compare[dtype1-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "39f1f2d533ccba2c1ee44e7bac3d49b54d06c26385d86eee7dd588c9938aada9",
+        "39f1f2d533ccba2c1ee44e7bac3d49b54d06c26385d86eee7dd588c9938aada9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8.py::test_bmm_fp8_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "781a5d2adb30992533846e1748710d7ba8e612f75ade99b5d57150a015bb0792"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8.py::test_gemm_fp8_per_tensor_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "01ad23a84a38175dfd07105a7b4de2a940fdea4927db119210ed67102c664888"
+      ],
+      "selected_tir": [
+        "01ad23a84a38175dfd07105a7b4de2a940fdea4927db119210ed67102c664888"
+      ]
+    },
+    "TileOps/test_fp8.py::test_gemm_fp8_block_scaled_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7d3a308bc5f79601f10b872bf9150d00d85d8c160507befaa65012628cbdc5c4"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8.py::test_gqa_paged_fp8_kv_cache_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3edee6465c4f61dd5dbb9ebb23d0223d1cd6ee726456d48d41de80d7810e1452"
+      ],
+      "selected_tir": [
+        "3edee6465c4f61dd5dbb9ebb23d0223d1cd6ee726456d48d41de80d7810e1452"
+      ]
+    },
+    "TileOps/test_fp8_lightning_indexer.py::test_fp8_lightning_indexer_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1d15219283624fce184beb2e62734b36f2e16669b81aef3878b21fa59fc18912"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant.py::test_fp8_quant_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1424c867a8e78720400b551770b302b6f2c111d62c7eb4f16072b30c64341ac5"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype0-random-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4113f175ca3200f6f02c9fb2713c6b9fe8ccefb6e5f7bc0db05e9dd1ca82a87e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype0-random-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6bb17bcc3f1fe59c0d5b3c99df9f9fd43b6e5a9538d56481b7905160cbbe456c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype0-zeros-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4113f175ca3200f6f02c9fb2713c6b9fe8ccefb6e5f7bc0db05e9dd1ca82a87e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype0-zeros-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6bb17bcc3f1fe59c0d5b3c99df9f9fd43b6e5a9538d56481b7905160cbbe456c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype0-tiny-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4113f175ca3200f6f02c9fb2713c6b9fe8ccefb6e5f7bc0db05e9dd1ca82a87e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype0-tiny-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6bb17bcc3f1fe59c0d5b3c99df9f9fd43b6e5a9538d56481b7905160cbbe456c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype1-random-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "34c2f0ac64a825d05271ea8f05b4eba0bcc6fbbc32644796961e12c63794ebbf"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype1-random-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "981aaa6234f9f8f33bc23b84bac119cc13556ff0299dc099f8cc346c6b4552d9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype1-zeros-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "34c2f0ac64a825d05271ea8f05b4eba0bcc6fbbc32644796961e12c63794ebbf"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype1-zeros-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "981aaa6234f9f8f33bc23b84bac119cc13556ff0299dc099f8cc346c6b4552d9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype1-tiny-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "34c2f0ac64a825d05271ea8f05b4eba0bcc6fbbc32644796961e12c63794ebbf"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype1-tiny-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "981aaa6234f9f8f33bc23b84bac119cc13556ff0299dc099f8cc346c6b4552d9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype2-random-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7e09598e18563419417a75bdd855bab1d190da2f6a97715dec806de5b759359e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype2-random-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5aa5e40b1fb8b1f4ed818a9da74a0ff58bc8bd9dc41d201187e846bfd6520d3d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype2-zeros-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7e09598e18563419417a75bdd855bab1d190da2f6a97715dec806de5b759359e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype2-zeros-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5aa5e40b1fb8b1f4ed818a9da74a0ff58bc8bd9dc41d201187e846bfd6520d3d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype2-tiny-3-17]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7e09598e18563419417a75bdd855bab1d190da2f6a97715dec806de5b759359e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_unaligned_runtime_compare[dtype2-tiny-129-131]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5aa5e40b1fb8b1f4ed818a9da74a0ff58bc8bd9dc41d201187e846bfd6520d3d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_aligned_runtime_compare[False-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a46176804858ba72e15155ff05809ba54c0edd8bf557d421569bc618b01a0e69"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_aligned_runtime_compare[False-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3facedee7250931440c609098aa23fe6da820adb2663f469264e6cc72812f501"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_aligned_runtime_compare[False-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "396afd638dbd56e1ebb3eca5a69c84787d5fa6a4b2832675ef4a536bac68af47"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_aligned_runtime_compare[True-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "60d26eb991d920fc8f7fdea7021bec20d43103b773712b442f190ec9a6f0dd1a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_aligned_runtime_compare[True-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2158e20412e985f4d71ece636e933395211998ee3dc111e160804c55f599eef9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fp8_quant_per_block.py::test_fp8_quant_per_block_aligned_runtime_compare[True-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d0a2c4850ff47a87fb9a251ceac13a725043e7b38e064d034063e1ca5492dbb6"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fused_topk.py::test_fused_topk_softmax_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "52a4c76497ff887d8a7a5a3de69415f39e23b10d2b9473df08a8af5202ea9e52"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_fused_topk.py::test_fused_topk_sigmoid_correction_bias_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "00a1691fb3bbe39672d7423c7e28ca6aa2f6050a4a43e274c36ad00d597c5e42"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype0-False-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "cb406f3d1e7667a066611ed3898d8a43df90f8337ce296bde055140a76a12e5c"
+      ],
+      "selected_tir": [
+        "cb406f3d1e7667a066611ed3898d8a43df90f8337ce296bde055140a76a12e5c"
+      ]
+    },
+    "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype0-False-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "43796f3a801f20560e26cdc10f5b1fcf00edc6531e283c75c4233c6df3f689c8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype0-True-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6b7ec4ae40e16ed4316ba2c49bc811a35e83a48efd238e586e77b47702adc09d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype0-True-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e8723fad8c4eb5e12b1cddeb3bebcd6038c13764a54bed19ae16d1828726c002"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype1-False-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c7d4bb3603d78793542ef45c54ddc4965e948719b7e4c5f5d869a33b15401796"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype1-False-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "50f8626208db0238dedc21f09e2b53ed9cb7bf5b5c382d4205f58c74922f006d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype1-True-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "63d813221d14436b346d73d1920911feff84329ae43c64e383797c3d8f0e3203"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype1-True-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "dee3ec2fb9d19994e2e107f2b2dea1df5f3ebc307b7757362d885ffb1d2e4822"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_w4a16_mma_runtime_compare[dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b72cd2d613aaef6bf16a247ed460ca8112c1df6ccd43503291af13fbd50b7319"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_w4a16_mma_runtime_compare[dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "79368c637ed8efc690557efc447e61a93c7c20c3c0b0835b226a9993685d7a20"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_w4a16_rejects_cuda_dequant_extern[dtype0]": {
+      "outcome": "upstream_expected_rejection_pass",
+      "executed_tir": [],
+      "selected_tir": []
+    },
+    "TileOps/test_gemm.py::test_gemm_w4a16_rejects_cuda_dequant_extern[dtype1]": {
+      "outcome": "upstream_expected_rejection_pass",
+      "executed_tir": [],
+      "selected_tir": []
+    },
+    "TileOps/test_gemv.py::test_gemv_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f78d9be864bdea467cda1e7224159d2a8d3a4e0d64b3e41d7dcdf7d05fbf8d88"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gla_bwd.py::test_gla_bwd_fused_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "053e8623ec10b7dbf92f105dab08ce11005a3c46f31f9c06f695f9895a84960e",
+        "1c2024c9b581471d839738f336eb837a1a6a9ff0c54cefe6af671aaf897f86b6",
+        "3771f6712243d95a0919e4495e2815e6279a449b99825641a4f2246370ed895a",
+        "1f86fe83500c2513208b1876a07fd1ab557711aa8cce557bd65b232b1537ec20"
+      ],
+      "selected_tir": [
+        "1c2024c9b581471d839738f336eb837a1a6a9ff0c54cefe6af671aaf897f86b6"
+      ]
+    },
+    "TileOps/test_gla_decode.py::test_gla_decode_float32_runtime_compare[GLADecodeKernel]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8c8d21eed84b935a1097e3ff1f239076f55cd7f613285545fed58b30cf97e507"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gla_decode.py::test_gla_decode_float32_runtime_compare[GLADecodeFP32Kernel]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "511edb86ca428acba8491b54b6e3ffa0b0aa6acf8a743ba13fe12dffeb83e49e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gla_fwd.py::test_gla_fwd_precompute_g_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "26333833732dde6b88d1ff6e85395fb2a6510f4c6ac3ff9bd296341b4b399a2c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gla_fwd.py::test_gla_fwd_full_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "eb6f7f5acfbdbb6644ba661f94f43f9fd9c0f16b85b7b1c71f959e623374eaea",
+        "f2427b9ae9e619fbdc317e3a1a0c7b18da5487f41e98c3185d4b10d350875423",
+        "98d43d7930bf22aff0b59ceba8d4cf1c4f91b9e04b6b5e5404dcf104e80bdebd"
+      ],
+      "selected_tir": [
+        "f2427b9ae9e619fbdc317e3a1a0c7b18da5487f41e98c3185d4b10d350875423"
+      ]
+    },
+    "TileOps/test_gqa_bwd.py::test_gqa_bwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "dab8337d8681cedc28aa7d0bcf1efeb33b55624d15df87f11f91031b0b665ed8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_bwd_postprocess.py::test_gqa_bwd_preprocess_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d56ff454baa2a276307f966baa70cbc29ceb6d570de949b591079be8395fa06c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_decode.py::test_gqa_decode_no_split_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f09cca50b118d01e2839d4943a59f1cc713749f89cf744f7d7ac5f0ab3decaee"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_decode.py::test_gqa_decode_d256_runtime_compare[63-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7deafbb64548bda0dc74f37821a6a0100ca07bb7c5174149f3227755f7a4526e"
+      ],
+      "selected_tir": [
+        "7deafbb64548bda0dc74f37821a6a0100ca07bb7c5174149f3227755f7a4526e"
+      ]
+    },
+    "TileOps/test_gqa_decode.py::test_gqa_decode_d256_runtime_compare[63-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9e25df262dea95321ee319246c920ee6180d5a1560476daa9e8efbe8434871a9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_decode.py::test_gqa_decode_d256_runtime_compare[65-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7deafbb64548bda0dc74f37821a6a0100ca07bb7c5174149f3227755f7a4526e"
+      ],
+      "selected_tir": [
+        "7deafbb64548bda0dc74f37821a6a0100ca07bb7c5174149f3227755f7a4526e"
+      ]
+    },
+    "TileOps/test_gqa_decode.py::test_gqa_decode_d256_runtime_compare[65-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9e25df262dea95321ee319246c920ee6180d5a1560476daa9e8efbe8434871a9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_decode_bs1.py::test_gqa_decode_bs1_short_context_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3f64f0939a43393ebcb6289bc235e6ffede0edfc9d8def729d230f0183ad4590"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_decode_paged.py::test_gqa_decode_paged_no_split_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b6e9fc3376781974410593c6851860b86c70aee28ffe81028b5da38575b0c2c2"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_fwd.py::test_mha_fwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8c5d82f0bc52810eb4bf6ec2a08a6f987f8799c489db8bae4fe4173656ad0b3b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_fwd.py::test_gqa_fwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1e9b0c5e324645e98390131f61fc73a324dbf6851f877ab733cd85db8074dc2a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[neox-causal-negative-scale-unsplit-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9457b3c2c78a352938d4b2ee0cc16f4d6bdcdabd9f2370b5961977e2089b89ab",
+        "9457b3c2c78a352938d4b2ee0cc16f4d6bdcdabd9f2370b5961977e2089b89ab",
+        "9457b3c2c78a352938d4b2ee0cc16f4d6bdcdabd9f2370b5961977e2089b89ab"
+      ],
+      "selected_tir": [
+        "9457b3c2c78a352938d4b2ee0cc16f4d6bdcdabd9f2370b5961977e2089b89ab"
+      ]
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[neox-causal-negative-scale-unsplit-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b435c410bd69ff2a6caa00bd72f8b436acaabda105afa7724334eefa0d446203",
+        "b435c410bd69ff2a6caa00bd72f8b436acaabda105afa7724334eefa0d446203",
+        "b435c410bd69ff2a6caa00bd72f8b436acaabda105afa7724334eefa0d446203"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[neox-causal-negative-scale-split-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0fbbdd22b1b772ad4ae3f46d4cdee3ded3605129623a6bd296cf31e08fac1bbf",
+        "0fbbdd22b1b772ad4ae3f46d4cdee3ded3605129623a6bd296cf31e08fac1bbf",
+        "0fbbdd22b1b772ad4ae3f46d4cdee3ded3605129623a6bd296cf31e08fac1bbf"
+      ],
+      "selected_tir": [
+        "0fbbdd22b1b772ad4ae3f46d4cdee3ded3605129623a6bd296cf31e08fac1bbf"
+      ]
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[neox-causal-negative-scale-split-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "395bf3c0931e36d82714cc9988a851e8baaacd4515f617c37a00f653e45c481c",
+        "395bf3c0931e36d82714cc9988a851e8baaacd4515f617c37a00f653e45c481c",
+        "395bf3c0931e36d82714cc9988a851e8baaacd4515f617c37a00f653e45c481c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[partial-interleaved-two-sided-softcap-unsplit-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8611cbbf9ebcf027ef3bffbe4407cbc2709f04f4b818501b8b7f04ec850827bb",
+        "8611cbbf9ebcf027ef3bffbe4407cbc2709f04f4b818501b8b7f04ec850827bb",
+        "8611cbbf9ebcf027ef3bffbe4407cbc2709f04f4b818501b8b7f04ec850827bb"
+      ],
+      "selected_tir": [
+        "8611cbbf9ebcf027ef3bffbe4407cbc2709f04f4b818501b8b7f04ec850827bb"
+      ]
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[partial-interleaved-two-sided-softcap-unsplit-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4f898fbac9b62a925c14d9d37eb6b63e6f29d81b6f342146c5eace6cf303e9d6",
+        "4f898fbac9b62a925c14d9d37eb6b63e6f29d81b6f342146c5eace6cf303e9d6",
+        "4f898fbac9b62a925c14d9d37eb6b63e6f29d81b6f342146c5eace6cf303e9d6"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[partial-interleaved-two-sided-softcap-split-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0d8488cd78f70e9c1bc66083dac0b5e01fc60d53f5630d986217457261ff30dd",
+        "0d8488cd78f70e9c1bc66083dac0b5e01fc60d53f5630d986217457261ff30dd",
+        "0d8488cd78f70e9c1bc66083dac0b5e01fc60d53f5630d986217457261ff30dd"
+      ],
+      "selected_tir": [
+        "0d8488cd78f70e9c1bc66083dac0b5e01fc60d53f5630d986217457261ff30dd"
+      ]
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[partial-interleaved-two-sided-softcap-split-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "841f862d37988fc29a0130c59813310c8bf870d3aa33b82a14c8dc747319fa88",
+        "841f862d37988fc29a0130c59813310c8bf870d3aa33b82a14c8dc747319fa88",
+        "841f862d37988fc29a0130c59813310c8bf870d3aa33b82a14c8dc747319fa88"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[plain-two-sided-zero-scale-unsplit-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2c208e72ae3b59d1d7e00ad4da3f82d7b2e0bdef1f053121ce4de80714765c3e",
+        "2c208e72ae3b59d1d7e00ad4da3f82d7b2e0bdef1f053121ce4de80714765c3e",
+        "2c208e72ae3b59d1d7e00ad4da3f82d7b2e0bdef1f053121ce4de80714765c3e"
+      ],
+      "selected_tir": [
+        "2c208e72ae3b59d1d7e00ad4da3f82d7b2e0bdef1f053121ce4de80714765c3e"
+      ]
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[plain-two-sided-zero-scale-unsplit-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2eb74467c28aa0e3b7c7009dbe2767503bc48feaeefd51bf71f48325f9baf1be",
+        "2eb74467c28aa0e3b7c7009dbe2767503bc48feaeefd51bf71f48325f9baf1be",
+        "2eb74467c28aa0e3b7c7009dbe2767503bc48feaeefd51bf71f48325f9baf1be"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[plain-two-sided-zero-scale-split-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c6eb9f0370a696fd13b4b76fa95c3f920627b23f7f1379caf7347eb02909f08f",
+        "c6eb9f0370a696fd13b4b76fa95c3f920627b23f7f1379caf7347eb02909f08f",
+        "c6eb9f0370a696fd13b4b76fa95c3f920627b23f7f1379caf7347eb02909f08f"
+      ],
+      "selected_tir": [
+        "c6eb9f0370a696fd13b4b76fa95c3f920627b23f7f1379caf7347eb02909f08f"
+      ]
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[plain-two-sided-zero-scale-split-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5a8c79528d9247ed15cf904f0df96d5917a4b063c3c4c79a06cefd4236d00092",
+        "5a8c79528d9247ed15cf904f0df96d5917a4b063c3c4c79a06cefd4236d00092",
+        "5a8c79528d9247ed15cf904f0df96d5917a4b063c3c4c79a06cefd4236d00092"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[plain-single-key-window-unsplit-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "689071eab462b2748a23d91e638f8458739fcc849b63f8508075a3c04ffb0b00",
+        "689071eab462b2748a23d91e638f8458739fcc849b63f8508075a3c04ffb0b00",
+        "689071eab462b2748a23d91e638f8458739fcc849b63f8508075a3c04ffb0b00"
+      ],
+      "selected_tir": [
+        "689071eab462b2748a23d91e638f8458739fcc849b63f8508075a3c04ffb0b00"
+      ]
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[plain-single-key-window-unsplit-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "35bc2f14be9b007b0195df8a0a0307b80579b164f84f15f142de4a97ae5239c2",
+        "35bc2f14be9b007b0195df8a0a0307b80579b164f84f15f142de4a97ae5239c2",
+        "35bc2f14be9b007b0195df8a0a0307b80579b164f84f15f142de4a97ae5239c2"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[plain-single-key-window-split-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "555405ac5bda2a2cdd3306fc1fea704c83f93ca19ab1248ae0c4daa76ca69241",
+        "555405ac5bda2a2cdd3306fc1fea704c83f93ca19ab1248ae0c4daa76ca69241",
+        "555405ac5bda2a2cdd3306fc1fea704c83f93ca19ab1248ae0c4daa76ca69241"
+      ],
+      "selected_tir": [
+        "555405ac5bda2a2cdd3306fc1fea704c83f93ca19ab1248ae0c4daa76ca69241"
+      ]
+    },
+    "TileOps/test_gqa_paged_features.py::test_paged_features_runtime_compare[plain-single-key-window-split-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "73827c28833b21d4a90560fc763bd814fb90d4f95bc874323dabe3c8019d3194",
+        "73827c28833b21d4a90560fc763bd814fb90d4f95bc874323dabe3c8019d3194",
+        "73827c28833b21d4a90560fc763bd814fb90d4f95bc874323dabe3c8019d3194"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_prefill_fwd.py::test_gqa_prefill_fwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "dcd157b10c2e0dae3f370c2ea172ab41c59abe08055e8515af413f7d4dce74d8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_prefill_paged_kvcache_fwd.py::test_gqa_prefill_paged_kvcache_fwd_float32_runtime_compare_and_append": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f6de168e4adf22e04b028ac28560c0299e283472a16667eedf0a4f344493fdf9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_prefill_paged_kvcache_rope_append.py::test_gqa_prefill_paged_kvcache_rope_append_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "646e8c1642d835f0f555724e2ea4f625f8ff9630c1f78176203d670fd586e928"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_prefill_paged_kvcache_rope_fwd.py::test_gqa_prefill_paged_kvcache_rope_fwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3e2fbd9fcc2316eb92537891816005c536f607ab79c9c30bac1aa1409343f4d9",
+        "c91eefa16a741d42f517577227c976f64c5262668020d693da006decec460473"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_prefill_varlen_fwd.py::test_gqa_prefill_varlen_fwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e04bffd74ae94f1f04046e0bdb41f14293f8b0de490e3fe393ca8825756c6d21"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_sliding_window_fwd.py::test_gqa_dense_sliding_window_runtime_compare[False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c4b6c0973e6b8c15ed38764d7a59935298556bab4013c126c336b3e84900200e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_sliding_window_fwd.py::test_gqa_dense_sliding_window_runtime_compare[True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f7cd9f464eea74c2594d7d08b29f181374e715031a1fde4c60616611255d724b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_gqa_sliding_window_varlen_fwd.py::test_gqa_sliding_window_varlen_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "648b18cad416019ec510d45df91ad212082cc436c234e5b1fc09d484a5cc42e7"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_grouped_gemm.py::test_grouped_gemm_nt_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8176222debdd0c83149890cc627a4c3ade21d7a8d5dafe2ff38cae9439f6960d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_indexed_expert_mlp.py::test_indexed_expert_mlp_runtime_compare[direct]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "54f75cfeb3dbe79a36f2dc5cbbf12890e6445b39e89ce2ef1ecc9b2917485911",
+        "b1a239ec9832ffcabfbd09e85dd7445c8df720e84a9d9dbbc176c39298057fc7",
+        "0ce56256b4d027e9298b1a3bd511c6d051fcca0bed67c8688208a4c70e39508e",
+        "799230e029cc1c166f908b1b728f73ef47476a19b9d4c8f7d7e5342afb9daa20"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_indexed_expert_mlp.py::test_indexed_expert_mlp_runtime_compare[grouped]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "54f75cfeb3dbe79a36f2dc5cbbf12890e6445b39e89ce2ef1ecc9b2917485911",
+        "dc2351f5190a431cb24b411264ceb06e1624d6896e077e485062c73159198d46",
+        "28e9ee6ae2f731ca6ed5c3c8105748cac21c74db1e2d942736406e694c08951d",
+        "799230e029cc1c166f908b1b728f73ef47476a19b9d4c8f7d7e5342afb9daa20"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_tensor_runtime_compare[False-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ccfa103ccc7943f52b1c4030b92edd703191986f1f6f2b399c1e22b047e1b726"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_tensor_runtime_compare[False-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5fa606c8c699ad3bce88dd7cf081a56e80c8d45ce2f7e3cc42a53f88c2af5b02"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_tensor_runtime_compare[False-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e519f0b804fd82198ff464e5bb165344eebffe3c27ef3a6523ac3272d382a3f1"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_tensor_runtime_compare[True-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7051497a2ed96eed424e706518e9daaa433809a3e6d7af251f148a3bb403b099"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_tensor_runtime_compare[True-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "41f657d15d45b2d5e807776dc506612b8fba86724926511d551556f1b69e995a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_tensor_runtime_compare[True-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d4089e02068ee6c05323d9594c33fa1791c8300c7df7cfcfe1e9264fedbdd844"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_channel_runtime_compare[5-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6f890e6660b797dd7aa0f69f879b866579071af0c862a7178aad06e1bfde5dbe"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_channel_runtime_compare[5-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "12cb02eb8f4396b8e740b3c1fb02f793f1ad7c99f3bfb9a5bb6e1263fdee5333"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_channel_runtime_compare[5-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "34649f1bb070421748a85de17a4ca251a6801f095d1a0f598d1364ffa4853de7"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_channel_runtime_compare[19-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b9a21bba1e0b1774f69065c0c09271ebfc5a1bce3268a050af530229fd09ddb2"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_channel_runtime_compare[19-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1736b1c80e30cfc80b1dc846ddfd9b4b46ddb67e25b2bcb81edc287153bc4627"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_channel_runtime_compare[19-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "30cd7261101a7c3915ba34eb985151b3264d020398f956f5fe366c48fb4e5fbb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_block_runtime_compare[5-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e7d3da3480a7b04dedba1bba5be6fc53031a198f94d60245864471365ed1c09d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_block_runtime_compare[5-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "424759cf048bf894a810e328403fa84359b8b05aa987f3ab1410707682ea4c2b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_block_runtime_compare[5-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d367527decba134783d93c9cdaf3d07c57de9e71ea02d0e49cdcf2ef561e09c3"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_block_runtime_compare[131-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "03b841dce4a641429b89e664ba3084fc67337e5d9fde17656baa261ae9fb0362"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_block_runtime_compare[131-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "26dccd1bd4439e067022fbcf1a8619ca4f34b0f0b6819837b22845e344e339cc"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_dequant.py::test_int8_dequant_per_block_runtime_compare[131-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "741ca4685f31f5e4dfdef9bef13ee239b2a34d27aa1834efbc9ed6ce902724ba"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[False-33-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b9d69d4195c79f737a4845495249b67e17897cc38f077ec02e73a84c7c839a34"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[False-33-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b29feadf1beffaf604de67a27c92e1f057b68b269b053b0b61887a05a0caf88d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[False-33-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0b269b476d7d594b67724b2161afe28390a1a6b0665d16973f596d941d89abfb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[False-128-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "12ea352405caa4f8a38f444317591652c2a12ea8e7f17d5188582f9ee08bc6e1"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[False-128-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1a20a4239f72180827d93725d194d3b9648f97c4c1bea064a3449e34aaad7a90"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[False-128-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ccdff468a03d1e78bf590cd7e511843b96cf0630cfb3996454aefa360cb74032"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[True-33-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "669f79f6e1ab9cd0944dd35e638ffdae4dd7eba7e0e1620d8b5103eb598f5a68"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[True-33-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "bbde8a3efebc142bdbe556ecd39d5d338ccf1c2c25687ebe39037cc01a8518ce"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[True-33-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f7de52ccd999de916f941c836f6f61aa53d3dbee8b40caca181b872b9845b2bd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[True-128-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d4f35a1edc74cd2c8cefc67bb515a42a148074cad356c4ef3c0d1830d92ef4d6"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[True-128-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "924c80c8829ba047608c47ac13d9f2ed59276ccfa09479472aeade427d57cb5b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_row_quantizers_runtime_compare[True-128-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "723293b912ce8396cd69b88697168b6fdb9c1da0f259b8627f29ce4a3c74f800"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_block_quantizers_runtime_compare[128-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d70ade4b1ac97e662ac1bdee99b63fd2c689d5a03a4223a204dd0c7bec1f882f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_block_quantizers_runtime_compare[128-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8706e23f666bad73b6350ef2bf48800d03161ebb187e920d962144d82a5be8be"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_block_quantizers_runtime_compare[128-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2846d251500593064b95c2ad3d6a2c31629b91e681bb84e53db01c54bba4d76d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_block_quantizers_runtime_compare[131-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0a746996d4efd36da0e16422e2416a0470b7c83432825b405ff79ef21d123d75"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_block_quantizers_runtime_compare[131-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b83e8752b07c97ea53c54ccaa55fa8b5954c022d118052a2740e8ea99448400d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_int8_quant.py::test_int8_block_quantizers_runtime_compare[131-dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c1ee794e7f1d4cd31cfc0772af40d5ee2e3f657723cad2f45111f7eda4e88aa0"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_mamba.py::test_da_cumsum_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e0c81a7e0b5fba58940b528f02d2f2a0adaf44badc83577c8d43a4487c72ba23"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_mean_pooling.py::test_mean_pooling_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "004ea4479a0a3f7f1fd207d624cad0adacc46e9f30ad173cc60ec63827048fcb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_mha_bwd.py::test_mha_bwd_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "dab8337d8681cedc28aa7d0bcf1efeb33b55624d15df87f11f91031b0b665ed8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_mha_decode.py::test_mha_decode_no_split_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5fcb9329244867dd0e726df1fee6131b5ccd5707ad0ca0bbb6b60a99fabe251f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_mha_decode_paged.py::test_mha_decode_paged_no_split_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "90fb29088aa0dcd186664d12f97d51d9bd3eb7827b9f2bc03d85545d388c3d79"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_mhc.py::test_mhc_pre_float32_serial_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a0e1f0c6052e5aae5b53581ba92e243a213c5519225d9b847a494996abb2002e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_mhc.py::test_mhc_post_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c5df796192da86d508511833285ada1d5f8ddb396e53800825aa99817d58e634"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_mla_decode.py::test_mla_decode_ws_rejects_cuda_wgmma_extern": {
+      "outcome": "upstream_expected_rejection_pass",
+      "executed_tir": [],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-tight_psum-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "374ded3cc0fcc9a7fbeb6d7b297a37312e317fd4c8d5307d8c6d261709dee11d",
+        "374ded3cc0fcc9a7fbeb6d7b297a37312e317fd4c8d5307d8c6d261709dee11d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-tight_psum-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c8f1fe6795da5704f1a17af37f24ea7dc6ca6111c4ad8645cc1068438fcb7ff1",
+        "c8f1fe6795da5704f1a17af37f24ea7dc6ca6111c4ad8645cc1068438fcb7ff1"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-tight_per_row-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "31a4bebc14449a48d1d4c647fcbaae6a128365b4022aac13cc49e414269b554f",
+        "31a4bebc14449a48d1d4c647fcbaae6a128365b4022aac13cc49e414269b554f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-tight_per_row-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "521b92c897cd0fde627741d31efeec52d239d3b7d03618c45831e64cb1b4b2dd",
+        "521b92c897cd0fde627741d31efeec52d239d3b7d03618c45831e64cb1b4b2dd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-aligned_psum-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "afd0cb907a8801d573a51108325af4cd112e47191f98529ae46b91419bbf16ed",
+        "afd0cb907a8801d573a51108325af4cd112e47191f98529ae46b91419bbf16ed"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-aligned_psum-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b7c959f03b4da177aedd5381931865307fbdf96bde5c52932251cec2d41f6410",
+        "b7c959f03b4da177aedd5381931865307fbdf96bde5c52932251cec2d41f6410"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-aligned_per_row-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "345a731a9a29f75f29baed87b5886ec79f0df55e071205276f30ceffe9bc0990",
+        "345a731a9a29f75f29baed87b5886ec79f0df55e071205276f30ceffe9bc0990"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-aligned_per_row-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "21409ead4ebb28aa553cee12681ee6261584c58109b89d454b1fcc28e452075b",
+        "21409ead4ebb28aa553cee12681ee6261584c58109b89d454b1fcc28e452075b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-masked-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "14d61323b7901b68978fe823f0df5d43d016b6f3237460361d3b68d5ae4929c7",
+        "14d61323b7901b68978fe823f0df5d43d016b6f3237460361d3b68d5ae4929c7"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[none-masked-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "24d18172031119ec3a51e2b655d268df9d784de4c76d5f208eb8807b535b333d",
+        "24d18172031119ec3a51e2b655d268df9d784de4c76d5f208eb8807b535b333d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-tight_psum-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b068d7610277a334aaaef026c756eb39c6189612da1dec0254cd93ecbbba90bb",
+        "b068d7610277a334aaaef026c756eb39c6189612da1dec0254cd93ecbbba90bb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-tight_psum-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2f57b86d16991049d862e40294951955c7fc1dd8b5ee57fa50ef93f6f985d2c2",
+        "2f57b86d16991049d862e40294951955c7fc1dd8b5ee57fa50ef93f6f985d2c2"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-tight_per_row-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c9cbdf74f6c8b3b7bc3bdb8328d351d1d64af2879b9d5be0541abe48db103d40",
+        "c9cbdf74f6c8b3b7bc3bdb8328d351d1d64af2879b9d5be0541abe48db103d40"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-tight_per_row-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f71e896f6dc7cea64aa497dc3c8b6abd73b5cb1e7b71d6420da266a832b4d838",
+        "f71e896f6dc7cea64aa497dc3c8b6abd73b5cb1e7b71d6420da266a832b4d838"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-aligned_psum-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "742ac63ed0eda1a9c01ac1e7efeb667bb81fe6f554b3aba5d289c5c26e8ab8e6",
+        "742ac63ed0eda1a9c01ac1e7efeb667bb81fe6f554b3aba5d289c5c26e8ab8e6"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-aligned_psum-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "377f035118b331f4c568c0287dcba3e84a5eb6c3ce4276660593fd98ec55af2a",
+        "377f035118b331f4c568c0287dcba3e84a5eb6c3ce4276660593fd98ec55af2a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-aligned_per_row-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "19e49b99934f04248e3fb6cdc3323fc5fcefcff7b26ecec16a9b33c7e500dd9b",
+        "19e49b99934f04248e3fb6cdc3323fc5fcefcff7b26ecec16a9b33c7e500dd9b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-aligned_per_row-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f1ad46b0b739211a8938e0c19726b4016b5dd5e74255129dcb5a4a05f1425e3f",
+        "f1ad46b0b739211a8938e0c19726b4016b5dd5e74255129dcb5a4a05f1425e3f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-masked-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2473c1548722797fddf4afcb897a966c194a7525a62a3e84105ec629c59d1c43",
+        "2473c1548722797fddf4afcb897a966c194a7525a62a3e84105ec629c59d1c43"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[silu_and_mul-masked-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ef2b265ca3534401982f7272d29edc4935410f4286b4e1062fbe11a2e471fc8a",
+        "ef2b265ca3534401982f7272d29edc4935410f4286b4e1062fbe11a2e471fc8a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-tight_psum-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e448df979dca479a898dfa2c6dd8965b07a9c4c43459240b92f31f26885d4329",
+        "e448df979dca479a898dfa2c6dd8965b07a9c4c43459240b92f31f26885d4329"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-tight_psum-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "24e7c2282c2193d9348d2e903b654b69e4749870d952ed9ec1218eda5dd0d53a",
+        "24e7c2282c2193d9348d2e903b654b69e4749870d952ed9ec1218eda5dd0d53a"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-tight_per_row-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6fff63e86be09b6d134fc4be0e6f4c51b36075b2eceaf8056d84e548604e799b",
+        "6fff63e86be09b6d134fc4be0e6f4c51b36075b2eceaf8056d84e548604e799b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-tight_per_row-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "26987f4ba48dd0ca31623817ed1fbe91bf94d45246be4eb5cd38e92dd98aa1f4",
+        "26987f4ba48dd0ca31623817ed1fbe91bf94d45246be4eb5cd38e92dd98aa1f4"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-aligned_psum-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "07a64b572b1ac3ff09a3aa04e282288f61a9756b35acef82d1f745ca1849057d",
+        "07a64b572b1ac3ff09a3aa04e282288f61a9756b35acef82d1f745ca1849057d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-aligned_psum-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5f24196cb26b0d549be81fc30f473c09a7d4a61386645fe8debc69e4d9bd78b0",
+        "5f24196cb26b0d549be81fc30f473c09a7d4a61386645fe8debc69e4d9bd78b0"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-aligned_per_row-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "abc6018289b58535dc71af84a9ed346ec3309abdd2c9b3aca4679d5b8163aa90",
+        "abc6018289b58535dc71af84a9ed346ec3309abdd2c9b3aca4679d5b8163aa90"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-aligned_per_row-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "06dd0fc66f483b77389b45653b7f2f2ad6f9c76481b3fd6bcf7f32125ecdf558",
+        "06dd0fc66f483b77389b45653b7f2f2ad6f9c76481b3fd6bcf7f32125ecdf558"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-masked-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "05959ea61f4dc8e082b81ae39e48eae527918e281c793724ec97e89d03e68df9",
+        "05959ea61f4dc8e082b81ae39e48eae527918e281c793724ec97e89d03e68df9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_grouped_gemm.py::test_moe_grouped_mma_runtime[gelu_and_mul-masked-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "94df4ee2358975de0af5a64f5d8f86269462080bb21634afc59fa789cdb81d05",
+        "94df4ee2358975de0af5a64f5d8f86269462080bb21634afc59fa789cdb81d05"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_permute_align.py::test_moe_permute_align_small_batch_int32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fdee3144c5e650e695a02edcb29e3663d5223f0b8084f3de7cda179cf9cda3b9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_permute_nopad.py::test_moe_pre_permute_contiguous_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fb1477594e66316cd88efd4ce2da064ccc9dd619ba1a3f60873c10d36e7c376d",
+        "7eb18974ce545dee11945aec9bf00e7c9182bd59a431b97abb5cbf01154fa6e3"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_shared_expert_mlp.py::test_moe_shared_expert_silu_mul_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "173da7b6d5b4a88fd872355919da5f9f034a205f5c353264a8adb604c781ba7e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_moe_unpermute.py::test_moe_unpermute_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4b063f44526fe8e8d1b0988a6bf4f2dba692c1ee656d2823067cca4124dc6f25"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_layer_norm_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e182149837fb9a06b2e236eb6c80d9a84f433606cc8ef9cd43a9ea07d2a8424d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_rms_norm_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d38a370a65101a839ff72d268aed8e6066e6d3a9e14d216733a5eece6f632978"
+      ],
+      "selected_tir": [
+        "d38a370a65101a839ff72d268aed8e6066e6d3a9e14d216733a5eece6f632978"
+      ]
+    },
+    "TileOps/test_norm.py::test_group_norm_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1452e8e4cba1b7a9830b1bf68d40cbe47a68e01a0b2baff207308bb20dae1a31"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_group_norm_no_affine_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9096426688bbeead9d8394e5344b5071436fccbac68abb3edb0d2bdbd0886cec"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_fused_add_layer_norm_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "14d66ad56cfb7de205ad75f18eedb27202edb8186a7f52db15630791cda4991e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_fused_add_rms_norm_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "46244253c4dcb701247bb3455da1886c72a5ddb2d3f0dd9825cd5bafdcbce629"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_ada_layer_norm_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "23ec2ea6d66e35e916df2e398b183136ca3860daeb3d99ede09105e798da6857"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_ada_layer_norm_zero_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5ec0e6b3e8f1c5295529f20f7a9e02bd97ee13a34eebb861936f0debfef3d4c5"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_instance_norm_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1452e8e4cba1b7a9830b1bf68d40cbe47a68e01a0b2baff207308bb20dae1a31"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_instance_norm_no_affine_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9096426688bbeead9d8394e5344b5071436fccbac68abb3edb0d2bdbd0886cec"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_batch_norm_infer_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d351d22a8125af45684e836972b0c803bd63e98076d16b50d12fb2ef9ef89a98"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_batch_norm_train_float32_runtime_compare[4-32-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3b506745976428127a89d02f468c1571a8e4ec64358f0e6a387647f8b6fbfa3e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_batch_norm_train_float32_runtime_compare[3-19-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fc67bf7ace6532b4792c6269dad6ec9a372f0d2b001981e4e73d8d2cf80825ff"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_batch_norm_train_float32_runtime_compare[3-65-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7fb5501161d30d33d79648c957eb7dadf0592455a35bc5ae18660ad296607f56"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_norm.py::test_batch_norm_backward_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7c7c3622554f0b9571d1b100284707f5c8b6df36c1758493cb94e4ae40caa6c8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_nsa_cmp_fwd.py::test_nsa_cmp_fwd_varlen_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "cdcf60b2a21f9d5bada2235d52ad6ce536770a9b8574949e15392b11170e169f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_nsa_fwd.py::test_nsa_fwd_varlen_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2c0d81aa8268c2e959d17c460c514790d3262fbf9235018b904386296c23f75d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_nsa_topk.py::test_nsa_topk_varlen_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7ca4b9ab757d03ce4b42b98baf6fedf802bc5b4fd14588b8bf4bbdf68695a359"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_runtime_compare[fp16-odd-page]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fe65504e30a7efecef9da58664dda9b6a33f38e4341fc1be81cf57f9b03cfeeb",
+        "fe65504e30a7efecef9da58664dda9b6a33f38e4341fc1be81cf57f9b03cfeeb",
+        "fe65504e30a7efecef9da58664dda9b6a33f38e4341fc1be81cf57f9b03cfeeb",
+        "fe65504e30a7efecef9da58664dda9b6a33f38e4341fc1be81cf57f9b03cfeeb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_runtime_compare[bf16-wide-starts]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c0acd9d4a217683bb4f1f98acbb29c0c155c1a8817f7964b6584d9f271d4f3ce",
+        "c0acd9d4a217683bb4f1f98acbb29c0c155c1a8817f7964b6584d9f271d4f3ce",
+        "c0acd9d4a217683bb4f1f98acbb29c0c155c1a8817f7964b6584d9f271d4f3ce",
+        "c0acd9d4a217683bb4f1f98acbb29c0c155c1a8817f7964b6584d9f271d4f3ce"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_runtime_compare[fp8-bf16-mla-row]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c4c35952e949e21718b98f2b196de844019d8208bbebf5afb956c526f49ffc36",
+        "c4c35952e949e21718b98f2b196de844019d8208bbebf5afb956c526f49ffc36",
+        "c4c35952e949e21718b98f2b196de844019d8208bbebf5afb956c526f49ffc36",
+        "c4c35952e949e21718b98f2b196de844019d8208bbebf5afb956c526f49ffc36"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_runtime_compare[fp8-fp16-odd-page]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "cdf2f289a55a0eccf171b5a0323f3fec4a91c638867ee855657c9c902d342211",
+        "cdf2f289a55a0eccf171b5a0323f3fec4a91c638867ee855657c9c902d342211",
+        "cdf2f289a55a0eccf171b5a0323f3fec4a91c638867ee855657c9c902d342211",
+        "cdf2f289a55a0eccf171b5a0323f3fec4a91c638867ee855657c9c902d342211"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_runtime_compare[scalar-row]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a8b08fcb909f3a5363c34400ec1d1df95e8bd33e0ea6b831c4b45d80dca7becf",
+        "a8b08fcb909f3a5363c34400ec1d1df95e8bd33e0ea6b831c4b45d80dca7becf",
+        "a8b08fcb909f3a5363c34400ec1d1df95e8bd33e0ea6b831c4b45d80dca7becf",
+        "a8b08fcb909f3a5363c34400ec1d1df95e8bd33e0ea6b831c4b45d80dca7becf"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_runtime_compare[bf16-column-tail]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a1e2651f82068c05f0ecc9966b9bef34841e94de7a26f3d090485a1229fed780",
+        "a1e2651f82068c05f0ecc9966b9bef34841e94de7a26f3d090485a1229fed780",
+        "a1e2651f82068c05f0ecc9966b9bef34841e94de7a26f3d090485a1229fed780",
+        "a1e2651f82068c05f0ecc9966b9bef34841e94de7a26f3d090485a1229fed780"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_runtime_compare[fp16-large-row-tail]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "901cb871d2c0138aa36a665de0a3a9f97f545fa66a042b85d4b8cd5b9a155895",
+        "901cb871d2c0138aa36a665de0a3a9f97f545fa66a042b85d4b8cd5b9a155895",
+        "901cb871d2c0138aa36a665de0a3a9f97f545fa66a042b85d4b8cd5b9a155895",
+        "901cb871d2c0138aa36a665de0a3a9f97f545fa66a042b85d4b8cd5b9a155895"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_every_fp8_encoding[out_dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "793c29555f0d001e15be75345dc58f0c8b38b69255201486ccedef8b1e14055b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_cache_gather.py::test_paged_cache_gather_every_fp8_encoding[out_dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "063829dc7000eefbb373e98d94bf6ff7afe0213c58893313859355aace3c1d49"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_runtime_compare[default-schedule-dtype0-cache_dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "55cb4912ec18adce104aca2307f905525f92f3330c3090588dc1482a2d6568cc",
+        "55cb4912ec18adce104aca2307f905525f92f3330c3090588dc1482a2d6568cc",
+        "55cb4912ec18adce104aca2307f905525f92f3330c3090588dc1482a2d6568cc",
+        "55cb4912ec18adce104aca2307f905525f92f3330c3090588dc1482a2d6568cc"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_runtime_compare[default-schedule-dtype1-cache_dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3b83cfd7bb2120e54a405dd65ab69759857364ec087d32f241a5dde748dcbb0f",
+        "3b83cfd7bb2120e54a405dd65ab69759857364ec087d32f241a5dde748dcbb0f",
+        "3b83cfd7bb2120e54a405dd65ab69759857364ec087d32f241a5dde748dcbb0f",
+        "3b83cfd7bb2120e54a405dd65ab69759857364ec087d32f241a5dde748dcbb0f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_runtime_compare[default-schedule-dtype2-cache_dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8ac84a5ff9d93db5fa7b203d9e58f591f346b32bc5fbda14a419cb0416def372",
+        "8ac84a5ff9d93db5fa7b203d9e58f591f346b32bc5fbda14a419cb0416def372",
+        "8ac84a5ff9d93db5fa7b203d9e58f591f346b32bc5fbda14a419cb0416def372",
+        "8ac84a5ff9d93db5fa7b203d9e58f591f346b32bc5fbda14a419cb0416def372"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_runtime_compare[default-schedule-dtype3-cache_dtype3]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "40ec02062d3c7b2a73e7b4d50456d22146636e2a64eb4c0370f4e917b7664613",
+        "40ec02062d3c7b2a73e7b4d50456d22146636e2a64eb4c0370f4e917b7664613",
+        "40ec02062d3c7b2a73e7b4d50456d22146636e2a64eb4c0370f4e917b7664613",
+        "40ec02062d3c7b2a73e7b4d50456d22146636e2a64eb4c0370f4e917b7664613"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_runtime_compare[row-and-column-tails-dtype0-cache_dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c479f2d9f85db443126735cb434ec8057cb5f8ba4be01c7b1563e135a5040fcc",
+        "c479f2d9f85db443126735cb434ec8057cb5f8ba4be01c7b1563e135a5040fcc",
+        "c479f2d9f85db443126735cb434ec8057cb5f8ba4be01c7b1563e135a5040fcc",
+        "c479f2d9f85db443126735cb434ec8057cb5f8ba4be01c7b1563e135a5040fcc"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_runtime_compare[row-and-column-tails-dtype1-cache_dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ba0b53f51a5414c41a5f890df33ee5128df82c3241fcc11fe58e293390498157",
+        "ba0b53f51a5414c41a5f890df33ee5128df82c3241fcc11fe58e293390498157",
+        "ba0b53f51a5414c41a5f890df33ee5128df82c3241fcc11fe58e293390498157",
+        "ba0b53f51a5414c41a5f890df33ee5128df82c3241fcc11fe58e293390498157"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_runtime_compare[row-and-column-tails-dtype2-cache_dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1ee48b2027016d7599ca57b5a05683594cc06b5537be9b236f2e187ae7119622",
+        "1ee48b2027016d7599ca57b5a05683594cc06b5537be9b236f2e187ae7119622",
+        "1ee48b2027016d7599ca57b5a05683594cc06b5537be9b236f2e187ae7119622",
+        "1ee48b2027016d7599ca57b5a05683594cc06b5537be9b236f2e187ae7119622"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_runtime_compare[row-and-column-tails-dtype3-cache_dtype3]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "07760514862348eeabbf47ff83b807c7b7898aa38435111c669c5a01ccf1145e",
+        "07760514862348eeabbf47ff83b807c7b7898aa38435111c669c5a01ccf1145e",
+        "07760514862348eeabbf47ff83b807c7b7898aa38435111c669c5a01ccf1145e",
+        "07760514862348eeabbf47ff83b807c7b7898aa38435111c669c5a01ccf1145e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_fp8_special_values[dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f4b5589a457802307661090c7f10a0e398ecafe75c9f5b863be70b19148e4668"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_paged_kv_cache_write.py::test_paged_kv_cache_write_fp8_special_values[dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5ffca22e4386664c40de2e1bdd0563740bbd9a8bf9b794a5016703db77fbaa77"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool.py::test_avg_pool1d_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "170d0382bbfc361ecdac12ecdb5783ba4c911be5bf25aa7c9dee3091e8048a60"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool.py::test_avg_pool2d_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a3ff1d868a69ba738da6ae005ce40aa9abb3c45779dad25f7cfad90def0f3506"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool.py::test_avg_pool3d_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e67769946414db99b3a7dc1b0ff3655b32e196f50b7d04a2e035ea9a67f1fa61"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool.py::test_max_pool2d_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2126aad494245e83933992d6cdba9eb160e8743aa7c134f977c4febf8170266d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool.py::test_max_pool2d_with_indices_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "adc9327ae0082e8cf9a8ffaa7b85edc73c5ea81c4bfd3d921d60582fb6e49614"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_max_pool_runtime_compare[1-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b87ec71a839be91b404ff3bb369c29eacad92d5ca2fb6099132af429f0c6a4eb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_max_pool_runtime_compare[1-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0ab0978aad5910c5ab8ee8c07da001acaa12c01d781bd23c9edd18789d0cee2d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_max_pool_runtime_compare[3-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fc45284f6030770e8a0dfcd2b4609f18daa935b1e262c5e727c39716b7d3eba8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_max_pool_runtime_compare[3-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "41016cb8701ee343601ab3d8f5bcc198378d080b3de81867eaa9f7d2c3f7cdb9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_adaptive_pool_runtime_compare[dtype0-avg-AdaptiveAvgPool2dKernel-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6f512713f2b19e001e5763c382152908aa1709214b0339208fa71a040ede838f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_adaptive_pool_runtime_compare[dtype0-max-AdaptiveMaxPool2dKernel-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "265915f7e458e0d6c8ea123e1cb91462d43cbd02ed7f35ea672d776fc58d0a85"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_adaptive_pool_runtime_compare[dtype0-max-AdaptiveMaxPool2dWithIndicesKernel-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "163fd5d76bab2b71953a1ce877baaf87f924796575971c551311329c7d32c9f8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_adaptive_pool_runtime_compare[dtype1-avg-AdaptiveAvgPool2dKernel-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "711071a52af7a32c868d6935bb856971cc93188f740e755088523edb10a0f732"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_adaptive_pool_runtime_compare[dtype1-max-AdaptiveMaxPool2dKernel-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6a00d3e0c2afb563fc3f405eccc9d8616984a0962371735c22d888b7592797c0"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_pool_extended.py::test_adaptive_pool_runtime_compare[dtype1-max-AdaptiveMaxPool2dWithIndicesKernel-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "97601690c80d6b22e9d31fbfecfbedfa5b108771bcf30253f603f20efa527e28"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_reduce_float32_runtime_compare[sum-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1676a9db3e3e6801e0a25f06567cf6ddeb716a15fa348ae7aeaec91a82d374ce"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_reduce_float32_runtime_compare[mean-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d4c27552b772d4bdd26a576d61eae670d49ad113bc1bae4b31209e65d02a9242"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_reduce_float32_runtime_compare[amax-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f117e745679e825573acadba706a1d0cff50fae453fc50dbde6ac309c2feb2d6"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_reduce_float32_runtime_compare[amin-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6c789ae81b00316363c2e35e4042220204efd5f283cac0f04fe25a39b3345f4d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_reduce_float32_runtime_compare[prod-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9c34774be393217e7131699652ad4242775dcbfb1f47a289bd0c8909f45a5473"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_reduce_float32_runtime_compare[std-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e19a37912b83dade3533822162db9e4a609fe515abb0a7b48e4ad98473c01527"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_reduce_float32_runtime_compare[var-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ea9994b2153a010f9b6246b5c20c3479acd471687049a8af575ad2841b6a46c3"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_reduce_var_mean_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "702c152b3850559060d5946d4cdb3f8214b69cc24adcd30420ee7ebd8dedc80c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_softmax_float32_runtime_compare[softmax-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0ccbe0f00118598c1242287d7da104677689e5e59522c1028c63973d53b0adc9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_softmax_float32_runtime_compare[log_softmax-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b49151def88dcd1c928925c7d5654bb1a7a5d0d4bf513b6f6d5973367b179d0d"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_softmax_large_row_float32_runtime_compare[softmax-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0db19b1441eb81ddc93f4b16676d856fea5fef084fc4e882b38bcd486f47ff8f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_softmax_large_row_float32_runtime_compare[log_softmax-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1e1666ddfa152409dc3af52403bfecd1911da8de8c2113f8b97ed84c1e4c1231"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_vector_norm_float32_runtime_compare[l1-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "749bb8927b8c0c8095309ab930603aad15a7477c186e7dbc1af3f6bbf0bced47"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_vector_norm_float32_runtime_compare[l2-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1e5c6257b53061ad4147252626565f596a42d3468fd42272d9d306f4ae3747a6"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_vector_norm_float32_runtime_compare[inf-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d00b8f071ccfc487fdd22d1f268466d7b68d2b35813b1c811c961383f04c7db0"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_logical_reduce_float32_runtime_compare[any]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3834d8db97055a9e23ec9f070bd576a54ae54fc11c8140563c238822081237b8"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_logical_reduce_float32_runtime_compare[all]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "276df29974863a2c6543b189ba8b6f09f65b9b62760a8d1e09e0d902c26cf4d9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_logical_reduce_float32_runtime_compare[count_nonzero]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a1b71de3e97ffa2912e83da3d9e2380ebfb4fc35284f7ba3c76a9632baf307e3"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_argreduce_float32_runtime_compare[argmax-<lambda>-256]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8655fadac7409aa31bbf3f513d7c30124793c26ce04542db202634266ca00fcd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_argreduce_float32_runtime_compare[argmax-<lambda>-513]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "25b505f1add65003bcc51ce85af584e09cf88305fbb4da852eecd7f8cc4f3374"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_argreduce_float32_runtime_compare[argmax-<lambda>-4096]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8f82d3957a7433bd10ccaf301590e1d571df7cffe24127e6fe18f3c94d8e8d18"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_argreduce_float32_runtime_compare[argmin-<lambda>-256]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a8a4559933710c4b4cb8444e865c95fe32129ee6ee33578428b15cc297da4722"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_argreduce_float32_runtime_compare[argmin-<lambda>-513]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7762fe15e38cf7d33cb31961f99543abc5b46fe919272eb560efd443042d9dad"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_argreduce_float32_runtime_compare[argmin-<lambda>-4096]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "bc7c735e6ab6da7b241102716f9d5f947ea2860221ee333ce13a2febaa3c356b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_logsumexp_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "66380151846962c3f4d8d8bf4fd896502138ac9feb0b51155dc32698f7422fcd"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_logsumexp_tiled_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0a10468ad0ac00efc899ac363d9fb8ef648a07992a9d232d84d92e57a683bcdb"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_cumulative_float32_runtime_compare[sum-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "99ad51b4c6bbc6ad9be1194be7451867707d52a485925d498766d7b20a09b068"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_reduction.py::test_cumulative_float32_runtime_compare[prod-<lambda>]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "14c59bf3caf21a58641d4f5036e463030459dc76ea381889b36a9036afab7561"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_from_probs.py::test_sampling_from_probs_ragged_runtime_compare[33-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "cc469ca0ea18ae685f23da1453567ac0e86d743b749246b1b007530dc3478085"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_from_probs.py::test_sampling_from_probs_ragged_runtime_compare[129-64]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ac15a35d783db9befbb83fb4e94ccd147b17bc1bf613b94529f459a3e01e5ee9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_masks.py::test_top_p_mask_ragged_runtime_compare[33-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ed4e1e48abf46e7632746bc3abe78ad2357009f5999f30446e042763aa5adbf4"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_masks.py::test_top_p_mask_ragged_runtime_compare[129-64]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "682c9bf84a8f3794748550e706a46fc4f70eebf3a8de01780f4f81bd8839f8e0"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_masks.py::test_top_k_mask_ragged_runtime_compare[33-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2307da2651c246e666d47bdb1e12d27da6d5924b74a233d3f4aa368c53033e54"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_masks.py::test_top_k_mask_ragged_runtime_compare[129-64]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "519c7a6b928ee6b90a86ad43e286913037a4fb0a244044f79a483f86a95b18e7"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_masks.py::test_top_k_top_p_mask_ragged_runtime_compare[33-32]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ade91e942ef2ab04d6ea43de764e344fdc005955ba63c22d6be96c3e0ad89c5f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_masks.py::test_top_k_top_p_mask_ragged_runtime_compare[129-64]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ad3c946d513da6a480f5ca418e46ec206186b9e643e1827dfa8548bc991217ef"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sampling_min_p.py::test_min_p_mask_ragged_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7d568693afb4962456cc5b48870c84235c8db7463cc9e976ecfd3fc9e1e7e791"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_sparse_mla.py::test_sparse_mla_basic_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e2aea30ded8da2e2afda177f1172e1e14480615a4157b66dda7e6ef9fda02a5e"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ssd_chunk_scan.py::test_ssd_chunk_scan_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4691683bd8fd53490035d773cbf6148710e4492d131ecd47bb7bd58e7c4e5fe9"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ssd_chunk_state.py::test_ssd_chunk_state_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "2748071fccf04306f4eb28607cce0e1332c907ee29d7e25a443feea4e5eb5894"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ssd_chunk_state.py::test_ssd_chunk_state_float32_seq_idx_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "064be27b3e0d966b08a2d00898f8439693c6d80a457a086bc5375e27ab49d408"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ssd_decode.py::test_ssd_decode_float32_serial_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "094b7366e97c7cfd84fea407b57fa022778cb7b1ea0760fd931be7197fa9739f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ssd_state_passing.py::test_ssd_state_passing_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d4e7896962b2be86e850a8a9cf0c5c4acc586419d0f0d075da8ffd749a9842a5"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_ssd_state_passing.py::test_ssd_state_passing_float32_vectorize_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "55d88f27ede8432668aa02413f6a0690c4f03a17d4b89d93af38dd01c8e46e11"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_topk_selector.py::test_topk_selector_float32_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "23437d3c7e9305dce41cc0bab521ff8cd9c2721489ddb14d17032f6351e8f8f5"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_attention.py::test_mla_mma_runtime[1-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c21e633505e9b22d60e197d8509395a11ea604ff9ddafbf2c176eb1b806b8dbf"
+      ],
+      "selected_tir": [
+        "c21e633505e9b22d60e197d8509395a11ea604ff9ddafbf2c176eb1b806b8dbf"
+      ]
+    },
+    "TileOps/test_upstream_attention.py::test_mla_mma_runtime[1-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8425fa9e432e650cc10307009edfac1050258fc4b1f7942d1a879ef0d5457033"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_attention.py::test_mla_mma_runtime[2-dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "198549c4794b23e6940f3c963ecf23ac1535d64d3bde5de975823761732940d8"
+      ],
+      "selected_tir": [
+        "198549c4794b23e6940f3c963ecf23ac1535d64d3bde5de975823761732940d8"
+      ]
+    },
+    "TileOps/test_upstream_attention.py::test_mla_mma_runtime[2-dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e7de31bd65e9e470db6e0625e751bd8f385c28c2d809215e071ac345e69d5285"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_attention.py::test_varlen_upstream_runtime[dtype0-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4e60d681cafad110deba33a5be85b358eeaadf379cdc6a9a9a68b35e1ca28d44"
+      ],
+      "selected_tir": [
+        "4e60d681cafad110deba33a5be85b358eeaadf379cdc6a9a9a68b35e1ca28d44"
+      ]
+    },
+    "TileOps/test_upstream_attention.py::test_varlen_upstream_runtime[dtype0-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ba4b07b50579e47ffdde268f279f234d93597b6332d01632c1d2e238de5d8d07"
+      ],
+      "selected_tir": [
+        "ba4b07b50579e47ffdde268f279f234d93597b6332d01632c1d2e238de5d8d07"
+      ]
+    },
+    "TileOps/test_upstream_attention.py::test_varlen_upstream_runtime[dtype1-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f8bb5236916e16f3000756e00a8692d67d6aca2869406b33fc3185df7f513988"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_attention.py::test_varlen_upstream_runtime[dtype1-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "73495e1deaefdab01863e8c4c99ae202ddfe3b25a723db174a22fa6235b7482f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_attention.py::test_paged_upstream_runtime[dtype0-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8efd00f650a4f874220b5bde56fb2df84d6510485a032ab79760652eae472326"
+      ],
+      "selected_tir": [
+        "8efd00f650a4f874220b5bde56fb2df84d6510485a032ab79760652eae472326"
+      ]
+    },
+    "TileOps/test_upstream_attention.py::test_paged_upstream_runtime[dtype0-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d3557958d8869d2c7c669a905ab65c89afc53da994d784cdeb2ab821123ca9aa"
+      ],
+      "selected_tir": [
+        "d3557958d8869d2c7c669a905ab65c89afc53da994d784cdeb2ab821123ca9aa"
+      ]
+    },
+    "TileOps/test_upstream_attention.py::test_paged_upstream_runtime[dtype1-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0524fb243c21576fc41894a9a48e39d5ebbb82bde3e0b06990b6be809b5814ff"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_attention.py::test_paged_upstream_runtime[dtype1-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0b465fb9f62f30d990ba847a92211e636b7b901cc9de08dbe6f76c5f2d6757de"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_decode_upstream_runtime[dtype0-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "15751e2bf8c4614e276b675fabcca1533802ccedd81f755a64d4f25ba3d417da"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_decode_upstream_runtime[dtype0-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b10609f3aa0a0f4dd422918df06f2a0cc5f8082ed0d90c2f07784a2e3f41c7e4"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_decode_upstream_runtime[dtype1-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f94094ccbae7cd638ec045e77c2257b8c96c1e17148daf3081ebdf9b8746a6bf"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_decode_upstream_runtime[dtype1-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7b8332a481e0172e6be713149285f961e0d5be0c8d254bcabdb8c81ebafd99ad"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_prefill_upstream_pipeline[5-dtype0-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "883e0f0e2c7b58fe845308f559ae67dad4a8ee9f11f884d33435dbc6dc6026bb",
+        "0dec153a3e1dcef8799d42ea46d94a8517a59dd4a73a129eec8a1e8080aa0e7f",
+        "ba5adaa34c46b040528b67a554b70e3799d0013f06c1c681d2f435c41fb460a3",
+        "7ea097500d634f76160377414ec8f8d6f79d54bc51661d3d805ecb5a871db121"
+      ],
+      "selected_tir": [
+        "0dec153a3e1dcef8799d42ea46d94a8517a59dd4a73a129eec8a1e8080aa0e7f",
+        "7ea097500d634f76160377414ec8f8d6f79d54bc51661d3d805ecb5a871db121",
+        "ba5adaa34c46b040528b67a554b70e3799d0013f06c1c681d2f435c41fb460a3"
+      ]
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_prefill_upstream_pipeline[5-dtype0-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d4d0c0d4c24e90be3d0b25ce9ff80fb0245739357f96eebff341ecc1054275d7"
+      ],
+      "selected_tir": [
+        "d4d0c0d4c24e90be3d0b25ce9ff80fb0245739357f96eebff341ecc1054275d7"
+      ]
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_prefill_upstream_pipeline[5-dtype1-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "69fead17ca124b7ed94e3fac2989347103906ccd0e1908549fd957352675d6eb",
+        "a07f933c4d3bc827cefb43081d2a8e1c03d2a9e422eb8900a80dacb5f9fbfced",
+        "3bd0346ef21bc6b3b55c267e0994a4076d92d46ce84007961b45dcca744ea33c",
+        "6026d0541287da2c3f13f386effc08335a423ce7f1a702415116807207424809"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_prefill_upstream_pipeline[5-dtype1-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "db728f479206cc048f0db87270ed0fcf8dcba9d294840140320d6d5216dab6e2"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_prefill_upstream_pipeline[67-dtype0-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "84398b9160fec50f72e6b61c93d8acedc1bcef0679765c9e8da8b56e7645f29b",
+        "ce33f0222fe85b0ac9942bf803ccd49bea9b31ee0494e38343268137e6b4e0aa",
+        "a2c94cd1d5ca29a36839fb1707b2ddb53619f74a5358d90ec75d0a80ac488f2c",
+        "7922d046b05aaeae8bd9a648a06cb39f2ff3856edc5b725db581087602c3f6d1"
+      ],
+      "selected_tir": [
+        "7922d046b05aaeae8bd9a648a06cb39f2ff3856edc5b725db581087602c3f6d1",
+        "a2c94cd1d5ca29a36839fb1707b2ddb53619f74a5358d90ec75d0a80ac488f2c",
+        "ce33f0222fe85b0ac9942bf803ccd49bea9b31ee0494e38343268137e6b4e0aa"
+      ]
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_prefill_upstream_pipeline[67-dtype0-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b12677cf11b4eb26ae66d50d3918107d93140a44e6fcac9a9cd13e35f097021f"
+      ],
+      "selected_tir": [
+        "b12677cf11b4eb26ae66d50d3918107d93140a44e6fcac9a9cd13e35f097021f"
+      ]
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_prefill_upstream_pipeline[67-dtype1-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a8398e8e5489b0989b82dc4871e81559a5c73f55998b325a4ea99de9f89a6fa3",
+        "b7168b3461385f1b01f37b775f2d4a9bc3acc02bc8e1ffe5281fce644fcdd330",
+        "4e245b6bf2cf76c231857f211082df909eb37abf121d2a7afade74e87e8a9de1",
+        "ffb2068fc32177f95ae616d3d981cc5d72282df9963f550bbdb6864bb6646ccf"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_gdn.py::test_gdn_prefill_upstream_pipeline[67-dtype1-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "939dec237dda7b8307fd3fcfe3fbcad86a67f9932cc8779862b158cbd3c491a3"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_public_api.py::test_public_varlen_dispatch_to_upstream[dtype0-False-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4e60d681cafad110deba33a5be85b358eeaadf379cdc6a9a9a68b35e1ca28d44",
+        "4e60d681cafad110deba33a5be85b358eeaadf379cdc6a9a9a68b35e1ca28d44"
+      ],
+      "selected_tir": [
+        "4e60d681cafad110deba33a5be85b358eeaadf379cdc6a9a9a68b35e1ca28d44"
+      ]
+    },
+    "TileOps/test_upstream_public_api.py::test_public_varlen_dispatch_to_upstream[dtype0-False-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "28ce269eef336b35ef87a94a609b70d7e97bac317d343b0dac17dc1379619213",
+        "28ce269eef336b35ef87a94a609b70d7e97bac317d343b0dac17dc1379619213"
+      ],
+      "selected_tir": [
+        "28ce269eef336b35ef87a94a609b70d7e97bac317d343b0dac17dc1379619213"
+      ]
+    },
+    "TileOps/test_upstream_public_api.py::test_public_varlen_dispatch_to_upstream[dtype0-True-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ba4b07b50579e47ffdde268f279f234d93597b6332d01632c1d2e238de5d8d07",
+        "ba4b07b50579e47ffdde268f279f234d93597b6332d01632c1d2e238de5d8d07"
+      ],
+      "selected_tir": [
+        "ba4b07b50579e47ffdde268f279f234d93597b6332d01632c1d2e238de5d8d07"
+      ]
+    },
+    "TileOps/test_upstream_public_api.py::test_public_varlen_dispatch_to_upstream[dtype0-True-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fb7086cf477a5ce1546bcd81ce41e9444d9db733bee48ee350a4ebd124c58fb8",
+        "fb7086cf477a5ce1546bcd81ce41e9444d9db733bee48ee350a4ebd124c58fb8"
+      ],
+      "selected_tir": [
+        "fb7086cf477a5ce1546bcd81ce41e9444d9db733bee48ee350a4ebd124c58fb8"
+      ]
+    },
+    "TileOps/test_upstream_public_api.py::test_public_varlen_dispatch_to_upstream[dtype1-False-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f8bb5236916e16f3000756e00a8692d67d6aca2869406b33fc3185df7f513988",
+        "f8bb5236916e16f3000756e00a8692d67d6aca2869406b33fc3185df7f513988"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_public_api.py::test_public_varlen_dispatch_to_upstream[dtype1-False-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "e3f9dd310a4ce3aaf154838b2191203c87096f80c9431a6c1eae1d7fb557827c",
+        "e3f9dd310a4ce3aaf154838b2191203c87096f80c9431a6c1eae1d7fb557827c"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_public_api.py::test_public_varlen_dispatch_to_upstream[dtype1-True-False]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "73495e1deaefdab01863e8c4c99ae202ddfe3b25a723db174a22fa6235b7482f",
+        "73495e1deaefdab01863e8c4c99ae202ddfe3b25a723db174a22fa6235b7482f"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_public_api.py::test_public_varlen_dispatch_to_upstream[dtype1-True-True]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "a10875e30af5d4c2e0ac497f5c7f56db5ed91d76c4bdd0f0bc5081bf8ed6dfd5",
+        "a10875e30af5d4c2e0ac497f5c7f56db5ed91d76c4bdd0f0bc5081bf8ed6dfd5"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_public_api.py::test_public_gather_preserves_strided_destination[cache_dtype0-out_dtype0]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c980e345d798da043a5bbdf00cc5e58f375033f543457896bac6819a88cb7e8b",
+        "c980e345d798da043a5bbdf00cc5e58f375033f543457896bac6819a88cb7e8b"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_public_api.py::test_public_gather_preserves_strided_destination[cache_dtype1-out_dtype1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3a1ac182cff6096730e113f597932c30450e6f8d935a1f56e4bdae0363725c54",
+        "3a1ac182cff6096730e113f597932c30450e6f8d935a1f56e4bdae0363725c54"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_public_api.py::test_public_gather_preserves_strided_destination[cache_dtype2-out_dtype2]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "bdea17b49cf8719f1fdb0cd6d522cad0df114c31e9e35c0eb5d3f1413c3b4339",
+        "bdea17b49cf8719f1fdb0cd6d522cad0df114c31e9e35c0eb5d3f1413c3b4339"
+      ],
+      "selected_tir": []
+    },
+    "TileOps/test_upstream_public_api.py::test_public_gather_preserves_strided_destination[cache_dtype3-out_dtype3]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c96716a73695bd597578b94036776cb063f6436e81f9cf8e0f35e95eeaef91fd",
+        "c96716a73695bd597578b94036776cb063f6436e81f9cf8e0f35e95eeaef91fd"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_aux_fi_kernel.py::test_aux_fi_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "d3c223455b6a66f95211fa0ee7059719570f6a5acae9a473a8345be0650f6c2a"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_batched_transpose_kernel.py::test_batched_transpose_kernel_runtime_compare[torch_dtype0-float32-1.3e-06-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f75398245c2468e5c7614aa744206660c4f98cb44a875633d60db3f2e0d23d95"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_batched_transpose_kernel.py::test_batched_transpose_kernel_runtime_compare[torch_dtype1-bfloat16-1.3e-06-1e-05]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "cca6c0d0b047517d9676df8b7b0d66466edf3fe22037d5e77176248d51912c6a"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_cast_back_e5m6_kernel.py::test_cast_back_e5m6_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "387318c5c8233cd165f704190774c977956f64527794a20d67fba9072f994d89"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_cast_back_kernel.py::test_cast_back_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "92ad7e01290c40a778e2e300f1f00755b51765c4c4772f1a97ce2f63447a880c"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_engram_fused_weight_kernel.py::test_engram_fused_weight_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1a93c28752ab9fd0c6940a7f3f5db1b568596d68d002da258490c43f0b50342f"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_engram_gate_kernel.py::test_engram_gate_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "55f7f748b0b2e483c847014783feebed4c57fc178dd910e012efeac813571488"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_engram_gate_kernel.py::test_engram_gate_backward_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "701a44e86b44c18075b3230712d372d022b9adc8c072e6207fe37bcaa63f88b1"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_engram_grad_w_reduce_kernel.py::test_engram_grad_w_reduce_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "9f44cfd87a1026c2ce4383c02b4d9e6c09fe14e89e7bc50a4e9afa395cb46469"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_engram_hash_kernel.py::test_engram_hash_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "98ef1c7998a28825a064b83764be67d4c8e089f99403706f758dddad8facdfc8"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_expand_kernel.py::test_expand_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "efac40452a664acea0633eb36b71ce93c0f73593593806e37ae1f0450b5f864d"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_expand_to_fused_kernel.py::test_expand_to_fused_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "18655137980a9ae9f054d6edce9458dbb4a5bab58e7a593a313e01e105673c51"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_get_fused_mapping_kernel.py::test_get_fused_mapping_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "61d0fd51a6f01ae51b8f166ca4ff9df92060f9fdc4d4d67f0b69e8a3bd424d53"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_group_count_kernel.py::test_group_count_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "fc8a7844e1f64f0cade17ee8f417275275b1849aa7a16e01f6fb312df7adfa61"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_head_compute_mix_kernel.py::test_head_compute_mix_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6a421b2087856c22f8345b59207534895475fa2dc7ce90e55a2dec99b885a45c"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_inplace_unique_group_indices_kernel.py::test_inplace_unique_group_indices_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b447637eed54b61b0b8b277ea3225899c18447e8db4fb74f89f05a20055caed2"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mask_indices_by_tp_kernel.py::test_mask_indices_by_tp_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "0f72caf4153219baf367b77a2539b38035e2434875aec98c3fcfd54be8d18645"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_expand_backward": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4be4d6c20c7f2c6cd784df48606017e829c1594bf7d9f63cd2d86e00b6e2b859"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_head_compute_mix_backward": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "1e6518d7bab7ef00c68867ab788d4a1082d3874af2fb335e8cb663e3e03b3fd5"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_pre_split_mixes_backward": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "7e3aaf621806998d3895103024967b4ef2490a7e71201d346db0827711838083"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_pre_apply_mix_backward_accumulates": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "c267b402c6a16d4f6462eb4343aefabaa15371639575dc302e60a038541f395d"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_post_backward": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f1d47c8c5148a4944641072be694a71be234533a40875d69d89688d940f5712a"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_sinkhorn_backward[1]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5c39a7459057f87b98177ef2316ff5d9388e4c69669fe55560803d253ff3d3ae"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_sinkhorn_backward[3]": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8758fb4e05ab7fc6cf25d4a5185b54802d1e6e22676a8ebf42392f0656144a61"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_normw_merge_backward_accumulates": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8b9cf7412dd8c65b0317dc5e38677964abee19d2ef03a72f313cb2ba193db259"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_mhc_backward.py::test_pre_norm_fn_forward_backward_pipeline": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "883a951f07fc371320aab5b29981613ecb4846aa880bc5af4e652b3ce97d574c",
+        "830f9ee9a019b64a86edd32c4227987f60178c3c5d95974664dbe952a4e0c647",
+        "e94e4ef669c44b2305521d12e77e8c94e3b0d9613c94617e026b3782891c316b",
+        "68facf1aa3718732443a1b88740764fce7a8551689d9a1795d0ac4bbc4f38af3"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_multilayer_recompute_kernel.py::test_multilayer_recompute_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "4960d3e6204b8a66c54e4153d175121bec33f4e3e7b075dc38f71f55c3e346af"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_norm_fn_kernel.py::test_norm_fn_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "00ac42cf0d746cabb1064377a089b04e1b2a1acd9a8f200438d46330687aeec8"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_normalize_weight_kernel.py::test_normalize_weight_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "bded40a696f761a170c0262b3fb7fb3cd473d37e2c1347a59d2d1551684be17c"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_per_block_cast_kernel.py::test_per_block_cast_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "ed59a7fd236923b838de4a1a9761e105e94ba52f2b2476f1384aeb584a759897"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_per_block_cast_lossless_kernel.py::test_per_block_cast_lossless_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "79432d60a13506cdb61126ef642ecf861a0a2643f1b534fdfe97a59e23f82382"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_per_channel_cast_and_transpose_kernel.py::test_per_channel_cast_and_transpose_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "6f36a1d384b0cd6ef08bf7a553ef9f4240450d1786c5bf6f7c2a09116d152eb2"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_per_channel_cast_fused_kernel.py::test_per_channel_cast_fused_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "5cb820bcfa332ea490e39270fe37e5b4a55580e4c0f19d0ac0e226419700a15b"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_per_channel_cast_kernel.py::test_per_channel_cast_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "21d4219a337c917fe802a733ad91a2d3f1a84316e91fae7d8b8abe604ba673d8"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_per_token_cast_kernel.py::test_per_token_cast_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f4f433d0b9f2ab4a29f1f23be3c183f2a61ccded7d2fc2afb5b8544286173dbd"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_per_token_cast_to_e5m6_kernel.py::test_per_token_cast_to_e5m6_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "f24bd20afd2e5aa9093f3f78fd418549febc28f97b571f01d175cab82d06c36a"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_post_kernel.py::test_post_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8ff66b707dec4a32076cf6b43f8039bd147178cef9eaa9579dd16bcef0db8921"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_pre_apply_mix_kernel.py::test_pre_apply_mix_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "309ab046d0849b8431fe4b110d97e2213bed710154d8cb688dbfc816827099bd"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_pre_big_fuse_kernel.py::test_pre_big_fuse_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "cfadeb468296260e6b6e905bd8c247bfd3d5e1fcad7b05620053f05d83daf2b6"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_pre_split_mixes_kernel.py::test_pre_split_mixes_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "3f94d07be4af66b2288ea9b1e7f6ca627d86c19b34d488bfc805e936d541897f"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_reduce_fused_kernel.py::test_reduce_fused_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "49020f47fb827f5d6b819b9b4fd84d55e891a41a9e3c99523529166acdd58ddb"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_sinkhorn_kernel.py::test_sinkhorn_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "10412e5fc0420f58dbab5af5a2a55ba644504e64a47f74c3050eb2105acd7434"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_swiglu_backward_and_per_token_cast_kernel.py::test_swiglu_backward_and_per_token_cast_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "b6eedb31e7ddc39a46e3b9924ac0e6a2ba9eeeaac7c3bf5eb1fd98fa998413d8"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_swiglu_forward_and_per_channel_cast_and_transpose_kernel.py::test_swiglu_forward_and_per_channel_cast_and_transpose_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "134948b82507a2847fe46f952f1e558116d45d3dfc7c4a1a99759839003ccb9f"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_swiglu_forward_and_per_token_cast_kernel.py::test_swiglu_forward_and_per_token_cast_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "cf83431da7f6243647947e6744af1ee4a639c46f49b284991ae1b2c7d18f527f"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_top2_sum_gate_kernel.py::test_top2_sum_gate_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "cf0da9f9ed02ef7927a9746c05cad4b7801e8e2dbf05f5b3b749d0bacad257af"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_topk_gate_kernel.py::test_topk_gate_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8f6c8650b9bf928b9673916fa3bb2fa9fab5412942975f52717206f08c52a5df"
+      ],
+      "selected_tir": []
+    },
+    "TileKernels/test_topk_sum_and_topk_group_idx_kernel.py::test_topk_sum_and_topk_group_idx_kernel_runtime_compare": {
+      "outcome": "upstream_numeric_pass",
+      "executed_tir": [
+        "8a9c6ed3b25913e2753aba0a77ca48f0cf7539e05793a7b1ada20ae6ec022e10"
+      ],
+      "selected_tir": []
+    }
+  }
+}

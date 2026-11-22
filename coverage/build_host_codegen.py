@@ -14,6 +14,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("repo", "mlir", "mlir-lib", "llvm", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--shared-copy-fix", action="store_true",
+                        help="apply the Engram shared async destination dependency patch to the isolated build")
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(exist_ok=True, parents=True)
@@ -26,6 +28,9 @@ def main():
     shutil.copyfile(source / "codegen_riscv.cc", out / "codegen_riscv.cc")
     patch = Path(__file__).with_name("mlir20-host.patch").resolve()
     subprocess.run(["patch", "-f", "-p1", "-i", patch], cwd=out, check=True)
+    dependency_patch = Path(__file__).resolve().parents[1]/"outputs/Engram-1900/backend.patch"
+    if args.shared_copy_fix:
+        subprocess.run(["patch", "-f", str(out/"codegen_riscv.cc"), "-i", dependency_patch], check=True)
     includes = [out / "include", source, args.mlir.resolve() / "include",
                 args.llvm.resolve() / "include", tvm / "include",
                 tvm / "3rdparty/dmlc-core/include", ffi / "include"]
@@ -48,6 +53,8 @@ def main():
         "library_sha256": sha(binary), "mlir_library_sha256": sha(args.mlir_lib),
         "tilelang_package": importlib.metadata.version("tilelang"),
         "ffi_package": importlib.metadata.version("apache-tvm-ffi")}
+    if args.shared_copy_fix:
+        origin["shared_copy_patch_sha256"] = sha(dependency_patch)
     (out / "origin.json").write_text(json.dumps(origin, indent=2) + "\n")
 
 if __name__ == "__main__":

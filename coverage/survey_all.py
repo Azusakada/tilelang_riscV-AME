@@ -13,8 +13,15 @@ def main():
     parser.add_argument("--repo",required=True,type=Path)
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--frontend-ops",type=Path)
+    parser.add_argument("--backend-survey",type=Path)
+    parser.add_argument("--host-plugin",type=Path)
+    parser.add_argument("--llc",type=Path)
     parser.add_argument("--jobs",default=2,type=int,choices=range(1,5))
+    parser.add_argument("--quant-source-arch", choices=("sm_90","sm_100"))
+    parser.add_argument("--pinned-pointer-proxy", action="store_true")
     args=parser.parse_args()
+    if args.backend_survey and (not args.host_plugin or not args.llc):
+        parser.error("the host execution survey needs --host-plugin and --llc")
     repo=args.repo.resolve()
     out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=False)
@@ -32,6 +39,12 @@ def main():
         directory=out/name
         with (out/(name+".log")).open("w") as log:
             opts=["--frontend-ops",args.frontend_ops.resolve()] if args.frontend_ops else []
+            if args.quant_source_arch:
+                opts.extend(["--quant-source-arch",args.quant_source_arch])
+            if args.pinned_pointer_proxy:
+                opts.append("--pinned-pointer-proxy")
+            if args.backend_survey:
+                opts.extend(["--backend-survey",args.backend_survey.resolve(),"--host-plugin",args.host_plugin.resolve(),"--llc",args.llc.resolve()])
             p=subprocess.run([sys.executable,trace,"--repo",repo,"--out",directory,*opts,*files],
                              stdout=log,stderr=subprocess.STDOUT)
         collected=directory/"collection.json"
@@ -64,6 +77,12 @@ def main():
                 if not file.is_file():raise ValueError(file)
                 artifacts.setdefault(k,str(file.relative_to(out)))
                 cases[n]={"status":"input_tir","tir":k,"symbol":r["symbol"],"target_requested":r["target_requested"]}
+                if args.backend_survey:
+                    invocations=r.get("invocations",[])
+                    outcome=r.get("pytest_outcome")
+                    cases[n].update(status="native_calls_passed" if outcome=="passed" and invocations else
+                                    "passed_without_kernel_execution" if outcome=="passed" else "upstream_"+str(outcome),
+                                    calls=invocations,detail=r.get("detail","").splitlines()[-3:])
             elif cases[n]["status"]!="input_tir":
                 cases[n]={"status":"upstream_skip" if r["pytest_outcome"]=="skipped" else
                            "preparation_error" if r["pytest_outcome"]=="failed" else "no_compile_observed",
@@ -72,7 +91,7 @@ def main():
             for lib in ("TileOps","TileKernels")}
     process_errors=[{"batch":b["name"],"files":b["files"],"exit":b["exit"]}
                     for b in batches if not b["collected"] or b["exit"] not in (0,1)]
-    summary={"stage":"input TIR only","counts":counts,"unique_tir":len(artifacts),
+    summary={"stage":("upstream assertions on native scalar code" if args.backend_survey else "input TIR only"),"counts":counts,"unique_tir":len(artifacts),
              "collection_or_process_errors":process_errors,"artifacts":artifacts,"cases":cases}
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(counts,flush=True)

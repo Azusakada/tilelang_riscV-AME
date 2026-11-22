@@ -1,0 +1,101 @@
+--- a/codegen_riscv.cc
++++ b/codegen_riscv.cc
+@@ -796,7 +796,7 @@
+ 
+ mlir::Value CreateIntegerConstant(mlir::OpBuilder &builder, mlir::Location loc,
+                                   mlir::Type type, int64_t value) {
+-  return builder.create<mlir::arith::ConstantIntOp>(loc, type, value);
++  return builder.create<mlir::arith::ConstantIntOp>(loc, value, type);
+ }
+ 
+ mlir::Value LowerFastFloatDivide(mlir::OpBuilder &builder, mlir::Location loc,
+@@ -2198,7 +2198,7 @@
+     if (type.isIndex()) {
+       return builder_.create<mlir::arith::ConstantIndexOp>(loc_, value);
+     }
+-    return builder_.create<mlir::arith::ConstantIntOp>(loc_, type, value);
++    return builder_.create<mlir::arith::ConstantIntOp>(loc_, value, type);
+   }
+ 
+   mlir::Value ZeroIndex() {
+@@ -2976,9 +2976,9 @@
+     }
+ 
+     mlir::MemRefType result_type =
+-        mlir::memref::SubViewOp::inferRankReducedResultType(
++        mlir::cast<mlir::MemRefType>(mlir::memref::SubViewOp::inferRankReducedResultType(
+             LowerStaticShape(buffer->shape), backing_type, offsets, sizes,
+-            strides);
++            strides));
+     return builder_
+         .create<mlir::memref::SubViewOp>(loc_, result_type, binding.backing,
+                                          offsets, sizes, strides)
+@@ -5667,7 +5667,7 @@
+       return builder_.create<mlir::vector::TransferReadOp>(
+           loc_, vector_type, memref,
+           LowerVectorTransferAccessIndices(indices, access),
+-          std::optional<mlir::Value>(padding), llvm::ArrayRef<bool>(in_bounds));
++          padding, llvm::ArrayRef<bool>(in_bounds));
+     }
+ 
+     llvm::SmallVector<llvm::SmallVector<mlir::Value, 4>, 8> lane_indices =
+@@ -6512,7 +6512,7 @@
+     if (mlir::isa<mlir::FloatType>(value_type)) {
+       mlir::Type zero_type = value_type;
+       mlir::Value zero = builder_.create<mlir::arith::ConstantFloatOp>(
+-          loc_, mlir::cast<mlir::FloatType>(zero_type), llvm::APFloat(0.0));
++          loc_, llvm::APFloat::getZero(mlir::cast<mlir::FloatType>(zero_type).getFloatSemantics()), mlir::cast<mlir::FloatType>(zero_type));
+       return builder_.create<mlir::arith::CmpFOp>(
+           loc_, mlir::arith::CmpFPredicate::UNE, value, zero);
+     }
+@@ -7679,12 +7679,12 @@
+ 
+     mlir::MemRefType result_type;
+     if (target_buffer->shape.size() == source_region->region.size()) {
+-      result_type = mlir::memref::SubViewOp::inferResultType(
+-          source_type, offsets, sizes, strides);
++      result_type = mlir::cast<mlir::MemRefType>(mlir::memref::SubViewOp::inferResultType(
++          source_type, offsets, sizes, strides));
+     } else {
+-      result_type = mlir::memref::SubViewOp::inferRankReducedResultType(
++      result_type = mlir::cast<mlir::MemRefType>(mlir::memref::SubViewOp::inferRankReducedResultType(
+           LowerStaticShape(target_buffer->shape), source_type, offsets, sizes,
+-          strides);
++          strides));
+     }
+ 
+     return builder_
+@@ -7754,8 +7754,8 @@
+         LowerRegionSizes(region->region);
+     llvm::SmallVector<mlir::OpFoldResult, 4> strides =
+         UnitStrides(region->region.size());
+-    mlir::MemRefType result_type = mlir::memref::SubViewOp::inferResultType(
+-        source_type, offsets, sizes, strides);
++    mlir::MemRefType result_type = mlir::cast<mlir::MemRefType>(mlir::memref::SubViewOp::inferResultType(
++        source_type, offsets, sizes, strides));
+     return builder_
+         .create<mlir::memref::SubViewOp>(loc_, result_type, source, offsets,
+                                          sizes, strides)
+@@ -7784,9 +7784,9 @@
+     llvm::SmallVector<mlir::OpFoldResult, 4> strides =
+         UnitStrides(region->region.size());
+     mlir::MemRefType result_type =
+-        mlir::memref::SubViewOp::inferRankReducedResultType(
++        mlir::cast<mlir::MemRefType>(mlir::memref::SubViewOp::inferRankReducedResultType(
+             LowerStaticShape(logical_extents), source_type, offsets, sizes,
+-            strides);
++            strides));
+     return builder_
+         .create<mlir::memref::SubViewOp>(loc_, result_type, source, offsets,
+                                          sizes, strides)
+--- a/include/tvm/target/target_kind.h
++++ b/include/tvm/target/target_kind.h
+@@ -66,6 +66,8 @@
+ /*! \brief Target kind, specifies the kind of the target */
+ class TargetKindNode : public Object {
+  public:
++  TargetKindNode() = default;
++  TargetKindNode(const TargetKindNode&) = delete;
+   /*! \brief Name of the target kind */
+   ffi::String name;
+   /*! \brief Device type of target kind */

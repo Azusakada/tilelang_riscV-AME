@@ -1,0 +1,232 @@
+{
+  "target_execution": "archived SG2044 gem5",
+  "sources": {
+    "tilekernels_commit": "36d9e45d38e204ebb87e6f6e833821eee0482fe5",
+    "operators": {
+      "engram_fused_weight_kernel.py": "e9a06d101f90a3049292854aa4824e3a1738a6bc3022049a4062dba2b575d65f",
+      "engram_gate_kernel.py": "a4634d4779258470e7aacb45026b99390d2a89eb5317f803abe81b95c9c03307"
+    },
+    "backend_cpp_before": "823b3ac51cb550f9a209891c3d973ca72a36542f962ea0634b05d22a31c2558d",
+    "backend_cpp_after": "2894226aac9543cf8c2736b8cff1a423fbd29ae63fc3bd5ea4e496b21df3806a",
+    "patch": "ec166c3c29eaf1baf73704954ed30428f16bf6477b43bbc9a2fc8680b32848cf"
+  },
+  "rechecked_paths": {
+    "weight": {
+      "tilelang_mlir_sha256": "a93c136391fc5edbf7b8a3d3dab15c58e69523a1b60eb7c83a0219f21f1208ef",
+      "elf_sha256": "74d5d41cdfc62ce395e6282b4c4db1986f46377ff7dd02264bde6f8d9dc2213d",
+      "isa_instruction": "mmul.ew",
+      "logical_tile_products": 128,
+      "cpu_model": "BaseMinorCPU",
+      "output_bytes": 4096
+    },
+    "forward": {
+      "tilelang_mlir_sha256": "456db1d37123b4d37ed2178e8a0799a41decc4d0ada404a6389e1fc0bbb8bcb8",
+      "elf_sha256": "83d46933cbddccbd7e0c46ccf5e02bffd97c5c8fb5220f34863702ad74558efe",
+      "isa_instruction": "mmul.ew",
+      "logical_tile_products": 2048,
+      "cpu_model": "BaseMinorCPU",
+      "output_bytes": 8320
+    },
+    "backward": {
+      "tilelang_mlir_sha256": "2972490cfd6fe396c7baadf71dfb44af0a074bbe459033c8dd692d2f43e619e4",
+      "elf_sha256": "1ada09d9c73c40efbcf01a199740a2794b772ba10a7ed18d576193af3ed1a318",
+      "isa_instruction": "mmul.ew",
+      "logical_tile_products": 1024,
+      "cpu_model": "BaseAtomicSimpleCPU",
+      "output_bytes": 69632
+    }
+  },
+  "gate_regression": {
+    "input": "K=W=1, V=0, X[p]=p+1",
+    "coordinate": [
+      0,
+      0,
+      8
+    ],
+    "host_replay": "arm64-Darwin",
+    "sg_existing_tests_passed": 22,
+    "compiler_cases": {
+      "original": {
+        "gate_regression_failures": 1,
+        "events_at_first_failure": [
+          {
+            "line": 1511,
+            "event": "store_kv",
+            "value": 1.0
+          },
+          {
+            "line": 1535,
+            "event": "store_x",
+            "value": 2.0
+          },
+          {
+            "line": 1547,
+            "event": "load_x",
+            "value": 2.0
+          },
+          {
+            "line": 1552,
+            "event": "load_kv",
+            "value": 1.0
+          },
+          {
+            "line": 1569,
+            "event": "store_y",
+            "value": 3.0
+          }
+        ],
+        "mismatches_y_by_length": {
+          "1": 0,
+          "2": 992,
+          "3": 1984
+        }
+      },
+      "patched": {
+        "gate_regression_failures": 0,
+        "events_at_first_failure": [
+          {
+            "line": 1592,
+            "event": "load_x",
+            "value": 1.0
+          },
+          {
+            "line": 1597,
+            "event": "load_kv",
+            "value": 0.0
+          },
+          {
+            "line": 1616,
+            "event": "store_y",
+            "value": 1.0
+          },
+          {
+            "line": 1549,
+            "event": "store_kv",
+            "value": 1.0
+          },
+          {
+            "line": 1573,
+            "event": "store_x",
+            "value": 2.0
+          }
+        ],
+        "mismatches_y_by_length": {
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      }
+    },
+    "sg_shape_and_input_regression": {
+      "original": {
+        "total_cases": 32,
+        "failed_cases": 24
+      },
+      "patched": {
+        "total_cases": 32,
+        "failed_cases": 0
+      }
+    },
+    "agent_evidence": {
+      "trace_review": "outputs/engram-ir-trace-2026-11-06/agent_gate_forward.txt",
+      "backend_patch": "outputs/Engram-1900/backend.patch",
+      "dot_at_second_position_before_fix": 528.0,
+      "expected_dot": 1024.0
+    }
+  },
+  "generated_candidates": {
+    "copy_once_mlir_sha256": "9821f227fd0753735b8212b887a7e7b6b7376a6d46563c01ed95e9a4afa02e6e",
+    "fused_target_ir_sha256": "82fb5f3f4a9ee08c636d07f9b98305c0d00597adc58805a2ffbefd7c3f3083ad",
+    "copy_once_target_ir_sha256": "b879548e04bd6ba71874ff3fa998e82f9be4df3cde08888f82b68795b742696d",
+    "changed_loop_bounds": 2
+  },
+  "selection": {
+    "correctness": "PyTorch tolerances and bitwise CPU equality",
+    "cpu_model": "MinorCPU",
+    "n": 2,
+    "cycles": {
+      "forward-auto": 90029052,
+      "forward-fused": 89437532,
+      "forward-copy-once": 61946637
+    },
+    "winner": "forward-copy-once",
+    "cycles_saved": 28082415,
+    "input_and_config": {
+      "operator": "forward",
+      "n": 2,
+      "outputs": [
+        {
+          "name": "y",
+          "shape": [
+            2,
+            4,
+            512
+          ],
+          "dtype": "bfloat16",
+          "atol": 1e-05,
+          "rtol": 0.016
+        },
+        {
+          "name": "dot",
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "float32",
+          "atol": 2e-05,
+          "rtol": 0.0001
+        },
+        {
+          "name": "gate",
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "float32",
+          "atol": 2e-05,
+          "rtol": 0.0001
+        },
+        {
+          "name": "rx",
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "float32",
+          "atol": 2e-05,
+          "rtol": 0.0001
+        },
+        {
+          "name": "rk",
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "float32",
+          "atol": 2e-05,
+          "rtol": 0.0001
+        }
+      ],
+      "files": {
+        "buf1.bin": "12d50484a61656c0186af22caa36adb12a3f79e298a245e83df7dc9bf610dd5a",
+        "buf0.bin": "0415d96dfb65ba9970630e395187bd177772b4087369b34a65b1934ec0cb2978",
+        "buf2.bin": "76ddace050193392c514136a0a609729566ffe46f333ac7780c75b42aca81338",
+        "buf3.bin": "d0d0d62c976e205c8ce2f2c822a84e5ba8a75b5222012bc13c48ee0b938618f4",
+        "rx.torch": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+        "dot.torch": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+        "y.torch": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+        "gate.torch": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+        "rk.torch": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+        "y.cpu": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+        "gate.cpu": "2fe732b657320801645e67b77950c6bd00343f379ea38990400bdbebd9b8a2c3",
+        "dot.cpu": "12c9a99afcb3bf8ef42c12e4e71ee850996555e963ffb0c6df3261bb5411340b",
+        "rx.cpu": "e336a36311c475d7bbaac0a20bc6f403abff80d20f24c957d78e7a1808b4aa66",
+        "rk.cpu": "2d1c5d2be9e316e42a75d3266d41141d17100937a9be5da055f8026809e6ad7a"
+      },
+      "config": "a75ae713b8fd6a9c7b0f8541e120183e1cf50691202200590c57d9a9ecc8e19c",
+      "simulator": "ca5dfffe0db6327e345c12aa49a080373ff419ee",
+      "driver": "9e556b586ac66ee1d2d1140d123185d370d8bce5e512075bb2ae3bca1b04a258"
+    }
+  },
+  "weight_wrong_add_excluded_elements": 1024
+}

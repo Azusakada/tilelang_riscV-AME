@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(ame_pointwise LANGUAGES C CXX)
+find_package(MLIR REQUIRED CONFIG)
+add_executable(ame-pointwise pointwise.cpp)
+target_compile_features(ame-pointwise PRIVATE cxx_std_17)
+target_include_directories(ame-pointwise SYSTEM PRIVATE ${MLIR_INCLUDE_DIRS} ${LLVM_INCLUDE_DIRS})
+target_link_libraries(ame-pointwise PRIVATE MLIRArithDialect MLIRFuncDialect MLIRMemRefDialect MLIRSCFDialect MLIRParser MLIRIR)

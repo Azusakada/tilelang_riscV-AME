@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(gate_ame LANGUAGES C CXX)
+find_package(MLIR REQUIRED CONFIG)
+add_executable(select-ame-products select.cpp)
+target_compile_features(select-ame-products PRIVATE cxx_std_17)
+target_include_directories(select-ame-products SYSTEM PRIVATE ${MLIR_INCLUDE_DIRS} ${LLVM_INCLUDE_DIRS})
+target_link_libraries(select-ame-products PRIVATE MLIRArithDialect MLIRFuncDialect MLIRMemRefDialect MLIRSCFDialect MLIRParser MLIRIR)

@@ -1,0 +1,18 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        2,
+        256
+      ],
+      "rtol": 0.0001,
+      "atol": 0.0001
+    }
+  ],
+  "program_id": "0ccbe0f00118598c1242287d7da104677689e5e59522c1028c63973d53b0adc9",
+  "upstream_test": "TileOps/test_reduction.py::test_softmax_float32_runtime_compare[softmax-<lambda>]"
+}

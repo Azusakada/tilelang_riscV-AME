@@ -1,0 +1,23 @@
+{
+  "source": "baseline.mlir",
+  "backend": "ztt",
+  "upstream_test": "TileOps/test_gemm.py::test_gemm_basic_runtime_compare[dtype0-False-False]",
+  "program_id": "cb406f3d1e7667a066611ed3898d8a43df90f8337ce296bde055140a76a12e5c",
+  "seeds": [
+    7,
+    29,
+    101
+  ],
+  "outputs": [
+    {
+      "name": "buffer-2",
+      "shape": [
+        5,
+        7
+      ],
+      "dtype": "float16",
+      "atol": 0.002,
+      "rtol": 0.01
+    }
+  ]
+}

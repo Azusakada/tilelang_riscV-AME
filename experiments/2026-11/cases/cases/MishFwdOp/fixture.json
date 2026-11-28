@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "361c45bcefbb71a33da344ab17469ab65bd9f5a3ccb384272b8092bec3c90ee3",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[MishFwdKernel-<lambda>-<lambda>-1e-05-1e-05]"
+}

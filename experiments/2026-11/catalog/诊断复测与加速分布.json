@@ -1,0 +1,5019 @@
+{
+  "scope": "253项固定清单。沿用旧记录中数值通过的144项，另对13项做诊断重放。默认模拟参数下原版与候选各测两遍，周期覆盖完整调用，多输入时每轮取和。关闭提前访存的单独对照只用于定位警告。",
+  "original_evidence": "outputs/AKO4ALL全清单适配/逐项证据.json",
+  "original_ledger_sha256": "e0a77cd153346af9f79e6fd06b31f4b4ceb2713f77ec68603bb564c486572479",
+  "results": {
+    "count": 157,
+    "improved": 81,
+    "unchanged": 42,
+    "slower": 34,
+    "median_percent": 0.02083425896683977,
+    "median_among_improvements": 5.865697190980312,
+    "median_among_slowdowns": 2.5205870082281367,
+    "positive_bins_le5_le10_le25_le90_gt90": [
+      36,
+      20,
+      18,
+      0,
+      7
+    ]
+  },
+  "ame_candidates": {
+    "count": 9,
+    "improved": 9,
+    "unchanged": 0,
+    "slower": 0,
+    "median_percent": 95.43242958219086,
+    "median_among_improvements": 95.43242958219086,
+    "median_among_slowdowns": null,
+    "positive_bins_le5_le10_le25_le90_gt90": [
+      1,
+      1,
+      0,
+      0,
+      7
+    ]
+  },
+  "ordinary_candidates": {
+    "count": 148,
+    "improved": 72,
+    "unchanged": 42,
+    "slower": 34,
+    "median_percent": 0.0,
+    "median_among_improvements": 5.653910917303945,
+    "median_among_slowdowns": 2.5205870082281367,
+    "positive_bins_le5_le10_le25_le90_gt90": [
+      35,
+      19,
+      18,
+      0,
+      0
+    ]
+  },
+  "warnings": {
+    "TileOps/DSADecodeWithKVCacheFwdOp": {
+      "same_elf": "c5140090edf354aa273b706307ab148b0184ab6e9e5b9ff556278c8d7cb8210d",
+      "default_warns": {
+        "read to address 0 size=1": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/DSADecodeWithKVCacheFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/DSADecodeWithKVCacheFwdOp/gem5.log"
+    },
+    "TileOps/NSATopKVarlenFwdOp": {
+      "same_elf": "ddf66d85898ca6c36b12389e64e40314587088ef6847fa067d5d0519af21ee95",
+      "default_warns": {
+        "read to address 0x8 size=4": 4
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/NSATopKVarlenFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/NSATopKVarlenFwdOp/gem5.log"
+    },
+    "TileOps/TopKSelectFwdOp": {
+      "same_elf": "206fb46f9805a780e26abb89f00622ae83e05680c8cded7ac646b23ca7bb63d2",
+      "default_warns": {
+        "read to address 0 size=4": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/TopKSelectFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/TopKSelectFwdOp/gem5.log"
+    },
+    "TileOps/PowFwdOp": {
+      "same_elf": "990770f2c04d1d07f4b00797da047fefe7bb98c33175af9b5983ca2fdf15db06",
+      "default_warns": {
+        "read to address 0 size=1": 1,
+        "read to address 0x440 size=1": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/PowFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/PowFwdOp/gem5.log"
+    },
+    "TileOps/MaxPool1dIndicesFwdOp": {
+      "same_elf": "19cdd2b70221c570cbc2635929cd240e94ef4a3bd1ebc878ac95e6a667e7c88a",
+      "default_warns": {
+        "read to address 0x7fc00000 size=4": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/MaxPool1dIndicesFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/MaxPool1dIndicesFwdOp/gem5.log"
+    },
+    "TileOps/MaxPool3dIndicesFwdOp": {
+      "same_elf": "aa46f882e1f99dfdf4add585431f7a0b562510062bb6a0830e88a96c0dc399c5",
+      "default_warns": {
+        "read to address 0 size=1": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/MaxPool3dIndicesFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/MaxPool3dIndicesFwdOp/gem5.log"
+    },
+    "TileOps/INT8QuantPerChannelFwdOp": {
+      "same_elf": "47958dbc62ea95892345f2ce0afed43a33bc28208ab0b5977904c337051adbd7",
+      "default_warns": {
+        "read to address 0 size=1": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/INT8QuantPerChannelFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/INT8QuantPerChannelFwdOp/gem5.log"
+    },
+    "TileOps/SmoothQuantFwdOp": {
+      "same_elf": "c6b52cff956197a21dd249ddacaf111dfd2cfb18e0a5e26654b25eef15ee124f",
+      "default_warns": {
+        "read to address 0 size=1": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/SmoothQuantFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/SmoothQuantFwdOp/gem5.log"
+    },
+    "TileOps/VarMeanFwdOp": {
+      "same_elf": "0e27a6e6346f187a45c0c0f0ab85d313bafb57883c057abd6232b70ddab866af",
+      "default_warns": {
+        "read to address 0 size=1": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/VarMeanFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/VarMeanFwdOp/gem5.log"
+    },
+    "TileOps/AllFwdOp": {
+      "same_elf": "0118ecf89130625fdcff3cd6a4f3a58cabd79d79162b72bfd9f079752bef6c0f",
+      "default_warns": {
+        "read to address 0x60 size=4": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/AllFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/AllFwdOp/gem5.log"
+    },
+    "TileOps/AnyFwdOp": {
+      "same_elf": "15e58dd2bc3bdc64085c2f5c836f1bd744c72933205d12e2b11d08abcb2280c7",
+      "default_warns": {
+        "read to address 0x60 size=4": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/AnyFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/AnyFwdOp/gem5.log"
+    },
+    "TileOps/CumsumFwdOp": {
+      "same_elf": "5ce70bf5c709f6a81f85e15883d1f991424ff2f7206d2dbd75934b4c8055706d",
+      "default_warns": {
+        "read to address 0 size=1": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/CumsumFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/CumsumFwdOp/gem5.log"
+    },
+    "TileOps/CumprodFwdOp": {
+      "same_elf": "706568bd0be84d30be045b03708ef27b1eb5103ad088df21b1033342e8753901",
+      "default_warns": {
+        "read to address 0 size=1": 1
+      },
+      "default_matches": true,
+      "early_issue_off_warns": {},
+      "early_issue_off_matches": true,
+      "default_log": "work/ako-failure-analysis/CumprodFwdOp/gem5.log",
+      "controlled_log": "work/ako-failure-analysis/late-issue/CumprodFwdOp/gem5.log"
+    }
+  },
+  "pass_experiments": {
+    "WhereFwdOp": {
+      "both": {
+        "gem5_complete_call_cycles": [
+          1953286,
+          1953286
+        ],
+        "saved_percent": 23.128,
+        "evidence": "work/ako-failure-analysis/ablation/WhereFwdOp/both/rounds/20261128-210526-jqvolo_k/result.json"
+      },
+      "common": {
+        "gem5_complete_call_cycles": [
+          2540972,
+          2540972
+        ],
+        "saved_percent": 0.0,
+        "evidence": "work/ako-failure-analysis/ablation/WhereFwdOp/common/rounds/20261128-210526-22r49jo5/result.json"
+      },
+      "range": {
+        "gem5_complete_call_cycles": [
+          1953286,
+          1953286
+        ],
+        "saved_percent": 23.128,
+        "evidence": "work/ako-failure-analysis/ablation/WhereFwdOp/range/rounds/20261128-210526-t15v76t3/result.json"
+      },
+      "licm": {
+        "gem5_complete_call_cycles": [
+          2540972,
+          2540972
+        ],
+        "saved_percent": 0.0,
+        "evidence": "work/ako-failure-analysis/ablation/WhereFwdOp/licm/rounds/20261128-210526-zyjttcj0/result.json"
+      }
+    },
+    "get_expand_to_fused_kernel": {
+      "both": {
+        "gem5_complete_call_cycles": [
+          5427706,
+          5427706
+        ],
+        "saved_percent": -31.792,
+        "evidence": "work/ako-failure-analysis/ablation/get_expand_to_fused_kernel/both/rounds/20261128-210454-7ir6t52o/result.json"
+      },
+      "common": {
+        "gem5_complete_call_cycles": [
+          4118374,
+          4118374
+        ],
+        "saved_percent": 0.0,
+        "evidence": "work/ako-failure-analysis/ablation/get_expand_to_fused_kernel/common/rounds/20261128-210454-gtl121ja/result.json"
+      },
+      "range": {
+        "gem5_complete_call_cycles": [
+          5427706,
+          5427706
+        ],
+        "saved_percent": -31.792,
+        "evidence": "work/ako-failure-analysis/ablation/get_expand_to_fused_kernel/range/rounds/20261128-210454-2qfmylf2/result.json"
+      },
+      "licm": {
+        "gem5_complete_call_cycles": [
+          4118374,
+          4118374
+        ],
+        "saved_percent": 0.0,
+        "evidence": "work/ako-failure-analysis/ablation/get_expand_to_fused_kernel/licm/rounds/20261128-210454-79qrw0ix/result.json"
+      }
+    }
+  },
+  "items": {
+    "TileOps/GQADenseFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GQADenseFwdOp/rounds/20261128-202245-rdyy_qal/result.json",
+      "baseline": [
+        387202,
+        387202
+      ],
+      "candidate": [
+        368001,
+        368001
+      ],
+      "saved_percent": 4.958910336206945,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/GQAVarlenFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "缺能独立核对完整输出的输入、调用参数或测试驱动",
+      "catalog_record": null
+    },
+    "TileOps/GQAPagedFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "含共享存储的输入须重建别名关系；多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/GQAPrefillPagedWithKVCacheFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局；多次调用、输入有副作用或独立断言未覆盖全部输出；显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/GQABwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GQABwdOp/rounds/20261128-203029-f6e7suyl/result.json",
+      "baseline": [
+        229583,
+        229583
+      ],
+      "candidate": [
+        229583,
+        229583
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MHADecodePagedWithKVCacheFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/MLADecodeWithKVCacheFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MLADecodeWithKVCacheFwdOp/rounds/20261128-201948-fyx_mug8/result.json",
+      "baseline": [
+        10844145,
+        10844145
+      ],
+      "candidate": [
+        10623635,
+        10623635
+      ],
+      "saved_percent": 2.0334475424295784,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/DSADecodeWithKVCacheFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--DSADecodeWithKVCacheFwdOp/rounds/20261128-201723-dgzxr2yd/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/DSADecodeWithKVCacheFwdOp/rounds/20261128-210240-gn7b99cq/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        2162802,
+        2162802
+      ],
+      "candidate": [
+        2041345,
+        2041345
+      ],
+      "saved_percent": 5.615724416751977,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/NSACompressedVarlenFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--NSACompressedVarlenFwdOp/rounds/20261128-202338-3daxza_g/result.json",
+      "baseline": [
+        362728,
+        362728
+      ],
+      "candidate": [
+        345063,
+        345063
+      ],
+      "saved_percent": 4.870040360821337,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/NSATopKVarlenFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--NSATopKVarlenFwdOp/rounds/20261128-202033-7e_hp4ue/result.json",
+      "diagnostic_pair": [
+        "work/ako-failure-analysis/NSATopKVarlenFwdOp/result.json",
+        "work/ako-failure-analysis/repeat/NSATopKVarlenFwdOp/result.json"
+      ],
+      "previous_reason": "gem5 报告访存异常，地址 0x8",
+      "baseline": [
+        1172147506,
+        1172147506
+      ],
+      "candidate": [
+        1200395927,
+        1200395927
+      ],
+      "saved_percent": -2.4099715142848144,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/NSAVarlenFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--NSAVarlenFwdOp/rounds/20261128-202344-izye1tp2/result.json",
+      "baseline": [
+        645004,
+        645004
+      ],
+      "candidate": [
+        640231,
+        640231
+      ],
+      "saved_percent": 0.7399954108811779,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MLAPagedFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/MLAVarlenFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试；缺同版本程序与测试标识的对应",
+      "catalog_record": null
+    },
+    "TileOps/PagedKVCacheWriteFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局；显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/MLAKVCacheWriteFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/MergeAttentionStatesFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/DSAPagedFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/PagedKVCacheGatherFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局；多次调用、输入有副作用或独立断言未覆盖全部输出；显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/FP8LightningIndexerFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileOps/TopKSelectFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--TopKSelectFwdOp/rounds/20261128-202348-st8nc4z0/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/TopKSelectFwdOp/rounds/20261128-210240-ywfe0qn7/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        11954016,
+        11954016
+      ],
+      "candidate": [
+        12904847,
+        12904847
+      ],
+      "saved_percent": -7.954071669303442,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/Conv1dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--Conv1dFwdOp/rounds/20261128-201652-fv851p3u/result.json",
+      "baseline": [
+        222894,
+        222894
+      ],
+      "candidate": [
+        222894,
+        222894
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/Conv2dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--Conv2dFwdOp/rounds/20261128-201701-ywczsj1u/result.json",
+      "baseline": [
+        371783,
+        371783
+      ],
+      "candidate": [
+        371783,
+        371783
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/Conv3dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--Conv3dFwdOp/rounds/20261128-201704-pte0vsr2/result.json",
+      "baseline": [
+        293004,
+        293004
+      ],
+      "candidate": [
+        293004,
+        293004
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/PreluFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--PreluFwdOp/rounds/20261128-202102-jgqprhnx/result.json",
+      "baseline": [
+        768845,
+        768845
+      ],
+      "candidate": [
+        665715,
+        665715
+      ],
+      "saved_percent": 13.413626933907352,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaskedFillTensorFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MaskedFillTensorFwdOp/rounds/20261128-201949-2o0lcvha/result.json",
+      "baseline": [
+        1769596,
+        1769596
+      ],
+      "candidate": [
+        1575475,
+        1575475
+      ],
+      "saved_percent": 10.969791975117483,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaskedFillScalarFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MaskedFillScalarFwdOp/rounds/20261128-201949-kd577iot/result.json",
+      "baseline": [
+        1686052,
+        1686052
+      ],
+      "candidate": [
+        1683905,
+        1683905
+      ],
+      "saved_percent": 0.1273388958347721,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AddFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AddFwdOp/rounds/20261128-201204-8iyaovb2/result.json",
+      "baseline": [
+        1433948,
+        1433948
+      ],
+      "candidate": [
+        56603,
+        56603
+      ],
+      "saved_percent": 96.05264626053386,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 144,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 144,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SubFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SubFwdOp/rounds/20261128-201738-uvds6dwp/result.json",
+      "baseline": [
+        1433948,
+        1433948
+      ],
+      "candidate": [
+        56603,
+        56603
+      ],
+      "saved_percent": 96.05264626053386,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 144,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 144,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MulFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MulFwdOp/rounds/20261128-201520-ron_kn0y/result.json",
+      "baseline": [
+        1433948,
+        1433948
+      ],
+      "candidate": [
+        56603,
+        56603
+      ],
+      "saved_percent": 96.05264626053386,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 144,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 144,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/DivFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--DivFwdOp/rounds/20261128-201307-m4kyrk7g/result.json",
+      "baseline": [
+        478699,
+        478699
+      ],
+      "candidate": [
+        417173,
+        417173
+      ],
+      "saved_percent": 12.852752982563153,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/RemainderFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--RemainderFwdOp/rounds/20261128-201609-d8oe6ug3/result.json",
+      "baseline": [
+        920792,
+        920792
+      ],
+      "candidate": [
+        943235,
+        943235
+      ],
+      "saved_percent": -2.437358274181367,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/PowFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--PowFwdOp/rounds/20261128-201536-vbnsoz_p/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/PowFwdOp/rounds/20261128-210240-hj0fbmsk/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        2051156,
+        2051156
+      ],
+      "candidate": [
+        1960511,
+        1960511
+      ],
+      "saved_percent": 4.419215310780844,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/FloorDivideFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/LerpScalarFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LerpScalarFwdOp/rounds/20261128-201421-dx7ullkj/result.json",
+      "baseline": [
+        465317,
+        465317
+      ],
+      "candidate": [
+        457303,
+        457303
+      ],
+      "saved_percent": 1.722266755781543,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaximumFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MaximumFwdOp/rounds/20261128-201458-ogu30m73/result.json",
+      "baseline": [
+        528979,
+        528979
+      ],
+      "candidate": [
+        498869,
+        498869
+      ],
+      "saved_percent": 5.692097417855912,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MinimumFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MinimumFwdOp/rounds/20261128-201518-tsxlnnkq/result.json",
+      "baseline": [
+        523261,
+        523261
+      ],
+      "candidate": [
+        498767,
+        498767
+      ],
+      "saved_percent": 4.681029161355421,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/EqFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--EqFwdOp/rounds/20261128-201735-lbfpt3rh/result.json",
+      "baseline": [
+        492355,
+        492355
+      ],
+      "candidate": [
+        416908,
+        416908
+      ],
+      "saved_percent": 15.323699363264309,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/NeFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--NeFwdOp/rounds/20261128-202051-kqniw2mr/result.json",
+      "baseline": [
+        492355,
+        492355
+      ],
+      "candidate": [
+        423432,
+        423432
+      ],
+      "saved_percent": 13.998639193265017,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/GtFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GtFwdOp/rounds/20261128-201811-g05dmyh4/result.json",
+      "baseline": [
+        492355,
+        492355
+      ],
+      "candidate": [
+        416908,
+        416908
+      ],
+      "saved_percent": 15.323699363264309,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LtFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LtFwdOp/rounds/20261128-201925-1rpawam_/result.json",
+      "baseline": [
+        492355,
+        492355
+      ],
+      "candidate": [
+        416908,
+        416908
+      ],
+      "saved_percent": 15.323699363264309,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/GeFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GeFwdOp/rounds/20261128-201735-yo1x6_fb/result.json",
+      "baseline": [
+        492355,
+        492355
+      ],
+      "candidate": [
+        416908,
+        416908
+      ],
+      "saved_percent": 15.323699363264309,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LeFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LeFwdOp/rounds/20261128-201856-sm2z0v10/result.json",
+      "baseline": [
+        492355,
+        492355
+      ],
+      "candidate": [
+        416908,
+        416908
+      ],
+      "saved_percent": 15.323699363264309,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LogicalAndFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LogicalAndFwdOp/rounds/20261128-201923-9a3_3hsh/result.json",
+      "baseline": [
+        478299,
+        478299
+      ],
+      "candidate": [
+        443611,
+        443611
+      ],
+      "saved_percent": 7.252367243084345,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LogicalOrFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LogicalOrFwdOp/rounds/20261128-201925-y2_3cp66/result.json",
+      "baseline": [
+        478299,
+        478299
+      ],
+      "candidate": [
+        443611,
+        443611
+      ],
+      "saved_percent": 7.252367243084345,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/BitwiseAndFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--BitwiseAndFwdOp/rounds/20261128-201602-q_0euds6/result.json",
+      "baseline": [
+        417224,
+        417224
+      ],
+      "candidate": [
+        19057,
+        19057
+      ],
+      "saved_percent": 95.43242958219086,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 48,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 48,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/BitwiseOrFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--BitwiseOrFwdOp/rounds/20261128-201615-l1tpf_8t/result.json",
+      "baseline": [
+        417224,
+        417224
+      ],
+      "candidate": [
+        19057,
+        19057
+      ],
+      "saved_percent": 95.43242958219086,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 48,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 48,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/BitwiseXorFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--BitwiseXorFwdOp/rounds/20261128-201626-pzh6ynuy/result.json",
+      "baseline": [
+        417224,
+        417224
+      ],
+      "candidate": [
+        19057,
+        19057
+      ],
+      "saved_percent": 95.43242958219086,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 48,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 48,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SiluAndMulFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SiluAndMulFwdOp/rounds/20261128-201658-_40ke5uq/result.json",
+      "baseline": [
+        973645,
+        973645
+      ],
+      "candidate": [
+        973645,
+        973645
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/GeluAndMulFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GeluAndMulFwdOp/rounds/20261128-201337-nj7zp8nf/result.json",
+      "baseline": [
+        767497,
+        767497
+      ],
+      "candidate": [
+        767497,
+        767497
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/GeluTanhAndMulFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GeluTanhAndMulFwdOp/rounds/20261128-201352-vp3gehz_/result.json",
+      "baseline": [
+        713560,
+        713560
+      ],
+      "candidate": [
+        713560,
+        713560
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AlibiFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/SinusoidalFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/WhereFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--WhereFwdOp/rounds/20261128-202155-6uokb2_4/result.json",
+      "baseline": [
+        2540972,
+        2540972
+      ],
+      "candidate": [
+        1953286,
+        1953286
+      ],
+      "saved_percent": 23.12839338646786,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LerpTensorFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LerpTensorFwdOp/rounds/20261128-201906-kti3cscq/result.json",
+      "baseline": [
+        2513800,
+        2513800
+      ],
+      "candidate": [
+        2099983,
+        2099983
+      ],
+      "saved_percent": 16.461810804359935,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ReluFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ReluFwdOp/rounds/20261128-201603-oae3kcgd/result.json",
+      "baseline": [
+        367327,
+        367327
+      ],
+      "candidate": [
+        387967,
+        387967
+      ],
+      "saved_percent": -5.618971651961324,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/GeluFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GeluFwdOp/rounds/20261128-201348-50d_3r1t/result.json",
+      "baseline": [
+        1277206,
+        1277206
+      ],
+      "candidate": [
+        1182837,
+        1182837
+      ],
+      "saved_percent": 7.388706285438684,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SiluFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SiluFwdOp/rounds/20261128-201659-__4pry1h/result.json",
+      "baseline": [
+        1643743,
+        1643743
+      ],
+      "candidate": [
+        1643743,
+        1643743
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/HardswishFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--HardswishFwdOp/rounds/20261128-201402-8u1k4vs8/result.json",
+      "baseline": [
+        373907,
+        373907
+      ],
+      "candidate": [
+        340444,
+        340444
+      ],
+      "saved_percent": 8.949551626473962,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/HardsigmoidFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--HardsigmoidFwdOp/rounds/20261128-201356-0j5bzd2c/result.json",
+      "baseline": [
+        373992,
+        373992
+      ],
+      "candidate": [
+        373950,
+        373950
+      ],
+      "saved_percent": 0.011230186741961745,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MishFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MishFwdOp/rounds/20261128-201519-trz39g9s/result.json",
+      "baseline": [
+        947863,
+        947863
+      ],
+      "candidate": [
+        975011,
+        975011
+      ],
+      "saved_percent": -2.864126988815885,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SeluFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SeluFwdOp/rounds/20261128-201638-7_9oohzg/result.json",
+      "baseline": [
+        830052,
+        830052
+      ],
+      "candidate": [
+        782180,
+        782180
+      ],
+      "saved_percent": 5.767349515452047,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LeakyReluFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LeakyReluFwdOp/rounds/20261128-201857-twxvx1hh/result.json",
+      "baseline": [
+        2526168,
+        2526168
+      ],
+      "candidate": [
+        2526168,
+        2526168
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/EluFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--EluFwdOp/rounds/20261128-201725-6smrblt5/result.json",
+      "baseline": [
+        3269768,
+        3269768
+      ],
+      "candidate": [
+        3269768,
+        3269768
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/HardtanhFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--HardtanhFwdOp/rounds/20261128-201812-cw4oq0cx/result.json",
+      "baseline": [
+        2507214,
+        2507214
+      ],
+      "candidate": [
+        2507214,
+        2507214
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SoftplusFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SoftplusFwdOp/rounds/20261128-202138-2i81z6r5/result.json",
+      "baseline": [
+        3757414,
+        3757414
+      ],
+      "candidate": [
+        3630871,
+        3630871
+      ],
+      "saved_percent": 3.3678215921908006,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ClampTensorFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ClampTensorFwdOp/rounds/20261128-201637-_f1ren0r/result.json",
+      "baseline": [
+        2692762,
+        2692762
+      ],
+      "candidate": [
+        2361107,
+        2361107
+      ],
+      "saved_percent": 12.316535958246588,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ClampScalarFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ClampScalarFwdOp/rounds/20261128-201628-xs6rv66i/result.json",
+      "baseline": [
+        2507214,
+        2507214
+      ],
+      "candidate": [
+        2507214,
+        2507214
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/NanToNumFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--NanToNumFwdOp/rounds/20261128-202033-s29u9jvf/result.json",
+      "baseline": [
+        2562620,
+        2562620
+      ],
+      "candidate": [
+        2562620,
+        2562620
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ExpFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ExpFwdOp/rounds/20261128-201313-tfhbpo13/result.json",
+      "baseline": [
+        947131,
+        947131
+      ],
+      "candidate": [
+        891808,
+        891808
+      ],
+      "saved_percent": 5.841113848031587,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LogFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LogFwdOp/rounds/20261128-201439-ef6mz9k3/result.json",
+      "baseline": [
+        966907,
+        966907
+      ],
+      "candidate": [
+        921515,
+        921515
+      ],
+      "saved_percent": 4.694556973938546,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SqrtFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SqrtFwdOp/rounds/20261128-201733-61kn4idq/result.json",
+      "baseline": [
+        353744,
+        353744
+      ],
+      "candidate": [
+        374519,
+        374519
+      ],
+      "saved_percent": -5.872891130308933,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/RsqrtFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--RsqrtFwdOp/rounds/20261128-201622-1zb5b9pa/result.json",
+      "baseline": [
+        470465,
+        470465
+      ],
+      "candidate": [
+        429701,
+        429701
+      ],
+      "saved_percent": 8.664619047112964,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AbsFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AbsFwdOp/rounds/20261128-201204-9eidbye6/result.json",
+      "baseline": [
+        353744,
+        353744
+      ],
+      "candidate": [
+        374519,
+        374519
+      ],
+      "saved_percent": -5.872891130308933,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/NegFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--NegFwdOp/rounds/20261128-201528-ewv7s5r8/result.json",
+      "baseline": [
+        1019540,
+        1019540
+      ],
+      "candidate": [
+        998415,
+        998415
+      ],
+      "saved_percent": 2.072012868548556,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ReciprocalFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ReciprocalFwdOp/rounds/20261128-201549-1onudz5p/result.json",
+      "baseline": [
+        333488,
+        333488
+      ],
+      "candidate": [
+        353868,
+        353868
+      ],
+      "saved_percent": -6.111164419709247,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SignFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SignFwdOp/rounds/20261128-201656-glc9hx4z/result.json",
+      "baseline": [
+        394943,
+        394943
+      ],
+      "candidate": [
+        367402,
+        367402
+      ],
+      "saved_percent": 6.97341135303069,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SinFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SinFwdOp/rounds/20261128-201715-meywrkde/result.json",
+      "baseline": [
+        1028854,
+        1028854
+      ],
+      "candidate": [
+        946653,
+        946653
+      ],
+      "saved_percent": 7.989568976744998,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/CosFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--CosFwdOp/rounds/20261128-201241-0_bvfnw2/result.json",
+      "baseline": [
+        995321,
+        995321
+      ],
+      "candidate": [
+        978628,
+        978628
+      ],
+      "saved_percent": 1.677147372556187,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/FloorFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--FloorFwdOp/rounds/20261128-201333-c7632lk8/result.json",
+      "baseline": [
+        374001,
+        374001
+      ],
+      "candidate": [
+        366997,
+        366997
+      ],
+      "saved_percent": 1.8727222654484899,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/CeilFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--CeilFwdOp/rounds/20261128-201241-uivokqpy/result.json",
+      "baseline": [
+        374001,
+        374001
+      ],
+      "candidate": [
+        366997,
+        366997
+      ],
+      "saved_percent": 1.8727222654484899,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/RoundFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--RoundFwdOp/rounds/20261128-201619-mk7jrvyp/result.json",
+      "baseline": [
+        539090,
+        539090
+      ],
+      "candidate": [
+        552872,
+        552872
+      ],
+      "saved_percent": -2.5565304494611363,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/TruncFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--TruncFwdOp/rounds/20261128-201812-i54f4ju9/result.json",
+      "baseline": [
+        374001,
+        374001
+      ],
+      "candidate": [
+        366997,
+        366997
+      ],
+      "saved_percent": 1.8727222654484899,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ErfFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ErfFwdOp/rounds/20261128-201309-xepe58_u/result.json",
+      "baseline": [
+        1205186,
+        1205186
+      ],
+      "candidate": [
+        1155260,
+        1155260
+      ],
+      "saved_percent": 4.142597076301913,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/Log1pFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--Log1pFwdOp/rounds/20261128-201428-y64l7svt/result.json",
+      "baseline": [
+        1001269,
+        1001269
+      ],
+      "candidate": [
+        939314,
+        939314
+      ],
+      "saved_percent": 6.187647874846824,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/Expm1FwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--Expm1FwdOp/rounds/20261128-201331-ze016tve/result.json",
+      "baseline": [
+        969716,
+        969716
+      ],
+      "candidate": [
+        874996,
+        874996
+      ],
+      "saved_percent": 9.767808306761982,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SigmoidFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SigmoidFwdOp/rounds/20261128-201646-j3yx1brt/result.json",
+      "baseline": [
+        1333845,
+        1333845
+      ],
+      "candidate": [
+        1345209,
+        1345209
+      ],
+      "saved_percent": -0.8519730553400162,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/TanhFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--TanhFwdOp/rounds/20261128-201810-02ujn6lo/result.json",
+      "baseline": [
+        1245897,
+        1245897
+      ],
+      "candidate": [
+        1241914,
+        1241914
+      ],
+      "saved_percent": 0.31968934831692053,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LogicalNotFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LogicalNotFwdOp/rounds/20261128-201452-o6w1neil/result.json",
+      "baseline": [
+        353539,
+        353539
+      ],
+      "candidate": [
+        374272,
+        374272
+      ],
+      "saved_percent": -5.864416655588212,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/BitwiseNotFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--BitwiseNotFwdOp/rounds/20261128-201231-_fbigquw/result.json",
+      "baseline": [
+        353919,
+        353919
+      ],
+      "candidate": [
+        360140,
+        360140
+      ],
+      "saved_percent": -1.7577468290767007,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/IsnanFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--IsnanFwdOp/rounds/20261128-201420-ewe4n00m/result.json",
+      "baseline": [
+        353539,
+        353539
+      ],
+      "candidate": [
+        373595,
+        373595
+      ],
+      "saved_percent": -5.6729243449803235,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/IsinfFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--IsinfFwdOp/rounds/20261128-201417-4gbv4d4c/result.json",
+      "baseline": [
+        333161,
+        333161
+      ],
+      "candidate": [
+        367376,
+        367376
+      ],
+      "saved_percent": -10.26980949150711,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/IsfiniteFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--IsfiniteFwdOp/rounds/20261128-201412-dnl7lv5c/result.json",
+      "baseline": [
+        333110,
+        333110
+      ],
+      "candidate": [
+        339806,
+        339806
+      ],
+      "saved_percent": -2.010146798354895,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/DropoutFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出；独立参考值不是完整张量",
+      "catalog_record": null
+    },
+    "TileOps/FFTC2CFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "参数含指针表、特殊类型或未适配的内存布局；显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/GemmFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GemmFwdOp/rounds/20261128-201356-88h5reel/result.json",
+      "baseline": [
+        845774,
+        845774
+      ],
+      "candidate": [
+        825783,
+        825783
+      ],
+      "saved_percent": 2.363633783965935,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/GemmFP8FwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileOps/GemmW4A16FwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出；缺同版本程序与测试标识的对应；输入需要类型、布局或地址转换",
+      "catalog_record": null
+    },
+    "TileOps/GroupedGemmFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GroupedGemmFwdOp/rounds/20261128-202247-vw4_x_5p/result.json",
+      "baseline": [
+        38648,
+        38648
+      ],
+      "candidate": [
+        38815,
+        38815
+      ],
+      "saved_percent": -0.43210515421236995,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/GemmINT8W8A8FwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/GemmW4A8FwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/BmmFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--BmmFwdOp/rounds/20261128-201627-8ja238bz/result.json",
+      "baseline": [
+        632068,
+        632068
+      ],
+      "candidate": [
+        632068,
+        632068
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/BmmFP8FwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileOps/DeltaNetFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "含共享存储的输入须重建别名关系；多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/GDNFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "含共享存储的输入须重建别名关系；多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/KDAFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--KDAFwdOp/rounds/20261128-202317-dvsuh0ai/result.json",
+      "baseline": [
+        15483915,
+        15483915
+      ],
+      "candidate": [
+        15483915,
+        15483915
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/DeltaNetRecurrentFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出；输出转换需显式校验",
+      "catalog_record": null
+    },
+    "TileOps/GLARecurrentFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "缺能独立核对完整输出的输入、调用参数或测试驱动",
+      "catalog_record": null
+    },
+    "TileOps/DeltaNetChunkFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出；输入需要类型、布局或地址转换",
+      "catalog_record": null
+    },
+    "TileOps/DeltaNetChunkBwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/GLAFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/GLAChunkFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/GLAChunkBwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出；输入需要类型、布局或地址转换",
+      "catalog_record": null
+    },
+    "TileOps/SSDChunkCumsumFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/SSDChunkCouplingFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/SSDChunkStateFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/SSDStatePassingFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/SSDChunkScanFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/SSDRecurrentFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/Mamba2FwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/CausalConv1dFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/CausalConv1dUpdateFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/SelectiveScanFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/MoEPermuteAlignFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/FusedMoEExpertsFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/IndexedExpertMLPFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/FusedTopKFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/FusedMoEFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/MoEPrePermuteFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/MoEGroupedGemmFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/MoEExpertMLPFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/MoEPostPermuteFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/SharedExpertMLPFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/FusedMoESharedExpertFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "已有测试覆盖内部组件，仍缺完整算子的调用与参考输出；当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/MoEGroupedGemmFP8FwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/RMSNormFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--RMSNormFwdOp/rounds/20261128-201549-11m9637r/result.json",
+      "baseline": [
+        3606761,
+        3606761
+      ],
+      "candidate": [
+        3606761,
+        3606761
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LayerNormFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LayerNormFwdOp/rounds/20261128-201849-6oy_kj0v/result.json",
+      "baseline": [
+        506508,
+        506508
+      ],
+      "candidate": [
+        506508,
+        506508
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AdaLayerNormFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AdaLayerNormFwdOp/rounds/20261128-201529-yjupksmk/result.json",
+      "baseline": [
+        2998811,
+        2998811
+      ],
+      "candidate": [
+        2895850,
+        2895850
+      ],
+      "saved_percent": 3.433394101862375,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AdaLayerNormZeroFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AdaLayerNormZeroFwdOp/rounds/20261128-201529-u1n82ln_/result.json",
+      "baseline": [
+        660864,
+        660864
+      ],
+      "candidate": [
+        660864,
+        660864
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/FusedAddLayerNormFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--FusedAddLayerNormFwdOp/rounds/20261128-202238-fjza0mqm/result.json",
+      "baseline": [
+        777344,
+        777344
+      ],
+      "candidate": [
+        777344,
+        777344
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/FusedAddRMSNormFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--FusedAddRMSNormFwdOp/rounds/20261128-202242-i33ewppj/result.json",
+      "baseline": [
+        1116214,
+        1116214
+      ],
+      "candidate": [
+        1119290,
+        1119290
+      ],
+      "saved_percent": -0.27557439702423636,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/FusedAddRMSNormPerTokenQuantFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/BatchNormFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/BatchNormBwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/GroupNormFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--GroupNormFwdOp/rounds/20261128-201737-n6j0sh8o/result.json",
+      "baseline": [
+        404426,
+        404426
+      ],
+      "candidate": [
+        404426,
+        404426
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/InstanceNormFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--InstanceNormFwdOp/rounds/20261128-201846-yy5zrigc/result.json",
+      "baseline": [
+        404426,
+        404426
+      ],
+      "candidate": [
+        404426,
+        404426
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/FusedQKNormRoPEFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/AvgPool1dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AvgPool1dFwdOp/rounds/20261128-201557-w0wkh5sf/result.json",
+      "baseline": [
+        36719,
+        36719
+      ],
+      "candidate": [
+        36719,
+        36719
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AvgPool2dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AvgPool2dFwdOp/rounds/20261128-201557-pgtmji87/result.json",
+      "baseline": [
+        63977,
+        63977
+      ],
+      "candidate": [
+        63977,
+        63977
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AvgPool3dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AvgPool3dFwdOp/rounds/20261128-201558-y0jcal5s/result.json",
+      "baseline": [
+        74089,
+        74089
+      ],
+      "candidate": [
+        74359,
+        74359
+      ],
+      "saved_percent": -0.3644265680465386,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaxPool1dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/retry/TileOps--MaxPool1dFwdOp/rounds/20261128-202159-tksx8cj2/result.json",
+      "baseline": [
+        87331,
+        87331
+      ],
+      "candidate": [
+        87331,
+        87331
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaxPool1dIndicesFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/retry/TileOps--MaxPool1dIndicesFwdOp/rounds/20261128-202443-lm9zqxq6/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/MaxPool1dIndicesFwdOp/rounds/20261128-210240-ok1_likh/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0x7fc00000",
+      "baseline": [
+        98336,
+        98336
+      ],
+      "candidate": [
+        98336,
+        98336
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaxPool2dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MaxPool2dFwdOp/rounds/20261128-202002-jotfrrvw/result.json",
+      "baseline": [
+        111477,
+        111477
+      ],
+      "candidate": [
+        111477,
+        111477
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaxPool2dIndicesFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MaxPool2dIndicesFwdOp/rounds/20261128-202319-oqeouej0/result.json",
+      "baseline": [
+        101335,
+        101335
+      ],
+      "candidate": [
+        101335,
+        101335
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaxPool3dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MaxPool3dFwdOp/rounds/20261128-202014-h026579k/result.json",
+      "baseline": [
+        126042,
+        126042
+      ],
+      "candidate": [
+        128263,
+        128263
+      ],
+      "saved_percent": -1.7621110423509556,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MaxPool3dIndicesFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MaxPool3dIndicesFwdOp/rounds/20261128-202331-6flca273/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/MaxPool3dIndicesFwdOp/rounds/20261128-210300-ktaf649p/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        155912,
+        155912
+      ],
+      "candidate": [
+        156338,
+        156338
+      ],
+      "saved_percent": -0.2732310534147464,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AdaptiveAvgPool2dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AdaptiveAvgPool2dFwdOp/rounds/20261128-201529-_nmc57p1/result.json",
+      "baseline": [
+        105769,
+        105769
+      ],
+      "candidate": [
+        94148,
+        94148
+      ],
+      "saved_percent": 10.987151244693628,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AdaptiveMaxPool2dFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AdaptiveMaxPool2dFwdOp/rounds/20261128-201529-zvyny0ak/result.json",
+      "baseline": [
+        103373,
+        103373
+      ],
+      "candidate": [
+        100732,
+        100732
+      ],
+      "saved_percent": 2.5548257281882147,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AdaptiveMaxPool2dIndicesFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AdaptiveMaxPool2dIndicesFwdOp/rounds/20261128-202213-1ja1z7hm/result.json",
+      "baseline": [
+        130534,
+        130534
+      ],
+      "candidate": [
+        129182,
+        129182
+      ],
+      "saved_percent": 1.0357454762743856,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MeanPoolingFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MeanPoolingFwdOp/rounds/20261128-202333-2japm5c9/result.json",
+      "baseline": [
+        9553,
+        9553
+      ],
+      "candidate": [
+        9553,
+        9553
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/FP8QuantFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileOps/INT8QuantPerTensorFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试；缺同版本程序与测试标识的对应",
+      "catalog_record": null
+    },
+    "TileOps/INT8QuantPerChannelFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--INT8QuantPerChannelFwdOp/rounds/20261128-203054-ubbyk0fg/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/INT8QuantPerChannelFwdOp/rounds/20261128-210305-aa86z_mf/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        824967,
+        824967
+      ],
+      "candidate": [
+        890136,
+        890136
+      ],
+      "saved_percent": -7.89958871082117,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/INT8QuantPerBlockFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--INT8QuantPerBlockFwdOp/rounds/20261128-203052-iqzdic2u/result.json",
+      "baseline": [
+        622866,
+        622866
+      ],
+      "candidate": [
+        638342,
+        638342
+      ],
+      "saved_percent": -2.484643566995137,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/INT4QuantPerGroupFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileOps/SmoothQuantFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SmoothQuantFwdOp/rounds/20261128-203055-ujhiv9_c/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/SmoothQuantFwdOp/rounds/20261128-210309-e4ac_szu/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        1484872,
+        1484872
+      ],
+      "candidate": [
+        1490692,
+        1490692
+      ],
+      "saved_percent": -0.39195297641816396,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/INT8DequantPerTensorFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--INT8DequantPerTensorFwdOp/rounds/20261128-201824-siqaopb9/result.json",
+      "baseline": [
+        205549,
+        205549
+      ],
+      "candidate": [
+        205549,
+        205549
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/INT8DequantPerChannelFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--INT8DequantPerChannelFwdOp/rounds/20261128-201824-v9z1qnsr/result.json",
+      "baseline": [
+        37505,
+        37505
+      ],
+      "candidate": [
+        37505,
+        37505
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/INT8DequantPerBlockFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--INT8DequantPerBlockFwdOp/rounds/20261128-201813-rwb9hjqn/result.json",
+      "baseline": [
+        39266,
+        39266
+      ],
+      "candidate": [
+        39266,
+        39266
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/FP8QuantPerBlockFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileOps/SoftmaxFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SoftmaxFwdOp/rounds/20261128-201725-jmwb3s08/result.json",
+      "baseline": [
+        2199799,
+        2199799
+      ],
+      "candidate": [
+        2199799,
+        2199799
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LogSoftmaxFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LogSoftmaxFwdOp/rounds/20261128-201444-nrgcbkdq/result.json",
+      "baseline": [
+        2425093,
+        2425093
+      ],
+      "candidate": [
+        2457787,
+        2457787
+      ],
+      "saved_percent": -1.3481544831476455,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/LogSumExpFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--LogSumExpFwdOp/rounds/20261128-201447-r_tqplb0/result.json",
+      "baseline": [
+        2945004,
+        2945004
+      ],
+      "candidate": [
+        2951243,
+        2951243
+      ],
+      "saved_percent": -0.2118503064851618,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/SumFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--SumFwdOp/rounds/20261128-201753-fcqbg6u9/result.json",
+      "baseline": [
+        268945,
+        268945
+      ],
+      "candidate": [
+        273524,
+        273524
+      ],
+      "saved_percent": -1.7025785941363392,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/MeanFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MeanFwdOp/rounds/20261128-201509-suaecddd/result.json",
+      "baseline": [
+        296205,
+        296205
+      ],
+      "candidate": [
+        327655,
+        327655
+      ],
+      "saved_percent": -10.617646562347026,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AmaxFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AmaxFwdOp/rounds/20261128-201209-ififevio/result.json",
+      "baseline": [
+        304635,
+        304635
+      ],
+      "candidate": [
+        249341,
+        249341
+      ],
+      "saved_percent": 18.150901898993876,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AminFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AminFwdOp/rounds/20261128-201223-c08o0anj/result.json",
+      "baseline": [
+        430983,
+        430983
+      ],
+      "candidate": [
+        347505,
+        347505
+      ],
+      "saved_percent": 19.36920945837771,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ProdFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ProdFwdOp/rounds/20261128-201545-r2bbhcsx/result.json",
+      "baseline": [
+        3393502,
+        3393502
+      ],
+      "candidate": [
+        3394016,
+        3394016
+      ],
+      "saved_percent": -0.015146594874559938,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/VarFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--VarFwdOp/rounds/20261128-201813-hm9cwg_k/result.json",
+      "baseline": [
+        399413,
+        399413
+      ],
+      "candidate": [
+        474576,
+        474576
+      ],
+      "saved_percent": -18.81836595203461,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/StdFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--StdFwdOp/rounds/20261128-201737-yc2sfpat/result.json",
+      "baseline": [
+        399582,
+        399582
+      ],
+      "candidate": [
+        420350,
+        420350
+      ],
+      "saved_percent": -5.197431315724943,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/VarMeanFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--VarMeanFwdOp/rounds/20261128-202356-2zl4d6xa/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/VarMeanFwdOp/rounds/20261128-210310-4_7gi5zy/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        448340,
+        448340
+      ],
+      "candidate": [
+        465385,
+        465385
+      ],
+      "saved_percent": -3.801802203684712,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ArgmaxFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ArgmaxFwdOp/rounds/20261128-201228-olls9dsm/result.json",
+      "baseline": [
+        69824010,
+        69824010
+      ],
+      "candidate": [
+        63327678,
+        63327678
+      ],
+      "saved_percent": 9.30386553278736,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/ArgminFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--ArgminFwdOp/rounds/20261128-201230-ogqrg1_x/result.json",
+      "baseline": [
+        70412399,
+        70412399
+      ],
+      "candidate": [
+        64092809,
+        64092809
+      ],
+      "saved_percent": 8.975109625223821,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AllFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AllFwdOp/rounds/20261128-201204-0zacgoi1/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/AllFwdOp/rounds/20261128-210323-62kcf1y6/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0x60",
+      "baseline": [
+        1826452,
+        1826452
+      ],
+      "candidate": [
+        1812590,
+        1812590
+      ],
+      "saved_percent": 0.7589578045303136,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/AnyFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--AnyFwdOp/rounds/20261128-201226-sx2nb7xb/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/AnyFwdOp/rounds/20261128-210331-t_wdh9_1/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0x60",
+      "baseline": [
+        1826350,
+        1826350
+      ],
+      "candidate": [
+        1812795,
+        1812795
+      ],
+      "saved_percent": 0.7421907082432178,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/CountNonzeroFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--CountNonzeroFwdOp/rounds/20261128-201251-kfjug2gb/result.json",
+      "baseline": [
+        1665526,
+        1665526
+      ],
+      "candidate": [
+        1665179,
+        1665179
+      ],
+      "saved_percent": 0.02083425896683977,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/VectorNormFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--VectorNormFwdOp/rounds/20261128-201830-l5u99pzv/result.json",
+      "baseline": [
+        156987,
+        156987
+      ],
+      "candidate": [
+        145617,
+        145617
+      ],
+      "saved_percent": 7.242637925433315,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/CumsumFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--CumsumFwdOp/rounds/20261128-201302-8py1xrey/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/CumsumFwdOp/rounds/20261128-210339-m6o7ejmf/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        581485,
+        581485
+      ],
+      "candidate": [
+        581485,
+        581485
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/CumprodFwdOp": {
+      "coverage": "诊断复测，基线与候选输出通过；保留地址警告",
+      "reason": "原评测器收到 gem5 的读地址警告后主动中止。诊断重放记录警告并继续核对输出。",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--CumprodFwdOp/rounds/20261128-201301-_n7588j8/result.json",
+      "diagnostic_pair": "work/ako-failure-analysis/pairs/CumprodFwdOp/rounds/20261128-210339-k5_4_m_s/result.json",
+      "previous_reason": "gem5 报告访存异常，地址 0",
+      "baseline": [
+        553711,
+        553711
+      ],
+      "candidate": [
+        553711,
+        553711
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/RoPEFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--RoPEFwdOp/rounds/20261128-202103-wlyw_6r7/result.json",
+      "baseline": [
+        208671,
+        208671
+      ],
+      "candidate": [
+        196156,
+        196156
+      ],
+      "saved_percent": 5.997479285573936,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/RoPELlama31FwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/YaRNFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/LongRoPEFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileOps/RoPENeoxPositionIdsFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--RoPENeoxPositionIdsFwdOp/rounds/20261128-202133-k55qkf2l/result.json",
+      "baseline": [
+        297847,
+        297847
+      ],
+      "candidate": [
+        297847,
+        297847
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/TopKMaskFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/MinPMaskFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/TopPMaskFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/TopKTopPMaskFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/SamplingFromProbsFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileOps/ChainSpeculativeSamplingFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileOps/EngramGateConvFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--EngramGateConvFwdOp/rounds/20261128-202217-i6dx8fau/result.json",
+      "baseline": [
+        4706997,
+        4706997
+      ],
+      "candidate": [
+        4755383,
+        4755383
+      ],
+      "saved_percent": -1.0279590150577889,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/EngramGateConvBwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileOps/EngramDecodeFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/MHCPreFwdOp": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileOps/MHCPostFwdOp": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileOps--MHCPostFwdOp/rounds/20261128-201939-p8bhoau_/result.json",
+      "baseline": [
+        46612,
+        46612
+      ],
+      "candidate": [
+        46612,
+        46612
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileOps/HadamardTransformFwdOp": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "固定版本清单没有直接对应的 RISC-V 测试",
+      "catalog_record": null
+    },
+    "TileKernels/get_engram_fused_weight_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_engram_fused_weight_kernel/rounds/20261128-201204-mlbxem99/result.json",
+      "baseline": [
+        211240,
+        211240
+      ],
+      "candidate": [
+        193031,
+        193031
+      ],
+      "saved_percent": 8.62005302026131,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 67,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 67,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_engram_gate_fwd_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_engram_gate_fwd_kernel/rounds/20261128-201204-say9q0f1/result.json",
+      "baseline": [
+        5896173,
+        5896173
+      ],
+      "candidate": [
+        5766089,
+        5766089
+      ],
+      "saved_percent": 2.2062446268113267,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 1027,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 1027,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_engram_gate_bwd_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileKernels/get_engram_grad_w_reduce_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_engram_grad_w_reduce_kernel/rounds/20261128-203029-urf6y12_/result.json",
+      "baseline": [
+        6891478,
+        6891478
+      ],
+      "candidate": [
+        6003141,
+        6003141
+      ],
+      "saved_percent": 12.890369816170056,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_engram_hash_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_engram_hash_kernel/rounds/20261128-202112-yrn_j7lu/result.json",
+      "baseline": [
+        451058,
+        451058
+      ],
+      "candidate": [
+        411187,
+        411187
+      ],
+      "saved_percent": 8.839439717286911,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/expand_to_mhc_fwd_tl": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--expand_to_mhc_fwd_tl/rounds/20261128-202049-8du6kl3y/result.json",
+      "baseline": [
+        4672996,
+        4672996
+      ],
+      "candidate": [
+        5105827,
+        5105827
+      ],
+      "saved_percent": -9.262387556077512,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/expand_to_mhc_bwd_tl": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--expand_to_mhc_bwd_tl/rounds/20261128-202049-gl_xjkjn/result.json",
+      "baseline": [
+        4092947,
+        4092947
+      ],
+      "candidate": [
+        4043683,
+        4043683
+      ],
+      "saved_percent": 1.2036315153848842,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_head_compute_mix_fwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_head_compute_mix_fwd/rounds/20261128-202011-x07i2bj5/result.json",
+      "baseline": [
+        24122,
+        24122
+      ],
+      "candidate": [
+        24122,
+        24122
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_head_compute_mix_bwd": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileKernels/_mhc_multilayer_recompute_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写；输入使用张量地址表，运行前需重建为目标地址",
+      "catalog_record": null
+    },
+    "TileKernels/_mhc_fn_normw_merge_fwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_fn_normw_merge_fwd/rounds/20261128-201530-ssr6ap5r/result.json",
+      "baseline": [
+        114884,
+        114884
+      ],
+      "candidate": [
+        114884,
+        114884
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_fn_normw_merge_bwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_fn_normw_merge_bwd/rounds/20261128-203029-99hvrem7/result.json",
+      "baseline": [
+        840990,
+        840990
+      ],
+      "candidate": [
+        840990,
+        840990
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_pre_norm_fn_fwd_mul": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileKernels/_mhc_pre_norm_fn_fwd_norm": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileKernels/_mhc_pre_norm_fn_bwd_norm": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileKernels/_mhc_pre_norm_fn_bwd_mul": {
+      "coverage": "缺可归属的编译程序",
+      "reason": "当前程序与清单项无法可靠对应",
+      "catalog_record": null
+    },
+    "TileKernels/_mhc_post_fwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_post_fwd/rounds/20261128-202011-5eq20nty/result.json",
+      "baseline": [
+        156357,
+        156357
+      ],
+      "candidate": [
+        123924,
+        123924
+      ],
+      "saved_percent": 20.742915251635687,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_post_bwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_post_bwd/rounds/20261128-202011-c8k1pcv8/result.json",
+      "baseline": [
+        1583788,
+        1583788
+      ],
+      "candidate": [
+        1572609,
+        1572609
+      ],
+      "saved_percent": 0.7058394179018879,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_pre_apply_mix_fwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_pre_apply_mix_fwd/rounds/20261128-202011-6ryyaa39/result.json",
+      "baseline": [
+        168643,
+        168643
+      ],
+      "candidate": [
+        167018,
+        167018
+      ],
+      "saved_percent": 0.9635739402169108,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_pre_apply_mix_bwd": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileKernels/_mhc_pre_big_fuse": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_pre_big_fuse/rounds/20261128-202011-8h2polma/result.json",
+      "baseline": [
+        14640766,
+        14640766
+      ],
+      "candidate": [
+        13781983,
+        13781983
+      ],
+      "saved_percent": 5.865697190980312,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_pre_split_mixes_fwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_pre_split_mixes_fwd/rounds/20261128-202011-tscw3up4/result.json",
+      "baseline": [
+        75883,
+        75883
+      ],
+      "candidate": [
+        72253,
+        72253
+      ],
+      "saved_percent": 4.783680139161605,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_pre_split_mixes_bwd": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出",
+      "catalog_record": null
+    },
+    "TileKernels/_mhc_sinkhorn_fwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_sinkhorn_fwd/rounds/20261128-202049-ul0f7oeo/result.json",
+      "baseline": [
+        135209,
+        135209
+      ],
+      "candidate": [
+        133176,
+        133176
+      ],
+      "saved_percent": 1.5035981332603643,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/_mhc_sinkhorn_bwd": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--_mhc_sinkhorn_bwd/rounds/20261128-202049-zhhg8p_i/result.json",
+      "baseline": [
+        301915,
+        301915
+      ],
+      "candidate": [
+        291884,
+        291884
+      ],
+      "saved_percent": 3.3224583078018677,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_aux_fi_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_aux_fi_kernel/rounds/20261128-203029-9rd8hne0/result.json",
+      "baseline": [
+        3732678,
+        3732678
+      ],
+      "candidate": [
+        3718820,
+        3718820
+      ],
+      "saved_percent": 0.37126159824126814,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_expand_to_fused_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_expand_to_fused_kernel/rounds/20261128-202127-1mq07uqa/result.json",
+      "baseline": [
+        4118374,
+        4118374
+      ],
+      "candidate": [
+        5427706,
+        5427706
+      ],
+      "saved_percent": -31.792450127161832,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_get_fused_mapping_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileKernels/get_group_count_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_group_count_kernel/rounds/20261128-202128-dl3g9dfa/result.json",
+      "baseline": [
+        3732259,
+        3732259
+      ],
+      "candidate": [
+        3718560,
+        3718560
+      ],
+      "saved_percent": 0.3670431232130511,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_inplace_unique_group_indices_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_inplace_unique_group_indices_kernel/rounds/20261128-203029-t_aifsee/result.json",
+      "baseline": [
+        73177,
+        73177
+      ],
+      "candidate": [
+        59468,
+        59468
+      ],
+      "saved_percent": 18.734028451562644,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_mask_indices_by_tp_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_mask_indices_by_tp_kernel/rounds/20261128-202131-xipfa76b/result.json",
+      "baseline": [
+        2656669,
+        2656669
+      ],
+      "candidate": [
+        2656669,
+        2656669
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_normalize_weight_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_normalize_weight_kernel/rounds/20261128-202134-we_1jdwr/result.json",
+      "baseline": [
+        1789366,
+        1789366
+      ],
+      "candidate": [
+        1789366,
+        1789366
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_reduce_fused_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_reduce_fused_kernel/rounds/20261128-202154-aamay3ed/result.json",
+      "baseline": [
+        478898,
+        478898
+      ],
+      "candidate": [
+        477148,
+        477148
+      ],
+      "saved_percent": 0.36542228198906956,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_top2_sum_gate_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_topk_gate_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/runs/TileKernels--get_topk_gate_kernel/rounds/20261128-202208-mpyl4788/result.json",
+      "baseline": [
+        211622,
+        211622
+      ],
+      "candidate": [
+        211585,
+        211585
+      ],
+      "saved_percent": 0.017484004498591332,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_topk_sum_and_topk_group_idx_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/simpler/TileKernels--get_topk_sum_and_topk_group_idx_kernel/rounds/20261128-202257-5awmgswn/result.json",
+      "baseline": [
+        784638,
+        784638
+      ],
+      "candidate": [
+        784638,
+        784638
+      ],
+      "saved_percent": 0.0,
+      "ame": false,
+      "matrix_counts": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    },
+    "TileKernels/get_cast_back_e5m6_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "多次调用、输入有副作用或独立断言未覆盖全部输出；输入需要类型、布局或地址转换",
+      "catalog_record": null
+    },
+    "TileKernels/get_cast_back_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_per_block_cast_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_per_block_cast_lossless_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_per_channel_cast_and_transpose_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_per_channel_cast_fused_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_per_token_cast_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_per_token_cast_to_e5m6_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "显式传入输出缓冲区，需要标注哪些输入可写",
+      "catalog_record": null
+    },
+    "TileKernels/get_swiglu_backward_and_per_token_cast_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_swiglu_forward_and_per_channel_cast_and_transpose_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_swiglu_forward_and_per_token_cast_kernel": {
+      "coverage": "已关联 RV64 对象，缺完整目标评测",
+      "reason": "关联程序含 FP8 缓冲区，本版评测器需补对应的数值比较；参数含指针表、特殊类型或未适配的内存布局",
+      "catalog_record": null
+    },
+    "TileKernels/get_batched_transpose_kernel": {
+      "coverage": "候选数值通过",
+      "reason": "",
+      "catalog_record": "work/ako-catalog-review/corrected/TileKernels--get_batched_transpose_kernel/rounds/20261128-202635-c93ot87j/result.json",
+      "baseline": [
+        347056372,
+        347056372
+      ],
+      "candidate": [
+        398546,
+        398546
+      ],
+      "saved_percent": 99.88516390069334,
+      "ame": true,
+      "matrix_counts": [
+        {
+          "Matrix": 512,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 512,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ]
+    }
+  }
+}

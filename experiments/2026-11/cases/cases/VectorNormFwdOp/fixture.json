@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        2
+      ],
+      "rtol": 0.0001,
+      "atol": 0.0001
+    }
+  ],
+  "program_id": "749bb8927b8c0c8095309ab930603aad15a7477c186e7dbc1af3f6bbf0bced47",
+  "upstream_test": "TileOps/test_reduction.py::test_vector_norm_float32_runtime_compare[l1-<lambda>]"
+}

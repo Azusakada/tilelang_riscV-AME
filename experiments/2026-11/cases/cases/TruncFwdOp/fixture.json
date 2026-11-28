@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-06,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "47a99d7278b714660f66ef97bd4630293d49f0201a2da928db6b7d3b9c5ca6ca",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[TruncFwdKernel-<lambda>-trunc-1e-06-1e-06]"
+}

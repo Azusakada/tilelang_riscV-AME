@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "445b215596f346fed9241968c59cb248e4bd3afcbeddcfdcf6c7dd5920f2b9c6",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[ErfFwdKernel-<lambda>-erf-1e-05-1e-05]"
+}

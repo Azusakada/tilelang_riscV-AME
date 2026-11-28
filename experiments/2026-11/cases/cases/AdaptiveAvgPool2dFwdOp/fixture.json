@@ -1,0 +1,24 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float16",
+      "shape": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "rtol": 0.001,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "6f512713f2b19e001e5763c382152908aa1709214b0339208fa71a040ede838f",
+  "upstream_test": "TileOps/test_pool_extended.py::test_adaptive_pool_runtime_compare[dtype0-avg-AdaptiveAvgPool2dKernel-False]",
+  "catalog_item": "TileOps/AdaptiveAvgPool2dFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

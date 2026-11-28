@@ -1,0 +1,36 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out6",
+      "shape": [
+        1,
+        2,
+        2,
+        64
+      ],
+      "dtype": "float16",
+      "rtol": 0.02,
+      "atol": 0.002
+    },
+    {
+      "name": "out7",
+      "shape": [
+        2,
+        2,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "rtol": 0.0002,
+      "atol": 2e-05
+    }
+  ],
+  "program_id": "8ca1bcd3c109f312e0b17ee14a6043b3d3fb0dfaa8ec078b552f88399edc2c5d",
+  "upstream_test": "TileOps/test_delta_decode.py::test_kda_decode_runtime_compare[False-dtype0]",
+  "catalog_item": "TileOps/KDAFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

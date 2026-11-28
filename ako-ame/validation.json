@@ -1,0 +1,168 @@
+{
+  "gate-order": {
+    "case": "gate",
+    "hypothesis": "只交换连续乘法中 x 与 w 两个独立块的加载顺序，检查访存顺序是否影响整次前向",
+    "stage": "complete",
+    "directory": "work/ako-ame-validation/gate-order/rounds/20261126-145622-r5_2ym8i",
+    "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+    "simulator_options": [
+      "--cpu=minor",
+      "--matrix-op-lat=16",
+      "--vector-op-lat=6"
+    ],
+    "timing": "one complete kernel call, rdcycle",
+    "variants": {
+      "baseline": {
+        "mlir_sha256": "ac73313569af41c1c2293d2ee6ee0cca148ad35713fecf4bed6f8fe35ab1e4ed",
+        "cycles": [
+          5903486,
+          5903486
+        ],
+        "elf_sha256": "9e91d3e8f6a2cad22cd2ea38451be8457d49180320bc90fcbfd015604c5b8f50",
+        "correct": true
+      },
+      "candidate": {
+        "mlir_sha256": "f826e4e2740da749860b9d0e084bf9f841d53d977d91cc1e0aee2dbf6fcee144",
+        "cycles": [
+          5903486,
+          5903486
+        ],
+        "elf_sha256": "66d99047d86f6601b02ba5ffbb144a1c2d9d8894005fc12c353f74fd7858f5a8",
+        "correct": true
+      }
+    },
+    "status": "unchanged",
+    "saved_percent": 0.0
+  },
+  "gate": {
+    "case": "gate",
+    "hypothesis": "复测输入循环展开与平方单次加载",
+    "stage": "complete",
+    "directory": "work/ako-ame-validation/gate/rounds/20261126-145313-u6ghozwn",
+    "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+    "simulator_options": [
+      "--cpu=minor",
+      "--matrix-op-lat=16",
+      "--vector-op-lat=6"
+    ],
+    "timing": "one complete kernel call, rdcycle",
+    "variants": {
+      "baseline": {
+        "mlir_sha256": "ac73313569af41c1c2293d2ee6ee0cca148ad35713fecf4bed6f8fe35ab1e4ed",
+        "cycles": [
+          5903486,
+          5903486
+        ],
+        "elf_sha256": "9e91d3e8f6a2cad22cd2ea38451be8457d49180320bc90fcbfd015604c5b8f50",
+        "correct": true
+      },
+      "candidate": {
+        "mlir_sha256": "16451a8196bc8d5e6ccfc5d70bec0e8b78df9e5b784bcb6f0fd40fd1acbf466f",
+        "cycles": [
+          5755379,
+          5755379
+        ],
+        "elf_sha256": "4605500798fa266569d7f1f2c285fc7747416ddfd11bd84289db4f85eff8b2be",
+        "correct": true
+      }
+    },
+    "status": "improved",
+    "saved_percent": 2.509
+  },
+  "unsupported": {
+    "case": "gate",
+    "hypothesis": "未接入操作必须报告失败",
+    "stage": "candidate: parse and lower",
+    "directory": "work/ako-ame-validation/unsupported/rounds/20261126-145541-zcht51_r",
+    "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+    "simulator_options": [
+      "--cpu=minor",
+      "--matrix-op-lat=16",
+      "--vector-op-lat=6"
+    ],
+    "timing": "one complete kernel call, rdcycle",
+    "variants": {
+      "baseline": {
+        "mlir_sha256": "ac73313569af41c1c2293d2ee6ee0cca148ad35713fecf4bed6f8fe35ab1e4ed",
+        "cycles": [
+          5903486,
+          5903486
+        ],
+        "elf_sha256": "9e91d3e8f6a2cad22cd2ea38451be8457d49180320bc90fcbfd015604c5b8f50",
+        "correct": true
+      },
+      "candidate": {
+        "mlir_sha256": "3938be21cd35b1215295adb188e04414fc16273aeec47772a3ef265921a46f4b",
+        "cycles": []
+      }
+    },
+    "status": "failed",
+    "error": "unsupported AME operation or operands: unsupported_test ['%va', '%vb']"
+  },
+  "weight": {
+    "case": "weight",
+    "hypothesis": "复测输入循环展开",
+    "stage": "complete",
+    "directory": "work/ako-ame-validation/weight/rounds/20261126-145313-8xhmwp3n",
+    "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+    "simulator_options": [
+      "--cpu=minor",
+      "--matrix-op-lat=16",
+      "--vector-op-lat=6"
+    ],
+    "timing": "one complete kernel call, rdcycle",
+    "variants": {
+      "baseline": {
+        "mlir_sha256": "47178e3dbcb2507c21d0fe1f7174d1698a83f60ca40b5305755ac0a299879e33",
+        "cycles": [
+          211240,
+          211240
+        ],
+        "elf_sha256": "ae3350af317c091092bc05bdc76e24ded274de8dd821f9f217a2fa866365a6ee",
+        "correct": true
+      },
+      "candidate": {
+        "mlir_sha256": "8a075fc608bc2f6883b1405d89ee67ff34cb5c10a21c65c7044fb4584cf7cf45",
+        "cycles": [
+          187891,
+          187891
+        ],
+        "elf_sha256": "4a09355176b297a7e74015a13e8020943beaf9b374620f4dc3e70a6d94c6e3a5",
+        "correct": true
+      }
+    },
+    "status": "improved",
+    "saved_percent": 11.053
+  },
+  "wrong": {
+    "case": "weight",
+    "hypothesis": "负例误将权重乘法改成输入自乘",
+    "stage": "candidate: gem5 and numerical check",
+    "directory": "work/ako-ame-validation/wrong/rounds/20261126-145313-jvzijtcz",
+    "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+    "simulator_options": [
+      "--cpu=minor",
+      "--matrix-op-lat=16",
+      "--vector-op-lat=6"
+    ],
+    "timing": "one complete kernel call, rdcycle",
+    "variants": {
+      "baseline": {
+        "mlir_sha256": "47178e3dbcb2507c21d0fe1f7174d1698a83f60ca40b5305755ac0a299879e33",
+        "cycles": [
+          211240,
+          211240
+        ],
+        "elf_sha256": "ae3350af317c091092bc05bdc76e24ded274de8dd821f9f217a2fa866365a6ee",
+        "correct": true
+      },
+      "candidate": {
+        "mlir_sha256": "12be92e61d2f6890168cadd7889dee46e501dd2ef516022d9636d81433fe0580",
+        "cycles": [],
+        "elf_sha256": "f6a6b09f5ffd6554f0307184062d341a840628a4013275585bd0fe56085f0ad2"
+      }
+    },
+    "status": "failed",
+    "error": "weight: 1022 elements exceed tolerance"
+  }
+}

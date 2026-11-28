@@ -1,0 +1,137 @@
+{
+  "case": "AdaptiveMaxPool2dIndicesFwdOp",
+  "backend": "ztt",
+  "hypothesis": "\u8303\u56f4\u5206\u6790\u4e0e\u5faa\u73af\u4e0d\u53d8\u91cf\u5916\u63d0",
+  "stage": "complete",
+  "directory": "work/ako-catalog-review/runs/TileOps--AdaptiveMaxPool2dIndicesFwdOp/rounds/20261128-202213-1ja1z7hm",
+  "fixture_sha256": "5fe74473f6284c61387097b42371a541d35b19f408dd83823970714390ba8a22",
+  "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+  "config_sha256": "8f7b55f8c97f2eb1163e8c97219826b86423badf08f68b5428bf89bc04c347a6",
+  "simulator_options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "timing": "guest rdcycle per complete call; score is sum over inputs per repeat",
+  "seeds": null,
+  "variants": {
+    "baseline": {
+      "cycles": [
+        130534,
+        130534
+      ],
+      "mlir_sha256": "696ba2313cd5e158909336cc8acbb55f2343a984abb0e86d1af4b105a2694d50",
+      "static_operations": {
+        "scf.for": 6,
+        "memref.store": 8,
+        "memref.copy": 1,
+        "scf.parallel": 1,
+        "scf.if": 3,
+        "memref.load": 6
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "13735f97e0d795faaa53135b94d7a4fb42cf02a3bc81ac00b69b02017dca0d83",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out1",
+          "dtype": "float16",
+          "elements": 12,
+          "mismatches": 0,
+          "reference_sha256": "32ab28a0756f5e833555ac083c140766a60ccf5dc70621983f690ce3a00481c6",
+          "actual_sha256": "32ab28a0756f5e833555ac083c140766a60ccf5dc70621983f690ce3a00481c6"
+        },
+        {
+          "seed": null,
+          "name": "out2",
+          "dtype": "int64",
+          "elements": 12,
+          "mismatches": 0,
+          "reference_sha256": "824135d4d87793bcb749738987db1dcf1992d71e21b25fa45ee58c16cda2b921",
+          "actual_sha256": "824135d4d87793bcb749738987db1dcf1992d71e21b25fa45ee58c16cda2b921"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          130534
+        ],
+        [
+          130534
+        ]
+      ],
+      "correct": true
+    },
+    "candidate": {
+      "cycles": [
+        129182,
+        129182
+      ],
+      "mlir_sha256": "9792a2735697213d9c952e8ca164ea22e84f54bf73c6fca05bf738b5ab9adb90",
+      "static_operations": {
+        "scf.for": 4,
+        "memref.store": 8,
+        "memref.copy": 1,
+        "scf.parallel": 1,
+        "scf.if": 3,
+        "memref.load": 6
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "1bedee6aaa7b986a65df3dd7200fa406bfcc9428d9070e5a8924d29d13a877cd",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out1",
+          "dtype": "float16",
+          "elements": 12,
+          "mismatches": 0,
+          "reference_sha256": "32ab28a0756f5e833555ac083c140766a60ccf5dc70621983f690ce3a00481c6",
+          "actual_sha256": "32ab28a0756f5e833555ac083c140766a60ccf5dc70621983f690ce3a00481c6"
+        },
+        {
+          "seed": null,
+          "name": "out2",
+          "dtype": "int64",
+          "elements": 12,
+          "mismatches": 0,
+          "reference_sha256": "824135d4d87793bcb749738987db1dcf1992d71e21b25fa45ee58c16cda2b921",
+          "actual_sha256": "824135d4d87793bcb749738987db1dcf1992d71e21b25fa45ee58c16cda2b921"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          129182
+        ],
+        [
+          129182
+        ]
+      ],
+      "correct": true
+    }
+  },
+  "status": "improved",
+  "saved_percent": 1.036
+}

@@ -1,0 +1,22 @@
+{
+  "started_at_utc": "2026-11-06T02:55:15.084479+00:00",
+  "machine": "riscv64",
+  "python": "3.11.6",
+  "tilelang_path": "~/tilelang-riscv-latest/tilelang/__init__.py",
+  "torch": "2.4.1",
+  "tilelang_commit": "32fce5ed43b7ae8ec96884986a7cf0cd11f0308c",
+  "tilekernels_commit": "36d9e45d38e204ebb87e6f6e833821eee0482fe5",
+  "tracked_source_status": "",
+  "source_sha256": {
+    "3rdparty/TileKernels/tile_kernels/engram/engram_fused_weight_kernel.py": "e9a06d101f90a3049292854aa4824e3a1738a6bc3022049a4062dba2b575d65f",
+    "3rdparty/TileKernels/tile_kernels/engram/engram_gate_kernel.py": "a4634d4779258470e7aacb45026b99390d2a89eb5317f803abe81b95c9c03307",
+    "testing/python/riscv/TileKernels/test_engram_fused_weight_kernel.py": "afcd8c1b3996ef989c7cfe8b51fc75b48aa68c7ed7d8eb59df7b0feef68b27fc",
+    "testing/python/riscv/TileKernels/test_engram_gate_kernel.py": "8123e109203afb910ce47ab2086b6e25724e969debdbf6efd925b89264946045"
+  },
+  "execution_note": "Original pytest functions, reference computations and assertion tolerances unchanged. Existing tests patch hardware smem queries. Compile wrapper enables built-in TVM DumpIR and records MLIR.",
+  "env": {
+    "TILELANG_DISABLE_CACHE": "1",
+    "TILELANG_RISCV_MLIR_MODE": "ON",
+    "TILELANG_RISCV_LLVM_ROOT": "~/tilelang-riscv-update-work/toolchains/llvm24"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "int8",
+      "shape": [
+        256
+      ],
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "3720d06d6f9cf458f2c23bc0361b7cb2e4b3fa6b00a2d081ab4d8a161747bfbb",
+  "upstream_test": "TileOps/test_elementwise_misc.py::test_unary_predicate_float32_runtime_compare[LogicalNotFwdKernel-<lambda>]"
+}

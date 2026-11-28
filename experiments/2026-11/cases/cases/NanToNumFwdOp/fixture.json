@@ -1,0 +1,21 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        1024
+      ],
+      "rtol": 1e-06,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "73caf250a191cee4506065979203205f584ea870e9a1f25f23de782dbee9b668",
+  "upstream_test": "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[NanToNumFwdKernel-kernel_kwargs7-<lambda>-1e-06-1e-06]",
+  "catalog_item": "TileOps/NanToNumFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

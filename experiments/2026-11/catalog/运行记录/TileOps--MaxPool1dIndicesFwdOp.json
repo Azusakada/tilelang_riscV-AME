@@ -1,0 +1,35 @@
+{
+  "case": "MaxPool1dIndicesFwdOp",
+  "backend": "ztt",
+  "hypothesis": "\u590d\u6d4b\u539f\u5019\u9009\uff0c\u57fa\u7ebf\u4e0e\u5019\u9009\u5171\u540c\u94fe\u63a5\u5e26\u6b65\u957f\u7684 memrefCopy",
+  "stage": "baseline: gem5 and numerical check",
+  "directory": "work/ako-catalog-review/retry/TileOps--MaxPool1dIndicesFwdOp/rounds/20261128-202443-lm9zqxq6",
+  "fixture_sha256": "15a3e6fd374833c3133a8e4a36752179e1f93d8f537156264271b1955fe803f8",
+  "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+  "config_sha256": "8f7b55f8c97f2eb1163e8c97219826b86423badf08f68b5428bf89bc04c347a6",
+  "simulator_options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "timing": "guest rdcycle per complete call; score is sum over inputs per repeat",
+  "seeds": null,
+  "variants": {
+    "baseline": {
+      "cycles": [],
+      "mlir_sha256": "6e28f5f1cf94903c9097976075b049833e5df3fa6e378a346228caffd5fa37be",
+      "static_operations": {
+        "scf.for": 6,
+        "memref.store": 13,
+        "scf.parallel": 6,
+        "memref.copy": 1,
+        "memref.load": 10,
+        "scf.if": 5
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "19cdd2b70221c570cbc2635929cd240e94ef4a3bd1ebc878ac95e6a667e7c88a"
+    }
+  },
+  "status": "failed",
+  "error": "unexpected simulator memory access or excessive logging: src/dev/isa_fake.cc:62: warn: Device system.membus.badaddr_responder accessed by read to address 0x7fc00000 size=4. Access message: warn"
+}

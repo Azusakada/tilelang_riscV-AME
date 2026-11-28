@@ -1,0 +1,10 @@
+--- 005_tl.VerifyParallelLoop.py
++++ 006_tl.InjectAssumes.py
+@@ -17,6 +17,7 @@
+         rstd_x = T.match_buffer(rstd_x_handle, (num_tokens, 4), strides=(4, 1))
+         rstd_k = T.match_buffer(rstd_k_handle, (num_tokens, 4), strides=(4, 1))
+         # with T.block("root"):
++        T.attr(0 < num_tokens, "tl.assume", "Buffer shape should be greater than 0: shape `num_tokens` from buffer `hidden_states`, `k`, `v`, `output`, `dot_out`, `gate_score`, `rstd_x`, `rstd_k`")
+         bx = T.launch_thread("blockIdx.x", 4)
+         by = T.launch_thread("blockIdx.y", 1)
+         thread_idx = T.launch_thread("threadIdx.x", 32)

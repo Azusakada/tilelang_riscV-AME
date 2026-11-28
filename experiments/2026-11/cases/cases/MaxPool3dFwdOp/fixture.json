@@ -1,0 +1,24 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "fc45284f6030770e8a0dfcd2b4609f18daa935b1e262c5e727c39716b7d3eba8",
+  "upstream_test": "TileOps/test_pool_extended.py::test_max_pool_runtime_compare[3-False]",
+  "catalog_item": "TileOps/MaxPool3dFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

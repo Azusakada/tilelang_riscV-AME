@@ -1,0 +1,42 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out5",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    },
+    {
+      "name": "out6",
+      "shape": [
+        2,
+        16
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    },
+    {
+      "name": "out7",
+      "shape": [
+        2,
+        8
+      ],
+      "dtype": "bfloat16",
+      "rtol": 0.016,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "cfadeb468296260e6b6e905bd8c247bfd3d5e1fcad7b05620053f05d83daf2b6",
+  "upstream_test": "TileKernels/test_pre_big_fuse_kernel.py::test_pre_big_fuse_kernel_runtime_compare",
+  "catalog_item": "TileKernels/_mhc_pre_big_fuse",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

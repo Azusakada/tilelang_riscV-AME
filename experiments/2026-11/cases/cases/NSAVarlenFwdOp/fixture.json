@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out3",
+      "shape": [
+        4,
+        2,
+        16
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "2c0d81aa8268c2e959d17c460c514790d3262fbf9235018b904386296c23f75d",
+  "upstream_test": "TileOps/test_nsa_fwd.py::test_nsa_fwd_varlen_float32_runtime_compare",
+  "catalog_item": "TileOps/NSAVarlenFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

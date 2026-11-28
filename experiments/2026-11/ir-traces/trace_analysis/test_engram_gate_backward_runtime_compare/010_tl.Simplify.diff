@@ -1,0 +1,43 @@
+--- 009_tl.LegalizeSafeMemoryAccess.py
++++ 010_tl.Simplify.py
+@@ -118,11 +118,11 @@
+                             k_local[i_k] = T.Cast("float32", k_smem[0, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k])
+                             w_fused_local[i_k] = w_smem[0, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k]
+                         for i_k in T.vectorized(4):
+-                            if i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k >= 0:
+-                                if i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k < 1024:
++                            if 0 <= i_sub * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx():
++                                if i_sub * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx() < 256:
+                                     grad_x[i_s, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k] = T.Cast("bfloat16", go_x_local[i_k] + dldg_r[0] * (k_local[i_k] * w_fused_local[i_k] - x_local[i_k] * dot_x_local[0]))
+-                            if i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k >= 0:
+-                                if i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k < 1024:
++                            if 0 <= i_sub * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx():
++                                if i_sub * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx() < 256:
+                                     grad_k[i_s, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k] = T.Cast("bfloat16", dldg_r[0] * (x_local[i_k] * w_fused_local[i_k] - k_local[i_k] * dot_k_local[0]))
+                         for i_k in range(4):
+                             grad_w_local[i_sub * 4 + i_k] = grad_w_local[i_sub * 4 + i_k] + dldg_r[0] * x_local[i_k] * k_local[i_k]
+@@ -137,18 +137,18 @@
+                         k_local[i_k] = T.Cast("float32", k_smem[1, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k])
+                         w_fused_local[i_k] = w_smem[1, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k]
+                     for i_k in T.vectorized(4):
+-                        if i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512 >= 0:
+-                            if i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512 < 1024:
++                        if -128 <= i_sub * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx():
++                            if i_sub * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx() < 128:
+                                 grad_x[i_s, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512] = T.Cast("bfloat16", go_x_local[i_k] + dldg_r[0] * (k_local[i_k] * w_fused_local[i_k] - x_local[i_k] * dot_x_local[0]))
+-                        if i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512 >= 0:
+-                            if i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512 < 1024:
++                        if -128 <= i_sub * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx():
++                            if i_sub * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx() < 128:
+                                 grad_k[i_s, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512] = T.Cast("bfloat16", dldg_r[0] * (x_local[i_k] * w_fused_local[i_k] - k_local[i_k] * dot_k_local[0]))
+                     for i_k in range(4):
+                         grad_w_local[i_sub * 4 + i_k + 8] = grad_w_local[i_sub * 4 + i_k + 8] + dldg_r[0] * x_local[i_k] * k_local[i_k]
+             for i_reg in T.unroll(4, annotations={"pragma_unroll_explicit": False}):
+                 for i_k in T.vectorized(4):
+-                    if i_reg * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k >= 0:
+-                        if i_reg * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k < 1024:
++                    if 0 <= i_reg * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx():
++                        if i_reg * 64 + T.get_warp_idx() % 2 * 32 + T.get_lane_idx() < 256:
+                             grad_w_partial[bx, T.get_warp_idx() // 2, i_reg * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k] = grad_w_local[i_reg * 4 + i_k]
+ 
+ # Metadata omitted. Use show_meta=True in script() method to show it.

@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "int8",
+      "shape": [
+        256
+      ],
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "5f04526957af7af4dffa0eb6a19c7ce342696c3dd5dfd56303917b4b3c5d26ba",
+  "upstream_test": "TileOps/test_elementwise_misc.py::test_unary_predicate_float32_runtime_compare[IsfiniteFwdKernel-isfinite]"
+}

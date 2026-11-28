@@ -1,0 +1,16 @@
+{
+  "source": "baseline.mlir",
+  "backend": "ztt",
+  "outputs": [
+    {
+      "name": "out",
+      "shape": [
+        256
+      ],
+      "dtype": "uint32",
+      "atol": 0,
+      "rtol": 0,
+      "compare": "bits"
+    }
+  ]
+}

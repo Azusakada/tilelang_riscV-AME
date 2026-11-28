@@ -1,0 +1,10 @@
+--- 001_pass_fn.py
++++ 002_tir.BindTarget.py
+@@ -5,6 +5,7 @@
+ class Module:
+     @T.prim_func
+     def engram_fused_weight_kernel(weight_hidden_handle: T.handle, weight_embed_handle: T.handle, weight_fused_handle: T.handle):
++        T.func_attr({"target": T.target({"host": {"keys": ["cpu"], "kind": "c", "tag": ""}, "keys": [], "kind": "riscv", "tag": ""})})
+         weight_hidden = T.match_buffer(weight_hidden_handle, (4, 256), "bfloat16", strides=(256, 1))
+         weight_embed = T.match_buffer(weight_embed_handle, (4, 256), "bfloat16", strides=(256, 1))
+         weight_fused = T.match_buffer(weight_fused_handle, (4, 256), strides=(256, 1))

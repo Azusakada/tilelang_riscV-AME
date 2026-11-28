@@ -1,0 +1,84 @@
+{
+  "case": "NSATopKVarlenFwdOp",
+  "backend": "ztt",
+  "hypothesis": "\u5bf9\u540c\u4e00\u4efd MLIR \u505a\u8303\u56f4\u5206\u6790\u4e0e\u5faa\u73af\u4e0d\u53d8\u91cf\u5916\u63d0",
+  "stage": "candidate: gem5 and numerical check",
+  "directory": "work/ako-catalog-review/runs/TileOps--NSATopKVarlenFwdOp/rounds/20261128-202033-7e_hp4ue",
+  "fixture_sha256": "f69ee665d008c9452086c9eb23f6089cbaa6834b60bf1f306b55dd717f062440",
+  "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+  "config_sha256": "8f7b55f8c97f2eb1163e8c97219826b86423badf08f68b5428bf89bc04c347a6",
+  "simulator_options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "timing": "guest rdcycle per complete call; score is sum over inputs per repeat",
+  "seeds": null,
+  "variants": {
+    "baseline": {
+      "cycles": [
+        1172147506,
+        1172147506
+      ],
+      "mlir_sha256": "03af0fd6deee916f30f4e0e047f6afe0dfda3cf18940d22a1148cb618fd83356",
+      "static_operations": {
+        "scf.for": 73,
+        "memref.store": 797,
+        "memref.load": 2429,
+        "scf.if": 260,
+        "scf.parallel": 17,
+        "memref.copy": 1
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "bfa6e36ff4262162d59982b2a14008b09db9dcf30d03af2ff9860a6830a6471e",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out",
+          "dtype": "int32",
+          "elements": 32,
+          "mismatches": 0,
+          "reference_sha256": "0e39b36ad0cef28972f34be86417eaaf7cc73e436aff69b7cc56c3d7d9f7b84f",
+          "actual_sha256": "0e39b36ad0cef28972f34be86417eaaf7cc73e436aff69b7cc56c3d7d9f7b84f"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          1172147506
+        ],
+        [
+          1172147506
+        ]
+      ],
+      "correct": true
+    },
+    "candidate": {
+      "cycles": [],
+      "mlir_sha256": "51bb77987fa2cfebb5543a0a282c4a7a49590c78dfd28e230feb8aa5ba447946",
+      "static_operations": {
+        "scf.for": 60,
+        "memref.store": 797,
+        "memref.load": 2321,
+        "scf.if": 260,
+        "scf.parallel": 9,
+        "memref.copy": 1
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "ddf66d85898ca6c36b12389e64e40314587088ef6847fa067d5d0519af21ee95"
+    }
+  },
+  "status": "failed",
+  "error": "unexpected simulator memory access or excessive logging: src/dev/isa_fake.cc:62: warn: Device system.membus.badaddr_responder accessed by read to address 0x8 size=4. Access message: warn"
+}

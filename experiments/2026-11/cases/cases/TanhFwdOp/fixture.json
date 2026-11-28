@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "26f0b10fae06ed991e6eea47fe61b37dd7ae2143f60d4f0de5baabe8cc3c7c9a",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[TanhFwdKernel-<lambda>-tanh-1e-05-1e-05]"
+}

@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float16",
+      "shape": [
+        1,
+        4,
+        32
+      ],
+      "rtol": 0.02,
+      "atol": 0.002
+    }
+  ],
+  "program_id": "c21e633505e9b22d60e197d8509395a11ea604ff9ddafbf2c176eb1b806b8dbf",
+  "upstream_test": "TileOps/test_upstream_attention.py::test_mla_mma_runtime[1-dtype0]",
+  "catalog_item": "TileOps/MLADecodeWithKVCacheFwdOp",
+  "attribution": "已有唯一程序归属及精确测试标识",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

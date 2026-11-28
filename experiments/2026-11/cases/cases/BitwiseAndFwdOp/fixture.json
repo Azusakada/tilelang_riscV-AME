@@ -1,0 +1,21 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "int32",
+      "shape": [
+        256
+      ],
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "924e7ea67e75e6db573f626885df11b7f0bdb220961b000664985e1b59414741",
+  "upstream_test": "TileOps/test_elementwise_misc.py::test_bitwise_int32_runtime_compare[BitwiseAndFwdKernel-bitwise_and]",
+  "catalog_item": "TileOps/BitwiseAndFwdOp",
+  "attribution": "上游 int32 参数化测试的唯一类和程序标识",
+  "hypothesis": "每次读入 16 对 int32，在 AME 中按位计算并写回",
+  "oracle": "pinned upstream PyTorch expected tensor"
+}

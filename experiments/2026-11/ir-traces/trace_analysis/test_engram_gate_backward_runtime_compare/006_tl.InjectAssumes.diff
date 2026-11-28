@@ -1,0 +1,10 @@
+--- 005_tl.VerifyParallelLoop.py
++++ 006_tl.InjectAssumes.py
+@@ -21,6 +21,7 @@
+         grad_v = T.match_buffer(grad_v_handle, (num_tokens, 1024), "bfloat16", strides=(1024, 1))
+         grad_w_partial = T.match_buffer(grad_w_partial_handle, (2, 4, 1024), strides=(4096, 1024, 1))
+         # with T.block("root"):
++        T.attr(0 < num_tokens, "tl.assume", "Buffer shape should be greater than 0: shape `num_tokens` from buffer `grad_out`, `hidden_states`, `k`, `v`, `dot_in`, `gate_in`, `rstd_x_in`, `rstd_k_in`, `grad_x`, `grad_k`, `grad_v`")
+         bx = T.launch_thread("blockIdx.x", 2)
+         tid = T.launch_thread("threadIdx.x", 256)
+         ty = T.launch_thread("threadIdx.y", 1)

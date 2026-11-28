@@ -1,0 +1,57 @@
+--- a/src/target/codegen_riscv.cc
++++ b/src/target/codegen_riscv.cc
+@@ -2654,11 +2654,22 @@
+                                  std::vector<tir::Buffer> *buffers) const {
+     ICHECK(buffers != nullptr);
+     tir::PostOrderVisit(stmt, [&](const ObjectRef &node) {
+-      const auto *store = node.as<tir::BufferStoreNode>();
+-      if (store == nullptr || !tl::IsSharedBuffer(store->buffer)) {
++      if (const auto *store = node.as<tir::BufferStoreNode>()) {
++        if (tl::IsSharedBuffer(store->buffer)) {
++          AppendUniqueBuffer(store->buffer, buffers);
++        }
+         return;
+       }
+-      AppendUniqueBuffer(store->buffer, buffers);
++      // LowerTileAsyncCopy writes the destination region synchronously. Make
++      // that write visible to the same cross-lane dependence check as a store.
++      const auto *call = node.as<tir::CallNode>();
++      const auto *op = call ? call->op.as<OpNode>() : nullptr;
++      if (op != nullptr && op->name == "tl.tileop.async_copy") {
++        tir::Buffer dst = tl::NormalizeToBufferRegion(call->args[1])->buffer;
++        if (tl::IsSharedBuffer(dst)) {
++          AppendUniqueBuffer(dst, buffers);
++        }
++      }
+     });
+   }
+ 
+--- /dev/null
++++ b/testing/python/riscv/TileKernels/test_engram_prefetch_regression.py
+@@ -0,0 +1,26 @@
++"""Regression for reading a shared tile after another simulated lane has reused it."""
++import torch
++import tilelang
++import tile_kernels.engram.engram_gate_kernel as gate
++
++
++def test_gate_forward_two_sequence_positions(monkeypatch):
++    monkeypatch.setattr(gate, "get_max_smem_per_sm", lambda: 8192)
++    heads, width = 4, 512
++    x = torch.ones(2, heads, width, dtype=torch.bfloat16)
++    x[1].fill_(2)
++    k = torch.ones_like(x)
++    v = torch.zeros(2, width, dtype=torch.bfloat16)
++    w = torch.ones(heads, width)
++    fn = gate.get_engram_gate_fwd_kernel.get_tir(
++        width, 1e-6, .75, heads*width, width, width, 1,
++        hc_mult=heads, clamp_value=1e-6,
++    )
++    kernel = tilelang.compile(fn, out_idx=[4, 5, 6, 7, 8], target="riscv")
++    try:
++        out, dot, _, _, rstd_k = kernel(x, k, v, w)
++    finally:
++        kernel.close()
++    torch.testing.assert_close(out, x, atol=0, rtol=0)
++    torch.testing.assert_close(dot, x.float().sum(-1), atol=0, rtol=0)
++    torch.testing.assert_close(rstd_k, torch.rsqrt(k.float().square().mean(-1)+1e-6))

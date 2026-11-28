@@ -1,0 +1,116 @@
+{
+  "case": "SoftplusFwdOp",
+  "backend": "ztt",
+  "hypothesis": "\u5bf9\u540c\u4e00\u4efd MLIR \u505a\u8303\u56f4\u5206\u6790\u4e0e\u5faa\u73af\u4e0d\u53d8\u91cf\u5916\u63d0",
+  "stage": "complete",
+  "directory": "work/ako-catalog-review/runs/TileOps--SoftplusFwdOp/rounds/20261128-202138-2i81z6r5",
+  "fixture_sha256": "e78a1f5d7e031400f864f202b61cd52aa59c77185692d67c6c8a076fc7796a10",
+  "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+  "config_sha256": "8f7b55f8c97f2eb1163e8c97219826b86423badf08f68b5428bf89bc04c347a6",
+  "simulator_options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "timing": "guest rdcycle per complete call; score is sum over inputs per repeat",
+  "seeds": null,
+  "variants": {
+    "baseline": {
+      "cycles": [
+        3757414,
+        3757414
+      ],
+      "mlir_sha256": "368f7fccbaf16b01d4cc8c7e4aabc9e4cc39f994f342323715e11e563ccc2677",
+      "static_operations": {
+        "scf.for": 5,
+        "scf.if": 5,
+        "memref.load": 3,
+        "memref.store": 3,
+        "scf.parallel": 2
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "28b01fea642dd1449e2d9bad24eab27415609b48dfebc58b0e4df0faf5d2c5c9",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out",
+          "dtype": "float32",
+          "elements": 1024,
+          "mismatches": 0,
+          "reference_sha256": "2aec27417b8cfa6990f34f0fcfb890e96c511477a88a78bc4c0916e2cb416b42",
+          "actual_sha256": "094b9c17f846d8fbd651867f1dc85fe6ca5c78255fbb12b59190034b0c005676"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          3757414
+        ],
+        [
+          3757414
+        ]
+      ],
+      "correct": true
+    },
+    "candidate": {
+      "cycles": [
+        3630871,
+        3630871
+      ],
+      "mlir_sha256": "ceb7fe453cb1b0555760d5b54ce55d14f285fc85e00cf14775fd23223f4cb4ed",
+      "static_operations": {
+        "scf.for": 3,
+        "memref.load": 3,
+        "memref.store": 3,
+        "scf.parallel": 1
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "4e709214b8c1869e17d1167bfd75d11dd0e15a82c90b496ff9b0b61cfd4f1713",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out",
+          "dtype": "float32",
+          "elements": 1024,
+          "mismatches": 0,
+          "reference_sha256": "2aec27417b8cfa6990f34f0fcfb890e96c511477a88a78bc4c0916e2cb416b42",
+          "actual_sha256": "094b9c17f846d8fbd651867f1dc85fe6ca5c78255fbb12b59190034b0c005676"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          3630871
+        ],
+        [
+          3630871
+        ]
+      ],
+      "correct": true
+    }
+  },
+  "status": "improved",
+  "saved_percent": 3.368
+}

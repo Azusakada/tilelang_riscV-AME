@@ -1,0 +1,195 @@
+--- 006_tl.InjectAssumes.py
++++ 007_tl.Simplify.py
+@@ -55,108 +55,90 @@
+             k_smem = T.alloc_buffer((2, 4, 512), "bfloat16", scope="shared.dyn")
+             w_smem = T.alloc_buffer((2, 4, 512), scope="shared.dyn")
+             dldg_smem = T.alloc_buffer((4, 2), scope="shared.dyn")
+-            warp_id: T.int32 = T.get_warp_idx()
+-            lane_id: T.int32 = T.get_lane_idx()
+-            head_id: T.int32 = warp_id // 2
+-            sub_warp_id: T.int32 = warp_id % 2
+-            per_block: T.int32 = (num_tokens + 2 - 1) // 2
+-            with T.LetStmt(T.min(per_block * bx, num_tokens), var=t_start):
+-                with T.LetStmt(T.min(per_block * (bx + 1), num_tokens), var=t_end):
+-                    T.fill(T.region(grad_w_local[0], 2, 16), 0)
+-                    for i_s in range(t_start, t_start + (t_end - t_start)):
+-                        if i_s == t_start:
+-                            T.async_copy(T.region(v[i_s, 0], 1, 1, 1024), T.region(v_smem[0], 2, 1024))
+-                            T.async_copy(T.region(grad_out[i_s, 0, 0], 1, 1, 4, 512), T.region(go_smem[0, 0], 2, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][0])
+-                            T.ptx_wait_group(1)
+-                            T.tvm_storage_sync("shared")
+-                        T.copy(T.region(gate_in[i_s, 0], 1, 1, 4), T.region(gate_local[0], 2, 4))
+-                        gate_local_hc[0] = gate_in[i_s, head_id]
+-                        rstd_x_local[0] = rstd_x_in[i_s, head_id]
+-                        rstd_k_local[0] = rstd_k_in[i_s, head_id]
+-                        dot_in_local[0] = dot_in[i_s, head_id]
+-                        T.fill(T.region(dldg_local[0], 2, 1), 0)
+-                        for i_b in range(1, 2):
+-                            T.async_copy(T.region(grad_out[i_s, 0, i_b * 512], 1, 1, 4, 512), T.region(go_smem[0, i_b * 512], 2, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][0])
+-                            T.ptx_wait_group(1)
+-                            for i_sub in range(1):
+-                                go_base: T.int32 = (i_b - 1) * 512 + i_sub * 64 * 8 + sub_warp_id * 32 * 8
+-                                for i_k in T.vectorized(8):
+-                                    go_local[i_k] = T.Cast("float32", go_smem[head_id, go_base + lane_id * 8 + i_k])
+-                                    v_local[i_k] = T.Cast("float32", v_smem[go_base + lane_id * 8 + i_k])
+-                                for i_k in range(8):
+-                                    dldg_local[0] = dldg_local[0] + go_local[i_k] * v_local[i_k]
+-                        T.ptx_wait_group(0)
+-                        for i_sub in range(1):
+-                            go_base: T.int32 = 512 + i_sub * 64 * 8 + sub_warp_id * 32 * 8
+-                            for i_k in T.vectorized(8):
+-                                go_local[i_k] = T.Cast("float32", go_smem[head_id, go_base + lane_id * 8 + i_k])
+-                                v_local[i_k] = T.Cast("float32", v_smem[go_base + lane_id * 8 + i_k])
+-                            for i_k in range(8):
+-                                dldg_local[0] = dldg_local[0] + go_local[i_k] * v_local[i_k]
+-                        dldg_local[0] = T.warp_reduce_sum(dldg_local[0])
+-                        if lane_id == 0:
+-                            dldg_smem[head_id, sub_warp_id] = dldg_local[0]
+-                        T.tvm_storage_sync("shared")
+-                        if i_s + 1 < t_end:
+-                            T.async_copy(T.region(v[i_s + 1, 0], 1, 1, 1024), T.region(v_smem[0], 2, 1024))
+-                        T.async_copy(T.region(hidden_states[i_s, 0, 0], 1, 1, 4, 512), T.region(x_smem[0, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
+-                        T.async_copy(T.region(k[i_s, 0, 0], 1, 1, 4, 512), T.region(k_smem[0, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
+-                        T.async_copy(T.region(weight_fused[0, 0], 1, 4, 512), T.region(w_smem[0, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
+-                        dldg_r[0] = dldg_smem[head_id, 0] + dldg_smem[head_id, 1]
+-                        dldg_r[0] = T.Select(T.fabs(dot_in_local[0]) * T.float32(0.050000000000000003) * rstd_x_local[0] * rstd_k_local[0] < T.float32(9.9999999999999995e-07), T.float32(0.0), dldg_r[0] * gate_local_hc[0] * (T.float32(1.0) - gate_local_hc[0]) * T.float32(0.5) * T.sqrt(T.float32(0.050000000000000003) * rstd_x_local[0] * rstd_k_local[0] / T.fabs(dot_in_local[0])))
+-                        for i in range(1):
+-                            T.fill(T.region(grad_v_partial[0], 2, 4), 0)
+-                            for i_h in T.unroll(4, annotations={"pragma_unroll_explicit": False}):
+-                                for i_k in T.vectorized(4):
+-                                    go_v_local[i_k] = T.Cast("float32", go_smem[i_h, i * 256 * 4 + tid * 4 + i_k])
+-                                for i_k in T.vectorized(4):
+-                                    grad_v_partial[i_k] = grad_v_partial[i_k] + go_v_local[i_k] * gate_local[i_h]
+-                            for i_k in T.vectorized(4):
+-                                grad_v[i_s, i * 256 * 4 + tid * 4 + i_k] = T.Cast("bfloat16", grad_v_partial[i_k])
+-                        dot_x_local[0] = dot_in_local[0] * rstd_x_local[0] * rstd_x_local[0] / T.float32(1024.0)
+-                        dot_k_local[0] = dot_in_local[0] * rstd_k_local[0] * rstd_k_local[0] / T.float32(1024.0)
+-                        for i_b in T.unroll(1, 2, annotations={"pragma_unroll_explicit": False}):
+-                            phase: T.int32 = i_b % 2
+-                            prev: T.int32 = (i_b - 1) % 2
+-                            T.async_copy(T.region(hidden_states[i_s, 0, i_b * 512], 1, 1, 4, 512), T.region(x_smem[phase, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
+-                            T.async_copy(T.region(k[i_s, 0, i_b * 512], 1, 1, 4, 512), T.region(k_smem[phase, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
+-                            T.async_copy(T.region(weight_fused[0, i_b * 512], 1, 4, 512), T.region(w_smem[phase, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
+-                            T.ptx_wait_group(3)
+-                            for i_sub in T.unroll(2, annotations={"pragma_unroll_explicit": False}):
+-                                sub_off: T.int32 = i_sub * 256 + sub_warp_id * 128
+-                                global_base: T.int32 = (i_b - 1) * 512 + sub_off
+-                                reg_base: T.int32 = ((i_b - 1) * 2 + i_sub) * 4
+-                                for i_k in T.vectorized(4):
+-                                    go_x_local[i_k] = T.Cast("float32", go_smem[head_id, global_base + lane_id * 4 + i_k])
+-                                    x_local[i_k] = T.Cast("float32", x_smem[prev, head_id, sub_off + lane_id * 4 + i_k])
+-                                    k_local[i_k] = T.Cast("float32", k_smem[prev, head_id, sub_off + lane_id * 4 + i_k])
+-                                    w_fused_local[i_k] = w_smem[prev, head_id, sub_off + lane_id * 4 + i_k]
+-                                for i_k in T.vectorized(4):
+-                                    grad_x[i_s, head_id, global_base + lane_id * 4 + i_k] = T.Cast("bfloat16", go_x_local[i_k] + dldg_r[0] * (k_local[i_k] * w_fused_local[i_k] - x_local[i_k] * dot_x_local[0]))
+-                                    grad_k[i_s, head_id, global_base + lane_id * 4 + i_k] = T.Cast("bfloat16", dldg_r[0] * (x_local[i_k] * w_fused_local[i_k] - k_local[i_k] * dot_k_local[0]))
+-                                for i_k in range(4):
+-                                    grad_w_local[reg_base + i_k] = grad_w_local[reg_base + i_k] + dldg_r[0] * x_local[i_k] * k_local[i_k]
+-                        T.ptx_wait_group(0)
+-                        T.tvm_storage_sync("shared")
+-                        if i_s + 1 < t_end:
+-                            T.async_copy(T.region(grad_out[i_s + 1, 0, 0], 1, 1, 4, 512), T.region(go_smem[0, 0], 2, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][0])
+-                        for i_sub in T.unroll(2, annotations={"pragma_unroll_explicit": False}):
+-                            sub_off: T.int32 = i_sub * 256 + sub_warp_id * 128
+-                            global_base: T.int32 = 512 + sub_off
+-                            reg_base: T.int32 = (2 + i_sub) * 4
+-                            for i_k in T.vectorized(4):
+-                                go_x_local[i_k] = T.Cast("float32", go_smem[head_id, global_base + lane_id * 4 + i_k])
+-                                x_local[i_k] = T.Cast("float32", x_smem[1, head_id, sub_off + lane_id * 4 + i_k])
+-                                k_local[i_k] = T.Cast("float32", k_smem[1, head_id, sub_off + lane_id * 4 + i_k])
+-                                w_fused_local[i_k] = w_smem[1, head_id, sub_off + lane_id * 4 + i_k]
+-                            for i_k in T.vectorized(4):
+-                                grad_x[i_s, head_id, global_base + lane_id * 4 + i_k] = T.Cast("bfloat16", go_x_local[i_k] + dldg_r[0] * (k_local[i_k] * w_fused_local[i_k] - x_local[i_k] * dot_x_local[0]))
+-                                grad_k[i_s, head_id, global_base + lane_id * 4 + i_k] = T.Cast("bfloat16", dldg_r[0] * (x_local[i_k] * w_fused_local[i_k] - k_local[i_k] * dot_k_local[0]))
+-                            for i_k in range(4):
+-                                grad_w_local[reg_base + i_k] = grad_w_local[reg_base + i_k] + dldg_r[0] * x_local[i_k] * k_local[i_k]
+-                    for i_reg in T.unroll(4, annotations={"pragma_unroll_explicit": False}):
+-                        global_off: T.int32 = (i_reg * 64 + sub_warp_id * 32 + lane_id) * 4
++            T.fill(T.region(grad_w_local[0], 2, 16), 0)
++            for i_s in range(T.min((num_tokens + 1) // 2 * bx, num_tokens), T.min((num_tokens + 1) // 2 * bx, num_tokens) + (T.min((num_tokens + 1) // 2 * (bx + 1), num_tokens) - T.min((num_tokens + 1) // 2 * bx, num_tokens))):
++                if i_s == T.min((num_tokens + 1) // 2 * bx, num_tokens):
++                    T.async_copy(T.region(v[i_s, 0], 1, 1, 1024), T.region(v_smem[0], 2, 1024))
++                    T.async_copy(T.region(grad_out[i_s, 0, 0], 1, 1, 4, 512), T.region(go_smem[0, 0], 2, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][0])
++                    T.ptx_wait_group(1)
++                    T.tvm_storage_sync("shared")
++                T.copy(T.region(gate_in[i_s, 0], 1, 1, 4), T.region(gate_local[0], 2, 4))
++                gate_local_hc[0] = gate_in[i_s, T.get_warp_idx() // 2]
++                rstd_x_local[0] = rstd_x_in[i_s, T.get_warp_idx() // 2]
++                rstd_k_local[0] = rstd_k_in[i_s, T.get_warp_idx() // 2]
++                dot_in_local[0] = dot_in[i_s, T.get_warp_idx() // 2]
++                T.fill(T.region(dldg_local[0], 2, 1), 0)
++                for i_b in range(1, 2):
++                    T.async_copy(T.region(grad_out[i_s, 0, 512], 1, 1, 4, 512), T.region(go_smem[0, 512], 2, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][0])
++                    T.ptx_wait_group(1)
++                    for i_sub in range(1):
++                        for i_k in T.vectorized(8):
++                            go_local[i_k] = T.Cast("float32", go_smem[T.get_warp_idx() // 2, T.get_warp_idx() % 2 * 256 + T.get_lane_idx() * 8 + i_k])
++                            v_local[i_k] = T.Cast("float32", v_smem[T.get_warp_idx() % 2 * 256 + T.get_lane_idx() * 8 + i_k])
++                        for i_k in range(8):
++                            dldg_local[0] = dldg_local[0] + go_local[i_k] * v_local[i_k]
++                T.ptx_wait_group(0)
++                for i_sub in range(1):
++                    for i_k in T.vectorized(8):
++                        go_local[i_k] = T.Cast("float32", go_smem[T.get_warp_idx() // 2, T.get_warp_idx() % 2 * 256 + T.get_lane_idx() * 8 + i_k + 512])
++                        v_local[i_k] = T.Cast("float32", v_smem[T.get_warp_idx() % 2 * 256 + T.get_lane_idx() * 8 + i_k + 512])
++                    for i_k in range(8):
++                        dldg_local[0] = dldg_local[0] + go_local[i_k] * v_local[i_k]
++                dldg_local[0] = T.warp_reduce_sum(dldg_local[0])
++                if T.get_lane_idx() == 0:
++                    dldg_smem[T.get_warp_idx() // 2, T.get_warp_idx() % 2] = dldg_local[0]
++                T.tvm_storage_sync("shared")
++                if i_s + 1 < (num_tokens + 1) // 2 * (bx + 1) and i_s + 1 < num_tokens:
++                    T.async_copy(T.region(v[i_s + 1, 0], 1, 1, 1024), T.region(v_smem[0], 2, 1024))
++                T.async_copy(T.region(hidden_states[i_s, 0, 0], 1, 1, 4, 512), T.region(x_smem[0, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
++                T.async_copy(T.region(k[i_s, 0, 0], 1, 1, 4, 512), T.region(k_smem[0, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
++                T.async_copy(T.region(weight_fused[0, 0], 1, 4, 512), T.region(w_smem[0, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
++                dldg_r[0] = dldg_smem[T.get_warp_idx() // 2, 0] + dldg_smem[T.get_warp_idx() // 2, 1]
++                dldg_r[0] = T.Select(T.fabs(dot_in_local[0]) * T.float32(0.050000000000000003) * rstd_x_local[0] * rstd_k_local[0] < T.float32(9.9999999999999995e-07), T.float32(0.0), dldg_r[0] * gate_local_hc[0] * (T.float32(1.0) - gate_local_hc[0]) * T.float32(0.5) * T.sqrt(T.float32(0.050000000000000003) * rstd_x_local[0] * rstd_k_local[0] / T.fabs(dot_in_local[0])))
++                for i in range(1):
++                    T.fill(T.region(grad_v_partial[0], 2, 4), 0)
++                    for i_h in T.unroll(4, annotations={"pragma_unroll_explicit": False}):
+                         for i_k in T.vectorized(4):
+-                            grad_w_partial[bx, head_id, global_off + i_k] = grad_w_local[i_reg * 4 + i_k]
++                            go_v_local[i_k] = T.Cast("float32", go_smem[i_h, tid * 4 + i_k])
++                        for i_k in T.vectorized(4):
++                            grad_v_partial[i_k] = grad_v_partial[i_k] + go_v_local[i_k] * gate_local[i_h]
++                    for i_k in T.vectorized(4):
++                        grad_v[i_s, tid * 4 + i_k] = T.Cast("bfloat16", grad_v_partial[i_k])
++                dot_x_local[0] = dot_in_local[0] * rstd_x_local[0] * rstd_x_local[0] / T.float32(1024.0)
++                dot_k_local[0] = dot_in_local[0] * rstd_k_local[0] * rstd_k_local[0] / T.float32(1024.0)
++                for i_b in T.unroll(1, 2, annotations={"pragma_unroll_explicit": False}):
++                    T.async_copy(T.region(hidden_states[i_s, 0, 512], 1, 1, 4, 512), T.region(x_smem[1, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
++                    T.async_copy(T.region(k[i_s, 0, 512], 1, 1, 4, 512), T.region(k_smem[1, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
++                    T.async_copy(T.region(weight_fused[0, 512], 1, 4, 512), T.region(w_smem[1, 0, 0], 2, 1, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][1])
++                    T.ptx_wait_group(3)
++                    for i_sub in T.unroll(2, annotations={"pragma_unroll_explicit": False}):
++                        for i_k in T.vectorized(4):
++                            go_x_local[i_k] = T.Cast("float32", go_smem[T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k])
++                            x_local[i_k] = T.Cast("float32", x_smem[0, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k])
++                            k_local[i_k] = T.Cast("float32", k_smem[0, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k])
++                            w_fused_local[i_k] = w_smem[0, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k]
++                        for i_k in T.vectorized(4):
++                            grad_x[i_s, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k] = T.Cast("bfloat16", go_x_local[i_k] + dldg_r[0] * (k_local[i_k] * w_fused_local[i_k] - x_local[i_k] * dot_x_local[0]))
++                            grad_k[i_s, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k] = T.Cast("bfloat16", dldg_r[0] * (x_local[i_k] * w_fused_local[i_k] - k_local[i_k] * dot_k_local[0]))
++                        for i_k in range(4):
++                            grad_w_local[i_sub * 4 + i_k] = grad_w_local[i_sub * 4 + i_k] + dldg_r[0] * x_local[i_k] * k_local[i_k]
++                T.ptx_wait_group(0)
++                T.tvm_storage_sync("shared")
++                if i_s + 1 < (num_tokens + 1) // 2 * (bx + 1) and i_s + 1 < num_tokens:
++                    T.async_copy(T.region(grad_out[i_s + 1, 0, 0], 1, 1, 4, 512), T.region(go_smem[0, 0], 2, 4, 512), parallel_loop_layout=metadata["tl.Fragment"][0])
++                for i_sub in T.unroll(2, annotations={"pragma_unroll_explicit": False}):
++                    for i_k in T.vectorized(4):
++                        go_x_local[i_k] = T.Cast("float32", go_smem[T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512])
++                        x_local[i_k] = T.Cast("float32", x_smem[1, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k])
++                        k_local[i_k] = T.Cast("float32", k_smem[1, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k])
++                        w_fused_local[i_k] = w_smem[1, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k]
++                    for i_k in T.vectorized(4):
++                        grad_x[i_s, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512] = T.Cast("bfloat16", go_x_local[i_k] + dldg_r[0] * (k_local[i_k] * w_fused_local[i_k] - x_local[i_k] * dot_x_local[0]))
++                        grad_k[i_s, T.get_warp_idx() // 2, i_sub * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k + 512] = T.Cast("bfloat16", dldg_r[0] * (x_local[i_k] * w_fused_local[i_k] - k_local[i_k] * dot_k_local[0]))
++                    for i_k in range(4):
++                        grad_w_local[i_sub * 4 + i_k + 8] = grad_w_local[i_sub * 4 + i_k + 8] + dldg_r[0] * x_local[i_k] * k_local[i_k]
++            for i_reg in T.unroll(4, annotations={"pragma_unroll_explicit": False}):
++                for i_k in T.vectorized(4):
++                    grad_w_partial[bx, T.get_warp_idx() // 2, i_reg * 256 + T.get_warp_idx() % 2 * 128 + T.get_lane_idx() * 4 + i_k] = grad_w_local[i_reg * 4 + i_k]
+ 
+ # Metadata omitted. Use show_meta=True in script() method to show it.

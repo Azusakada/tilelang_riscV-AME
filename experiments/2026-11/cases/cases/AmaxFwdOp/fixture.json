@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        2
+      ],
+      "rtol": 0.0001,
+      "atol": 0.0001
+    }
+  ],
+  "program_id": "f117e745679e825573acadba706a1d0cff50fae453fc50dbde6ac309c2feb2d6",
+  "upstream_test": "TileOps/test_reduction.py::test_reduce_float32_runtime_compare[amax-<lambda>]"
+}

@@ -1,0 +1,21 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        1024
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "c3bce7f9c58ac01228a1218d64f9d850417a26eb59b4a5d44048bc6dadbec4e5",
+  "upstream_test": "TileOps/test_elementwise_parametric.py::test_parametric_unary_float32_runtime_compare[SoftplusFwdKernel-kernel_kwargs3-<lambda>-1e-05-1e-05]",
+  "catalog_item": "TileOps/SoftplusFwdOp",
+  "attribution": "已有唯一程序归属及精确测试标识",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

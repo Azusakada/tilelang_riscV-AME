@@ -1,0 +1,21 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        2048
+      ],
+      "rtol": 1e-06,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "90d4cff63bc27b6b14b60c2a0a894b06bcfe4e2056d5d0e9d4fee1143258d171",
+  "upstream_test": "TileOps/test_elementwise_misc.py::test_masked_fill_scalar_float32_runtime_compare",
+  "catalog_item": "TileOps/MaskedFillScalarFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

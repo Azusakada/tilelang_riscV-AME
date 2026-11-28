@@ -1,0 +1,22 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out1",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "int64",
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "0f72caf4153219baf367b77a2539b38035e2434875aec98c3fcfd54be8d18645",
+  "upstream_test": "TileKernels/test_mask_indices_by_tp_kernel.py::test_mask_indices_by_tp_kernel_runtime_compare",
+  "catalog_item": "TileKernels/get_mask_indices_by_tp_kernel",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

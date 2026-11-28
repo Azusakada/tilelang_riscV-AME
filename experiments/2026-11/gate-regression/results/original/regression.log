@@ -1,0 +1,42 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_gate_forward_two_sequence_positions ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fff790d5290>
+
+    def test_gate_forward_two_sequence_positions(monkeypatch):
+        monkeypatch.setattr(gate, "get_max_smem_per_sm", lambda: 8192)
+        heads, width = 4, 512
+        x = torch.ones(2, heads, width, dtype=torch.bfloat16)
+        x[1].fill_(2)
+        k = torch.ones_like(x)
+        v = torch.zeros(2, width, dtype=torch.bfloat16)
+        w = torch.ones(heads, width)
+        fn = gate.get_engram_gate_fwd_kernel.get_tir(
+            width, 1e-6, .75, heads*width, width, width, 1,
+            hc_mult=heads, clamp_value=1e-6,
+        )
+        kernel = tilelang.compile(fn, out_idx=[4, 5, 6, 7, 8], target="riscv")
+        try:
+            out, dot, _, _, rstd_k = kernel(x, k, v, w)
+        finally:
+            kernel.close()
+>       torch.testing.assert_close(out, x, atol=0, rtol=0)
+E       AssertionError: Tensor-likes are not equal!
+E       
+E       Mismatched elements: 992 / 4096 (24.2%)
+E       Greatest absolute difference: 2.0 at index (0, 0, 8)
+E       Greatest relative difference: 2.0 at index (0, 0, 8)
+
+test_engram_prefetch_regression.py:24: AssertionError
+----------------------------- Captured stdout call -----------------------------
+2026-11-21 18:46:59  [TileLang:tilelang.jit.kernel:INFO]: TileLang begins to compile kernel `engram_gate_fwd_kernel` with `out_idx=[4, 5, 6, 7, 8]`
+2026-11-21 18:47:01  [TileLang:tilelang.jit.kernel:INFO]: TileLang completes to compile kernel `engram_gate_fwd_kernel`
+----------------------------- Captured stderr call -----------------------------
+Error in cpuinfo: processor architecture is not supported in cpuinfo
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:134 TileLang begins to compile kernel `engram_gate_fwd_kernel` with `out_idx=[4, 5, 6, 7, 8]`
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang completes to compile kernel `engram_gate_fwd_kernel`
+=========================== short test summary info ============================
+FAILED test_engram_prefetch_regression.py::test_gate_forward_two_sequence_positions
+1 failed in 37.41s

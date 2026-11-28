@@ -1,0 +1,244 @@
+[
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_fused_weight_kernel.py::test_engram_fused_weight_kernel_runtime_compare",
+    "directory": "test_engram_fused_weight_kernel_runtime_compare",
+    "target": "riscv",
+    "out_idx": [
+      2
+    ],
+    "assertions": [
+      {
+        "shape": [
+          4,
+          256
+        ],
+        "dtype": "torch.float32",
+        "explicit_tolerances": {},
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 0.0,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      }
+    ],
+    "compile_status": "passed",
+    "tir_passes": [
+      "000_pass_fn.py",
+      "001_pass_fn.py",
+      "002_tir.BindTarget.py",
+      "003_pass_fn.py",
+      "004_tl.LegalizeNegativeIndex.py",
+      "005_tl.VerifyParallelLoop.py",
+      "006_tl.InjectAssumes.py",
+      "007_tl.Simplify.py",
+      "008_tl.LowerAccessPtr.py",
+      "009_tl.LegalizeSafeMemoryAccess.py",
+      "010_tl.Simplify.py",
+      "011_tl.HoistNonRestrictParams.py",
+      "012_tir.LowerInitBlock.py",
+      "013_tir.Simplify.py",
+      "014_tir.RemoveNoOp.py",
+      "015_tir.LowerInitBlock.py"
+    ],
+    "boundary_note": "01_lowered_tir is artifact.device_mod. Codegen internally calls LowerInitBlock again; inspect final tir_passes snapshot for the immediate codegen input. 02_structured.mlir is the emitted MLIR before later MLIR lowering."
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_gate_kernel.py::test_engram_gate_kernel_runtime_compare",
+    "directory": "test_engram_gate_kernel_runtime_compare",
+    "target": "riscv",
+    "out_idx": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "assertions": [
+      {
+        "shape": [
+          1,
+          4,
+          512
+        ],
+        "dtype": "torch.bfloat16",
+        "explicit_tolerances": {},
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 0.0,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      },
+      {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "torch.float32",
+        "explicit_tolerances": {},
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 6.103515625e-05,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      },
+      {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "torch.float32",
+        "explicit_tolerances": {},
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 4.001776687800884e-11,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      },
+      {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "torch.float32",
+        "explicit_tolerances": {},
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 9.5367431640625e-07,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      },
+      {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "torch.float32",
+        "explicit_tolerances": {},
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 0.0,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      }
+    ],
+    "compile_status": "passed",
+    "tir_passes": [
+      "000_pass_fn.py",
+      "001_pass_fn.py",
+      "002_tir.BindTarget.py",
+      "003_pass_fn.py",
+      "004_tl.LegalizeNegativeIndex.py",
+      "005_tl.VerifyParallelLoop.py",
+      "006_tl.InjectAssumes.py",
+      "007_tl.Simplify.py",
+      "008_tl.LowerAccessPtr.py",
+      "009_tl.LegalizeSafeMemoryAccess.py",
+      "010_tl.Simplify.py",
+      "011_tl.HoistNonRestrictParams.py",
+      "012_tir.LowerInitBlock.py",
+      "013_tir.Simplify.py",
+      "014_tir.RemoveNoOp.py",
+      "015_tir.LowerInitBlock.py"
+    ],
+    "boundary_note": "01_lowered_tir is artifact.device_mod. Codegen internally calls LowerInitBlock again; inspect final tir_passes snapshot for the immediate codegen input. 02_structured.mlir is the emitted MLIR before later MLIR lowering."
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_gate_kernel.py::test_engram_gate_backward_runtime_compare",
+    "directory": "test_engram_gate_backward_runtime_compare",
+    "target": "riscv",
+    "out_idx": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "assertions": [
+      {
+        "shape": [
+          3,
+          4,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "explicit_tolerances": {
+          "rtol": 0.02,
+          "atol": 0.002
+        },
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 0.0,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      },
+      {
+        "shape": [
+          3,
+          4,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "explicit_tolerances": {
+          "rtol": 0.02,
+          "atol": 0.002
+        },
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 0.0001220703125,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      },
+      {
+        "shape": [
+          3,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "explicit_tolerances": {
+          "rtol": 0.02,
+          "atol": 0.002
+        },
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 0.0,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      },
+      {
+        "shape": [
+          4,
+          1024
+        ],
+        "dtype": "torch.float32",
+        "explicit_tolerances": {
+          "rtol": 0.02,
+          "atol": 0.002
+        },
+        "tolerance_note": "Absent explicit values use this installed PyTorch assert_close defaults.",
+        "max_abs_error": 9.5367431640625e-07,
+        "actual_all_finite": true,
+        "expected_all_finite": true,
+        "passed": true
+      }
+    ],
+    "compile_status": "passed",
+    "tir_passes": [
+      "000_pass_fn.py",
+      "001_pass_fn.py",
+      "002_tir.BindTarget.py",
+      "003_pass_fn.py",
+      "004_tl.LegalizeNegativeIndex.py",
+      "005_tl.VerifyParallelLoop.py",
+      "006_tl.InjectAssumes.py",
+      "007_tl.Simplify.py",
+      "008_tl.LowerAccessPtr.py",
+      "009_tl.LegalizeSafeMemoryAccess.py",
+      "010_tl.Simplify.py",
+      "011_tl.HoistNonRestrictParams.py",
+      "012_tir.LowerInitBlock.py",
+      "013_tir.Simplify.py",
+      "014_tir.RemoveNoOp.py",
+      "015_tir.LowerInitBlock.py"
+    ],
+    "boundary_note": "01_lowered_tir is artifact.device_mod. Codegen internally calls LowerInitBlock again; inspect final tir_passes snapshot for the immediate codegen input. 02_structured.mlir is the emitted MLIR before later MLIR lowering."
+  }
+]

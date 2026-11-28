@@ -1,0 +1,665 @@
+diff --git a/midend/lib/Analysis/KernelContractCore.cpp b/midend/lib/Analysis/KernelContractCore.cpp
+--- a/midend/lib/Analysis/KernelContractCore.cpp
++++ b/midend/lib/Analysis/KernelContractCore.cpp
+@@ -43,6 +43,7 @@
+ //===----------------------------------------------------------------------===//
+ 
+ #include "Analysis/detail/KernelContractCore.h"
++#include "PrivateScratchInitialization.h"
+ 
+ #include "mlir/Dialect/Arith/IR/Arith.h"
+ #include "mlir/Dialect/Func/IR/FuncOps.h"
+@@ -100,6 +101,91 @@
+ static bool isPrivate(Value root) {
+   return root && root.getDefiningOp() &&
+          isa<memref::AllocOp, memref::AllocaOp>(root.getDefiningOp());
++}
++
++// Ordinary ranked private scalar stores can be expressed exactly without
++// widening their write footprint. Keep access attributes, external accesses
++// and rank-zero stores on their original, separately verified paths.
++static void normalizePrivateScalarStores(ModuleOp module) {
++  module.walk([](memref::StoreOp store) {
++    auto target = store.getMemRef();
++    auto type = store.getMemRefType();
++    if (!type.getRank() || !isPrivate(storageRoot(target)) ||
++        !(type.getElementType().isIntOrFloat() ||
++          type.getElementType().isIndex()) ||
++        store.getNontemporal() || store.getAlignment() ||
++        !store->getDiscardableAttrs().empty())
++      return;
++    store.getContext()->getOrLoadDialect<linalg::LinalgDialect>();
++    OpBuilder b(store);
++    SmallVector<OpFoldResult> offsets(store.getIndices().begin(),
++                                      store.getIndices().end());
++    SmallVector<OpFoldResult> ones(type.getRank(), b.getIndexAttr(1));
++    auto point = memref::SubViewOp::create(b, store.getLoc(), target, offsets,
++                                           ones, ones);
++    linalg::FillOp::create(b, store.getLoc(), ValueRange{store.getValue()},
++                           ValueRange{point.getResult()});
++    store.erase();
++  });
++}
++
++// Recover an exact whole-allocation fill only if successive nonoverlapping
++// slices partition that allocation and the loop has no other effects.
++static void foldFullSliceFillLoops(ModuleOp module) {
++  module.walk([](scf::ForOp loop) {
++    auto ops = loop.getBody()->without_terminator();
++    if (loop.getNumResults() || !loop->getAttrs().empty() ||
++        scratchIndex(loop.getLowerBound()) != 0 ||
++        scratchIndex(loop.getStep()) != 1)
++      return;
++    memref::SubViewOp sub;
++    linalg::FillOp fill;
++    for (Operation &op : ops) {
++      if (isa<arith::ConstantOp>(op) && op.getDiscardableAttrs().empty())
++        continue;
++      if (!sub && isa<memref::SubViewOp>(op))
++        sub = cast<memref::SubViewOp>(op);
++      else if (!fill && isa<linalg::FillOp>(op))
++        fill = cast<linalg::FillOp>(op);
++      else
++        return;
++    }
++    if (!sub || !fill || fill.getOutputs().front() != sub.getResult() ||
++        !isPrivate(sub.getSource()) || !sub->getDiscardableAttrs().empty() ||
++        !fill->getDiscardableAttrs().empty())
++      return;
++    Value scalar = fill.getInputs().front();
++    if (!loop.isDefinedOutsideOfLoop(scalar) &&
++        !scalar.getDefiningOp<arith::ConstantOp>())
++      return;
++    auto type = sub.getSourceType();
++    if (!type.hasStaticShape() || !type.getLayout().isIdentity() ||
++        !isPlainScratchFill(fill))
++      return;
++    bool swept = false;
++    for (auto [d, offset, size, stride] :
++         llvm::zip(type.getShape(), sub.getMixedOffsets(), sub.getMixedSizes(),
++                   sub.getMixedStrides())) {
++      if (d <= 0 || getConstantIntValue(stride) != 1)
++        return;
++      if (offset == OpFoldResult(loop.getInductionVar())) {
++        if (swept || getConstantIntValue(size) != 1 ||
++            scratchIndex(loop.getUpperBound()) != d)
++          return;
++        swept = true;
++      } else if (getConstantIntValue(offset) != 0 ||
++                 getConstantIntValue(size) != d) {
++        return;
++      }
++    }
++    if (!swept)
++      return;
++    if (!loop.isDefinedOutsideOfLoop(scalar))
++      scalar.getDefiningOp()->moveBefore(loop);
++    fill->moveBefore(loop);
++    fill.getDpsInitOperand(0)->set(sub.getSource());
++    loop.erase();
++  });
+ }
+ 
+ // Linalg fusion can turn a tensor splat into a scalar region capture. Lift
+@@ -785,6 +871,7 @@
+   bool annotate, planned;
+   SourcePolicy sourcePolicy;
+   bool argsDisjoint = false;
++  DenseMap<Value, bool> initializedScratch;
+   int64_t nextTask = 0, nextValue = 0, nextScope = 1, lastTask = -1;
+   DenseMap<int64_t, Scope> scopes;
+   DenseMap<int64_t, Value> valueRoots;
+@@ -1052,12 +1139,49 @@
+   // reads do not form a snapshot task: preserve the operation as a synchronous
+   // opaque boundary, and let the planner choose the mechanical ordered recipe.
+   bool opaqueOrdered = opaqueReferenceMatmul(op);
++  // A partially defined scratch array has no whole-root version to publish.
++  // Only omit the graph claim after checking all reads of this nonescaping
++  // allocation. Replay that proof when verifying annotated IR.
++  constexpr StringLiteral partialProof = "contract.partial_scratch";
++  Value partialView;
++  if (auto fill = dyn_cast<linalg::FillOp>(op)) {
++    Value view = fill.getOutputs().front();
++    if (!fullRoot(view))
++      partialView = view;
++  } else if (auto load = dyn_cast<memref::LoadOp>(op)) {
++    partialView = load.getMemRef();
++  }
++  bool checkedPartial = false;
++  if (partialView) {
++    Value root = storageRoot(partialView);
++    if (isPrivate(root) && !environment.versions.count(root) &&
++        !environment.unknownRoots.count(root)) {
++      auto [it, inserted] = initializedScratch.try_emplace(root, false);
++      if (inserted)
++        it->second = PrivateScratchInitialization(root, function).prove();
++      checkedPartial = it->second;
++    }
++  }
++  if (!annotate && op->hasAttr(partialProof) &&
++      (!op->getAttrOfType<UnitAttr>(partialProof) || !checkedPartial ||
++       oldTask || scopes[scope].complete))
++    return fail(op, "V22/V23",
++                "partial scratch initialization proof does not hold");
++  if (annotate) {
++    if (checkedPartial)
++      op->setAttr(partialProof, builder.getUnitAttr());
++    else
++      op->removeAttr(partialProof);
++  }
+   // A full, read-free private overwrite can establish a new version after an
+   // unmodeled boundary. Reads, partial inheritance and possibly escaped memory
+   // still require facts which the boundary invalidated.
+   bool unknown = llvm::any_of(effect.reads, [&](Value value) {
+     return environment.unknownRoots.count(storageRoot(value));
+   });
++  unknown |= checkedPartial;
++  if (checkedPartial)
++    incomplete(scope, "element initialization proven without a whole-buffer snapshot");
+   for (Value output : effect.writes) {
+     Value root = storageRoot(output);
+     unknown |= environment.escapedRoots.count(root) ||
+@@ -1859,6 +1983,10 @@
+ }
+ 
+ LogicalResult FunctionContract::checkSchema(Operation *op) {
++  if (op->hasAttr("contract.partial_scratch") &&
++      (!op->getAttrOfType<UnitAttr>("contract.partial_scratch") ||
++       !isa<memref::LoadOp, linalg::FillOp>(op)))
++    return fail(op, "V22/V23", "invalid partial scratch proof marker");
+   for (StringRef name :
+        {"contract.access", "contract.buffer", "contract.compute",
+         "contract.provenance", "contract.task", "contract.scope", "contract.cf",
+@@ -2304,6 +2432,22 @@
+           .wasInterrupted());
+ }
+ 
++static void normalizeProducer(ModuleOp module) {
++  // The absent false arm of a result-free scf.if executes no operations.
++  // Materialize it so v1 scope records name two real, exclusive regions.
++  module.walk([](scf::IfOp branch) {
++    if (branch.elseBlock() || branch.getNumResults())
++      return;
++    auto &block = branch.getElseRegion().emplaceBlock();
++    OpBuilder end = OpBuilder::atBlockEnd(&block);
++    scf::YieldOp::create(end, branch.getLoc());
++  });
++  makeScalarInputsExplicit(module);
++  normalizePrivateScalarStores(module);
++  foldFullSliceFillLoops(module);
++  normalizeReachingZeroCopies(module);
++}
++
+ // Full annotate path: version/representation guards, optional producer
+ // normalization, then per-function FunctionContract in annotate mode.
+ // Full annotate path: version/representation guards, optional producer
+@@ -2315,10 +2459,8 @@
+   if (failed(checkKernelContractVersions(module)) ||
+       failed(checkRepresentation(module, planned)))
+     return failure();
+-  if (!planned) {
+-    makeScalarInputsExplicit(module);
+-    normalizeReachingZeroCopies(module);
+-  }
++  if (!planned)
++    normalizeProducer(module);
+   Builder builder(module.getContext());
+   module->setAttr("contract.version", builder.getI32IntegerAttr(1));
+   module->setAttr("contract.producer", builder.getStringAttr(producer));
+diff --git a/midend/lib/Analysis/PrivateScratchInitialization.h b/midend/lib/Analysis/PrivateScratchInitialization.h
+new file mode 100644
+--- /dev/null
++++ b/midend/lib/Analysis/PrivateScratchInitialization.h
+@@ -0,0 +1,301 @@
++// SPDX-License-Identifier: Apache-2.0
++// Definite-initialization proof for nonescaping, partially written scratch.
++// This proves only that scalar reads observe initialized elements; it does
++// not supply any whole-buffer content version or instruction to the planner.
++#ifndef BUDDY_PRIVATE_SCRATCH_INITIALIZATION_H
++#define BUDDY_PRIVATE_SCRATCH_INITIALIZATION_H
++
++#include "mlir/Dialect/Arith/IR/Arith.h"
++#include "mlir/Dialect/Func/IR/FuncOps.h"
++#include "mlir/Dialect/Linalg/IR/Linalg.h"
++#include "mlir/Dialect/MemRef/IR/MemRef.h"
++#include "mlir/Dialect/SCF/IR/SCF.h"
++#include "mlir/Dialect/Utils/StaticValueUtils.h"
++#include "llvm/ADT/BitVector.h"
++#include "llvm/ADT/DenseMap.h"
++#include "llvm/ADT/DenseSet.h"
++#include <cstdint>
++#include <optional>
++
++namespace buddy::contract::detail {
++// The frontend also emits unfused constant index_cast/add expressions for
++// small loop bounds. Evaluate only values exact at every supported index width.
++inline std::optional<int64_t>
++scratchIndex(mlir::OpFoldResult arg,
++             const llvm::DenseMap<mlir::Value, int64_t> *known = nullptr,
++             unsigned depth = 0) {
++  using namespace mlir;
++  if (auto c = getConstantIntValue(arg))
++    return c;
++  auto value = dyn_cast<Value>(arg);
++  if (!value || depth > 12)
++    return std::nullopt;
++  if (known) {
++    auto it = known->find(value);
++    if (it != known->end())
++      return it->second;
++  }
++  auto wide = [](Type t) {
++    return t.isIndex() || t.isInteger(32) || t.isInteger(64);
++  };
++  Operation *op = value.getDefiningOp();
++  if (!op || !wide(value.getType()))
++    return std::nullopt;
++  if (!isa<arith::IndexCastOp, arith::AddIOp, arith::SubIOp, arith::MulIOp>(op))
++    return std::nullopt;
++  auto small = [&](Value operand) -> std::optional<int64_t> {
++    if (!wide(operand.getType()))
++      return std::nullopt;
++    auto n = scratchIndex(operand, known, depth + 1);
++    if (n && *n >= 0 && *n <= INT32_MAX)
++      return n;
++    return std::nullopt;
++  };
++  auto a = small(op->getOperand(0));
++  if (!a || isa<arith::IndexCastOp>(op))
++    return a;
++  auto b = small(op->getOperand(1));
++  if (!b)
++    return std::nullopt;
++  int64_t result = isa<arith::AddIOp>(op)   ? *a + *b
++                   : isa<arith::SubIOp>(op) ? *a - *b
++                                            : *a * *b;
++  if (result < 0 || result > INT32_MAX)
++    return std::nullopt;
++  return result;
++}
++inline bool isPlainScratchFill(mlir::linalg::FillOp fill) {
++  auto &body = fill.getRegion().front();
++  auto terminator = mlir::dyn_cast<mlir::linalg::YieldOp>(body.getTerminator());
++  return llvm::hasSingleElement(body) && terminator &&
++         terminator.getNumOperands() == 1 &&
++         terminator.getValues().front() == body.getArgument(0);
++}
++class PrivateScratchInitialization {
++  using Value = mlir::Value;
++  using Operation = mlir::Operation;
++  using Bits = llvm::BitVector;
++  Value root;
++  mlir::func::FuncOp function;
++  llvm::DenseSet<Operation *> relevant;
++  llvm::DenseMap<Value, int64_t> induction;
++  llvm::DenseMap<mlir::Block *, llvm::SmallVector<Operation *>> blocks;
++  unsigned budget = 200000;
++  bool sawRead = false;
++
++  // Only standard subviews may carry the address. Calls, copies, deallocs,
++  // pointer extraction and unrecognized accesses all disqualify the root.
++  bool collect(Value alias) {
++    for (Operation *op : alias.getUsers()) {
++      if (auto view = mlir::dyn_cast<mlir::memref::SubViewOp>(op)) {
++        if (view.getSource() != alias || !collect(view.getResult()))
++          return false;
++        continue;
++      }
++      if (auto load = mlir::dyn_cast<mlir::memref::LoadOp>(op)) {
++        if (load.getMemRef() != alias)
++          return false;
++        sawRead = true;
++      } else if (auto fill = mlir::dyn_cast<mlir::linalg::FillOp>(op)) {
++        if (fill.getOutputs().front() != alias || !isPlainScratchFill(fill))
++          return false;
++      } else {
++        return false;
++      }
++      relevant.insert(op);
++      for (auto *p = op->getParentOp(); p != function; p = p->getParentOp()) {
++        if (!p || !mlir::isa<mlir::scf::ForOp, mlir::scf::IfOp>(p))
++          return false;
++        relevant.insert(p);
++      }
++    }
++    return true;
++  }
++
++  std::optional<int64_t> integer(mlir::OpFoldResult arg) const {
++    return scratchIndex(arg, &induction);
++  }
++
++  std::optional<bool> condition(Value v, unsigned depth = 0) const {
++    using namespace mlir;
++    if (depth > 12)
++      return std::nullopt;
++    if (auto c = integer(v))
++      return *c != 0;
++    if (auto both = v.getDefiningOp<arith::AndIOp>()) {
++      auto a = condition(both.getLhs(), depth + 1);
++      auto b = condition(both.getRhs(), depth + 1);
++      if (a == false || b == false)
++        return false;
++      if (a == true && b == true)
++        return true;
++    }
++    if (auto cmp = v.getDefiningOp<arith::CmpIOp>()) {
++      auto a = integer(cmp.getLhs()), b = integer(cmp.getRhs());
++      if (!a || !b)
++        return std::nullopt;
++      using P = arith::CmpIPredicate;
++      switch (cmp.getPredicate()) {
++      case P::eq:
++        return *a == *b;
++      case P::ne:
++        return *a != *b;
++      case P::slt:
++        return *a < *b;
++      case P::sle:
++        return *a <= *b;
++      case P::sgt:
++        return *a > *b;
++      case P::sge:
++        return *a >= *b;
++      default:
++        return std::nullopt;
++      }
++    }
++    return std::nullopt;
++  }
++
++  struct View {
++    int64_t offset = 0;
++    llvm::SmallVector<int64_t> shape, strides;
++  };
++  std::optional<View> describe(Value alias) const {
++    if (alias == root) {
++      View v;
++      auto type = mlir::cast<mlir::MemRefType>(root.getType());
++      llvm::append_range(v.shape, type.getShape());
++      v.strides.resize(type.getRank());
++      int64_t stride = 1;
++      for (int d = type.getRank() - 1; d >= 0; --d) {
++        v.strides[d] = stride;
++        stride *= v.shape[d];
++      }
++      return v;
++    }
++    auto sub = alias.getDefiningOp<mlir::memref::SubViewOp>();
++    if (!sub)
++      return std::nullopt;
++    auto source = describe(sub.getSource());
++    if (!source)
++      return std::nullopt;
++    auto offsets = sub.getMixedOffsets(), sizes = sub.getMixedSizes(),
++         steps = sub.getMixedStrides();
++    auto dropped = sub.getDroppedDims();
++    View v;
++    v.offset = source->offset;
++    for (unsigned d = 0; d < sizes.size(); ++d) {
++      auto off = integer(offsets[d]), size = integer(sizes[d]),
++           step = integer(steps[d]);
++      if (!off || !size || !step || *step != 1 || *off < 0 || *size < 0 ||
++          *off > source->shape[d] || *size > source->shape[d] - *off)
++        return std::nullopt;
++      v.offset += *off * source->strides[d];
++      if (!dropped.test(d)) {
++        v.shape.push_back(*size);
++        v.strides.push_back(source->strides[d]);
++      }
++    }
++    return v;
++  }
++
++  void fill(const View &view, unsigned d, int64_t pos, Bits &bits) {
++    if (!budget)
++      return;
++    if (d == view.shape.size()) {
++      --budget;
++      bits.set(pos);
++      return;
++    }
++    for (int64_t n = 0; n < view.shape[d] && budget; ++n)
++      fill(view, d + 1, pos + n * view.strides[d], bits);
++  }
++
++  bool check(mlir::Block &block, Bits &defined) {
++    auto operations = blocks.find(&block);
++    if (operations == blocks.end())
++      return true;
++    for (Operation *op : operations->second) {
++      if (!budget)
++        return false;
++      if (defined.all())
++        return true; // Non-escaping writes never uninitialize an element.
++      --budget;
++      if (auto write = mlir::dyn_cast<mlir::linalg::FillOp>(op)) {
++        if (auto target = describe(write.getOutputs().front()))
++          fill(*target, 0, target->offset, defined);
++      } else if (auto load = mlir::dyn_cast<mlir::memref::LoadOp>(op)) {
++        auto view = describe(load.getMemRef());
++        if (!view)
++          return false;
++        int64_t pos = view->offset;
++        for (auto [d, index] : llvm::enumerate(load.getIndices())) {
++          auto i = integer(index);
++          if (!i || *i < 0 || *i >= view->shape[d])
++            return false;
++          pos += *i * view->strides[d];
++        }
++        if (!defined.test(pos))
++          return false;
++      } else if (auto branch = mlir::dyn_cast<mlir::scf::IfOp>(op)) {
++        if (auto take = condition(branch.getCondition())) {
++          auto *arm = *take ? branch.thenBlock() : branch.elseBlock();
++          if (arm && !check(*arm, defined))
++            return false;
++          continue;
++        }
++        auto onTrue = defined, onFalse = defined;
++        if (!check(*branch.thenBlock(), onTrue) ||
++            (branch.elseBlock() && !check(*branch.elseBlock(), onFalse)))
++          return false;
++        onTrue &= onFalse;
++        defined = std::move(onTrue);
++      } else {
++        auto loop = mlir::cast<mlir::scf::ForOp>(op);
++        auto lo = integer(loop.getLowerBound()),
++             hi = integer(loop.getUpperBound()), step = integer(loop.getStep());
++        if (lo && hi && *lo >= 0 && *hi >= 0 && *hi <= 8192 && step == 1) {
++          for (int64_t i = *lo; i < *hi && !defined.all(); ++i) {
++            induction[loop.getInductionVar()] = i;
++            if (!check(*loop.getBody(), defined))
++              return false;
++          }
++          induction.erase(loop.getInductionVar());
++        } else {
++          // Check an arbitrary iteration, but the exit may follow zero trips.
++          auto oneIteration = defined;
++          if (!check(*loop.getBody(), oneIteration))
++            return false;
++        }
++      }
++    }
++    return budget != 0;
++  }
++
++public:
++  PrivateScratchInitialization(Value root, mlir::func::FuncOp function)
++      : root(root), function(function) {}
++  bool prove() {
++    auto type = mlir::dyn_cast<mlir::MemRefType>(root.getType());
++    if (!root.getDefiningOp<mlir::memref::AllocaOp>() ||
++        root.getDefiningOp()->getBlock() != &function.front() ||
++        !llvm::hasSingleElement(function.getBody()) || !type.hasStaticShape() ||
++        !type.getLayout().isIdentity() || type.getRank() > 6)
++      return false;
++    int64_t n = 1;
++    for (auto extent : type.getShape()) {
++      if (extent <= 0 || extent > 8192 / n)
++        return false;
++      n *= extent;
++    }
++    if (!collect(root) || !sawRead)
++      return false;
++    function.walk<mlir::WalkOrder::PreOrder>([&](Operation *op) {
++      if (relevant.contains(op))
++        blocks[op->getBlock()].push_back(op);
++    });
++    Bits defined(n);
++    return check(function.front(), defined);
++  }
++};
++} // namespace buddy::contract::detail
++#endif
+diff --git a/tests/KernelContract/partial_scratch.py b/tests/KernelContract/partial_scratch.py
+new file mode 100644
+--- /dev/null
++++ b/tests/KernelContract/partial_scratch.py
+@@ -0,0 +1,119 @@
++# RUN: %PYTHON %s buddy-opt
++# SPDX-License-Identifier: Apache-2.0
++"""Check element initialization, separately from whole-root task versions."""
++
++import subprocess
++import sys
++import re
++
++
++def run(source, *passes):
++    return subprocess.run(
++        [sys.argv[1], *passes], input=source, text=True, capture_output=True
++    )
++
++
++def sample(write_end="%four", read_column="%zero", condition=False, escape=False):
++    store = """
++      %v = memref.subview %s[%i, 0] [1, 1] [1, 1] : memref<4x2xi32> to memref<1x1xi32, strided<[2,1], offset: ?>>
++      linalg.fill ins(%val : i32) outs(%v : memref<1x1xi32, strided<[2,1], offset: ?>>)
++    """
++    if condition:
++        store = "scf.if %take { " + store + " }"
++    return f"""
++    module {{
++      func.func private @escape(memref<4x2xi32>)
++      func.func @f(%take: i1, %n: index, %val: i32, %out: memref<4xi32>) {{
++        %zero = arith.constant 0 : index
++        %one = arith.constant 1 : index
++        %three = arith.constant 3 : index
++        %four = arith.constant 4 : index
++        %s = memref.alloca() : memref<4x2xi32>
++        scf.for %i = %zero to {write_end} step %one {{ {store} }}
++        scf.for %i = %zero to %four step %one {{
++          %row = memref.subview %s[%i, 0] [1, 2] [1, 1] : memref<4x2xi32> to memref<2xi32, strided<[1], offset: ?>>
++          %x = memref.load %row[{read_column}] : memref<2xi32, strided<[1], offset: ?>>
++          memref.store %x, %out[%i] : memref<4xi32>
++        }}
++        {'func.call @escape(%s) : (memref<4x2xi32>) -> ()' if escape else ''}
++        return
++      }}
++    }}"""
++
++
++valid = run(sample(), "--kernel-contract-annotate", "--kernel-contract-verify")
++assert valid.returncode == 0, valid.stderr
++assert "contract.partial_scratch" in valid.stdout and "complete = false" in valid.stdout
++assert valid.stdout.count("linalg.fill") == 1
++reparsed = run(valid.stdout, "--kernel-contract-verify")
++assert reparsed.returncode == 0, reparsed.stderr
++for kwargs in (
++    {"read_column": "%one"},
++    {"write_end": "%three"},
++    {"write_end": "%zero"},
++    {"write_end": "%n"},
++    {"condition": True},
++    {"escape": True},
++):
++    bad = run(sample(**kwargs), "--kernel-contract-annotate")
++    assert bad.returncode and "V22/V23" in bad.stderr, (kwargs, bad.stderr)
++
++changed, n = re.subn(r"(memref.load %[-\w.$]+)\[%c0\]", r"\1[%c1]", valid.stdout)
++assert n == 1, valid.stdout
++tampered = run(changed, "--kernel-contract-verify")
++assert tampered.returncode and "V22/V23" in tampered.stderr, tampered.stderr
++
++# Use unmodified frontend stores, including index-typed scratch. The external
++# destination remains an ordinary store. A target-specific access attribute
++# prevents the rewrite and must still be diagnosed.
++raw = re.sub(
++    r"%v = memref.subview[^\n]+\n\s*linalg.fill[^\n]+",
++    "memref.store %val, %s[%i, %zero] : memref<4x2xi32>",
++    sample(),
++)
++for typ in ("i32", "index"):
++    original = raw.replace("i32", typ)
++    result = run(original, "--kernel-contract-annotate", "--kernel-contract-verify")
++    assert (
++        result.returncode == 0 and result.stdout.count("memref.store ") == 1
++    ), result.stderr
++special = raw.replace("%s[%i, %zero] :", "%s[%i, %zero] {target.keep_access} :")
++rejected = run(special, "--kernel-contract-annotate")
++assert rejected.returncode and "V22/V25" in rejected.stderr, rejected.stderr
++
++# In raw frontend IR loop bounds can be casts, and the payload constant lives
++# in the loop. A partial or strided sweep cannot initialize a whole-root copy.
++sweep = """
++module {
++  func.func @sweep(%out: memref<4x1xi32>) {
++    %zero = arith.constant 0 : index
++    %one = arith.constant 1 : index
++    %two = arith.constant 2 : index
++    %end_i32 = arith.constant 4 : i32
++    %end = arith.index_cast %end_i32 : i32 to index
++    %buf = memref.alloca() : memref<4x1xi32>
++    scf.for %i = %zero to %end step %one {
++      %col = arith.constant 0 : index
++      %v = arith.constant 9 : i32
++      memref.store %v, %buf[%i, %col] : memref<4x1xi32>
++    }
++    memref.copy %buf, %out : memref<4x1xi32> to memref<4x1xi32>
++    return
++  }
++}
++"""
++passes = ("--kernel-contract-annotate", "--kernel-contract-verify")
++covered = run(sweep, *passes)
++assert covered.returncode == 0 and "scf.for" not in covered.stdout, covered.stderr
++for partial in (
++    sweep.replace("constant 4 : i32", "constant 3 : i32"),
++    sweep.replace("step %one", "step %two"),
++):
++    result = run(partial, *passes)
++    assert result.returncode and "V22/V23" in result.stderr, result.stderr
++
++# An optional else arm in an otherwise valid input round-trips unambiguously.
++unused_branch = raw.replace("return", "scf.if %take { scf.yield }\n        return")
++optional = run(unused_branch, *passes)
++assert optional.returncode == 0, optional.stderr
++assert run(optional.stdout, "--kernel-contract-verify").returncode == 0
+diff --git a/docs/KernelContract.md b/docs/KernelContract.md
+--- a/docs/KernelContract.md
++++ b/docs/KernelContract.md
+@@ -191,6 +191,23 @@
+ element. v1 supports ranks 0–2.
+ 
+ #### Content versions: `contract.task.output_values` / `contract.value_ids`
++
++When annotating fresh frontend IR, Buddy turns an ordinary numeric scalar
++store to a ranked private allocation into a fill of its exact one-element
++subview. This preserves the indices and memory write order. A static unit-step
++loop can become one full fill when its slices partition the entire allocation
++and the loop contains only that fill, its subview and constants.
++
++For nonescaping entry-block stack allocations used only by standard fills,
++scalar loads and subviews, the annotator can also prove initialization per
++element. Both arms of an unknown conditional must initialize an element to
++establish it at the join. A possibly empty loop contributes no definite writes
++at its exit. A partial region admitted through this proof carries the unit
++marker `contract.partial_scratch` on the affected fills or loads. Its scope
++is incomplete, with no whole-root snapshot or task ID for that access. The
++verifier recomputes the proof from the program. Address escapes, unsupported
++index expressions and analysis-budget exhaustion provide no evidence of
++initialization. The normal first-write and alias checks then apply.
+ 
+ A logical value id is a **content version of storage**, not an SSA result.
+ Buffer-form `memref.copy` / `linalg.fill` / `linalg.matmul` have no SSA

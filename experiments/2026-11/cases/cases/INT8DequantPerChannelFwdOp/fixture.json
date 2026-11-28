@@ -1,0 +1,21 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float16",
+      "shape": [
+        25
+      ],
+      "rtol": 0,
+      "atol": 0
+    }
+  ],
+  "program_id": "6f890e6660b797dd7aa0f69f879b866579071af0c862a7178aad06e1bfde5dbe",
+  "upstream_test": "TileOps/test_int8_dequant.py::test_int8_dequant_per_channel_runtime_compare[5-dtype0]",
+  "catalog_item": "TileOps/INT8DequantPerChannelFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

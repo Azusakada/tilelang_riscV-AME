@@ -1,0 +1,66 @@
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+extern uint64_t tl_claim(void),tl_release(void);
+static inline uint64_t ticks(void){uint64_t n;asm volatile("rdcycle %0":"=r"(n)::"memory");return n;}
+static _Alignas(64) unsigned char b0[320];
+static struct {void *a,*p; long offset,sz[3],st[3];} d0={b0+64,b0+64,0,{1,2,24},{48,24,1}};
+static const unsigned char input0[]={0,0,0,0,0,0,128,61,0,0,0,62,0,0,64,62,0,0,128,62,0,0,160,62,0,0,192,62,0,0,224,62,0,0,0,63,0,0,16,63,0,0,32,63,0,0,48,63,0,0,64,63,0,0,80,63,0,0,96,63,0,0,112,63,0,0,128,63,0,0,136,63,0,0,144,63,0,0,152,63,0,0,160,63,0,0,168,63,0,0,176,63,0,0,184,63,0,0,192,63,0,0,200,63,0,0,208,63,0,0,216,63,0,0,224,63,0,0,232,63,0,0,240,63,0,0,248,63,0,0,0,64,0,0,4,64,0,0,8,64,0,0,12,64,0,0,16,64,0,0,20,64,0,0,24,64,0,0,28,64,0,0,32,64,0,0,36,64,0,0,40,64,0,0,44,64,0,0,48,64,0,0,52,64,0,0,56,64,0,0,60,64};
+static _Alignas(64) unsigned char b1[136];
+static struct {void *a,*p; long offset,sz[2],st[2];} d1={b1+64,b1+64,0,{1,2},{2,1}};
+static const unsigned char input1[]={0,0,128,64,0,0,16,65};
+static _Alignas(64) unsigned char b2[140];
+static struct {void *a,*p; long offset,sz[1],st[1];} d2={b2+64,b2+64,0,{3},{1}};
+static const unsigned char input2[]={0,0,0,63,0,0,192,63,0,0,0,64};
+static _Alignas(64) unsigned char b3[224];
+static struct {void *a,*p; long offset,sz[1],st[1];} d3={b3+64,b3+64,0,{24},{1}};
+static const unsigned char input3[]={0,0,0,0,205,204,204,61,205,204,76,62,154,153,153,62,205,204,204,62,0,0,0,63,154,153,25,63,51,51,51,63,205,204,76,63,102,102,102,63,0,0,128,63,205,204,140,63,154,153,153,63,102,102,166,63,51,51,179,63,0,0,192,63,205,204,204,63,154,153,217,63,102,102,230,63,51,51,243,63,0,0,0,64,102,102,6,64,205,204,12,64,51,51,19,64};
+static _Alignas(64) unsigned char b4[256];
+static struct {void *a,*p; long offset,sz[3],st[3];} d4={b4+64,b4+64,0,{2,4,8},{32,8,1}};
+static const unsigned char input4[]={0,0,0,62,128,62,192,62,0,63,32,63,64,63,96,63,128,63,144,63,160,63,176,63,192,63,208,63,224,63,240,63,0,64,8,64,16,64,24,64,32,64,40,64,48,64,56,64,64,64,72,64,80,64,88,64,96,64,104,64,112,64,120,64,128,64,132,64,136,64,140,64,144,64,148,64,152,64,156,64,160,64,164,64,168,64,172,64,176,64,180,64,184,64,188,64,192,64,196,64,200,64,204,64,208,64,212,64,216,64,220,64,224,64,228,64,232,64,236,64,240,64,244,64,248,64,252,64};
+static _Alignas(64) unsigned char b5[160];
+static struct {void *a,*p; long offset,sz[2],st[2];} d5={b5+64,b5+64,0,{2,4},{4,1}};
+static _Alignas(64) unsigned char b6[256];
+static struct {void *a,*p; long offset,sz[2],st[2];} d6={b6+64,b6+64,0,{2,16},{16,1}};
+static _Alignas(64) unsigned char b7[160];
+static struct {void *a,*p; long offset,sz[2],st[2];} d7={b7+64,b7+64,0,{2,8},{8,1}};
+extern void _mlir_ciface_tilelang_entry(void *,void *,void *,void *,void *,void *,void *,void *);
+int main(int argc,char **argv){if(argc!=2)return 1;
+memset(b0,0xa5,sizeof(b0));
+memcpy(b0+64,input0,192);
+memset(b1,0xa5,sizeof(b1));
+memcpy(b1+64,input1,8);
+memset(b2,0xa5,sizeof(b2));
+memcpy(b2+64,input2,12);
+memset(b3,0xa5,sizeof(b3));
+memcpy(b3+64,input3,96);
+memset(b4,0xa5,sizeof(b4));
+memcpy(b4+64,input4,128);
+memset(b5,0xa5,sizeof(b5));
+memset(b5+64,0xff,32);
+memset(b6,0xa5,sizeof(b6));
+memset(b6+64,0xff,128);
+memset(b7,0xa5,sizeof(b7));
+memset(b7+64,0xff,32);
+if(!(tl_claim()&1))return 2;
+uint64_t start=ticks();
+_mlir_ciface_tilelang_entry(&d0,&d1,&d2,&d3,&d4,&d5,&d6,&d7);
+uint64_t elapsed=ticks()-start,status=tl_release(),ok=1;
+for(unsigned j=0;j<64;j++) if(b0[j]!=0xa5 || b0[64+192+j]!=0xa5) ok=0;
+if(memcmp(b0+64,input0,192)) ok=0;
+for(unsigned j=0;j<64;j++) if(b1[j]!=0xa5 || b1[64+8+j]!=0xa5) ok=0;
+if(memcmp(b1+64,input1,8)) ok=0;
+for(unsigned j=0;j<64;j++) if(b2[j]!=0xa5 || b2[64+12+j]!=0xa5) ok=0;
+if(memcmp(b2+64,input2,12)) ok=0;
+for(unsigned j=0;j<64;j++) if(b3[j]!=0xa5 || b3[64+96+j]!=0xa5) ok=0;
+if(memcmp(b3+64,input3,96)) ok=0;
+for(unsigned j=0;j<64;j++) if(b4[j]!=0xa5 || b4[64+128+j]!=0xa5) ok=0;
+if(memcmp(b4+64,input4,128)) ok=0;
+for(unsigned j=0;j<64;j++) if(b5[j]!=0xa5 || b5[64+32+j]!=0xa5) ok=0;
+for(unsigned j=0;j<64;j++) if(b6[j]!=0xa5 || b6[64+128+j]!=0xa5) ok=0;
+for(unsigned j=0;j<64;j++) if(b7[j]!=0xa5 || b7[64+32+j]!=0xa5) ok=0;
+FILE *f=fopen(argv[1],"wb");if(!f)return 3;uint64_t h[]={elapsed,status,ok};for(unsigned j=0;j<24;j++) fputc(((unsigned char*)h)[j],f);
+for(unsigned j=0;j<32;++j) fputc(b5[64+j],f);
+for(unsigned j=0;j<128;++j) fputc(b6[64+j],f);
+for(unsigned j=0;j<32;++j) fputc(b7[64+j],f);
+return fclose(f)!=0;}

@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        2
+      ],
+      "rtol": 0.0001,
+      "atol": 0.0001
+    }
+  ],
+  "program_id": "66380151846962c3f4d8d8bf4fd896502138ac9feb0b51155dc32698f7422fcd",
+  "upstream_test": "TileOps/test_reduction.py::test_logsumexp_float32_runtime_compare"
+}

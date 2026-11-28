@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out1",
+      "shape": [
+        2,
+        4,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "10412e5fc0420f58dbab5af5a2a55ba644504e64a47f74c3050eb2105acd7434",
+  "upstream_test": "TileKernels/test_sinkhorn_kernel.py::test_sinkhorn_kernel_runtime_compare",
+  "catalog_item": "TileKernels/_mhc_sinkhorn_fwd",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

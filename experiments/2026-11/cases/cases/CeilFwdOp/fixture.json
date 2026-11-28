@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-06,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "67025d6355f365004603b50cfbc11be7f7e163d8b1fb99d6e3f04c5f29b7b33c",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[CeilFwdKernel-<lambda>-ceil-1e-06-1e-06]"
+}

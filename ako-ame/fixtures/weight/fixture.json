@@ -1,0 +1,17 @@
+{
+  "kind": "weight",
+  "n": 1,
+  "variant": "hand",
+  "outputs": [
+    {
+      "name": "weight",
+      "shape": [
+        4,
+        256
+      ],
+      "dtype": "float32",
+      "atol": 0,
+      "rtol": 0
+    }
+  ]
+}

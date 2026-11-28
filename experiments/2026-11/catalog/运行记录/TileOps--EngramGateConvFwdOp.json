@@ -1,0 +1,207 @@
+{
+  "case": "EngramGateConvFwdOp",
+  "backend": "ztt",
+  "hypothesis": "\u8303\u56f4\u5206\u6790\u4e0e\u5faa\u73af\u4e0d\u53d8\u91cf\u5916\u63d0",
+  "stage": "complete",
+  "directory": "work/ako-catalog-review/runs/TileOps--EngramGateConvFwdOp/rounds/20261128-202217-i6dx8fau",
+  "fixture_sha256": "8968bd557347bee8a70662f85166971f0a3908fbfddef085c7456f28831d9a64",
+  "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+  "config_sha256": "8f7b55f8c97f2eb1163e8c97219826b86423badf08f68b5428bf89bc04c347a6",
+  "simulator_options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "timing": "guest rdcycle per complete call; score is sum over inputs per repeat",
+  "seeds": null,
+  "variants": {
+    "baseline": {
+      "cycles": [
+        4706997,
+        4706997
+      ],
+      "mlir_sha256": "474b9317d98780056d79d0c152de393b85354f9fe899237bb733845babf2a95b",
+      "static_operations": {
+        "scf.for": 7,
+        "scf.parallel": 10,
+        "memref.load": 1051,
+        "memref.store": 22,
+        "scf.if": 2
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "62fb3a210fd9b70deaff30e3f77f78d266ddd7671429bbddcbae8ce4979b1537",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out6",
+          "dtype": "float32",
+          "elements": 1024,
+          "mismatches": 0,
+          "reference_sha256": "9b4ccc29b064b739b4493153bf7b6481ceed88967de59d1908eb66a756580f3b",
+          "actual_sha256": "07ec5801e3c15c61cbef7381dfb6997e68380c840e41f9f2256015bffdd35e56"
+        },
+        {
+          "seed": null,
+          "name": "out7",
+          "dtype": "float32",
+          "elements": 1024,
+          "mismatches": 0,
+          "reference_sha256": "f11be121908d79f47ee5c08a567839948d1764a72bdca15573a234892802e278",
+          "actual_sha256": "f11be121908d79f47ee5c08a567839948d1764a72bdca15573a234892802e278"
+        },
+        {
+          "seed": null,
+          "name": "out8",
+          "dtype": "float32",
+          "elements": 4,
+          "mismatches": 0,
+          "reference_sha256": "30cb744594d5a9c821ba2f9ceebee4ccf53e8a5b6a8954197c590cdf3c7ebfb0",
+          "actual_sha256": "30cb744594d5a9c821ba2f9ceebee4ccf53e8a5b6a8954197c590cdf3c7ebfb0"
+        },
+        {
+          "seed": null,
+          "name": "out9",
+          "dtype": "float32",
+          "elements": 4,
+          "mismatches": 0,
+          "reference_sha256": "e4b1618c25b15b522f400bde87a23891bd064be0bdd4fed2e24337bd77d67cf9",
+          "actual_sha256": "d1a263a7c58dacb9ddc2cbdaf138de89919e7c449f471fbf18cd883ae195ea3b"
+        },
+        {
+          "seed": null,
+          "name": "out10",
+          "dtype": "float32",
+          "elements": 4,
+          "mismatches": 0,
+          "reference_sha256": "c4256c8ecbd239509e84310997def3ede66787f768cf426e8d8d62dfa99a1389",
+          "actual_sha256": "10de1280a653ed0abf710afd79880fb81e6d7ecb0f398b2a0df8c00a9081e1ac"
+        },
+        {
+          "seed": null,
+          "name": "out11",
+          "dtype": "float32",
+          "elements": 4,
+          "mismatches": 0,
+          "reference_sha256": "695cac3eab9b9ee8a6cc1b2fe650c6988c3a3e405082c3ea5ea920d1937a3f1a",
+          "actual_sha256": "df0ceb20f57ffcbfb6731bb17eec6fd1fd1bad55ac9c795fff21f15559fddeff"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          4706997
+        ],
+        [
+          4706997
+        ]
+      ],
+      "correct": true
+    },
+    "candidate": {
+      "cycles": [
+        4755383,
+        4755383
+      ],
+      "mlir_sha256": "2f5e0703a72519705db48e0ff6efa2e54e01faa8b2a69bc2aa46514ab2f35035",
+      "static_operations": {
+        "scf.for": 3,
+        "scf.parallel": 10,
+        "memref.load": 1048,
+        "memref.store": 22,
+        "scf.if": 1
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "ae1cf86923f295328928bff5625651b5cc02c2ec91220436d6cb791362b7713e",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out6",
+          "dtype": "float32",
+          "elements": 1024,
+          "mismatches": 0,
+          "reference_sha256": "9b4ccc29b064b739b4493153bf7b6481ceed88967de59d1908eb66a756580f3b",
+          "actual_sha256": "07ec5801e3c15c61cbef7381dfb6997e68380c840e41f9f2256015bffdd35e56"
+        },
+        {
+          "seed": null,
+          "name": "out7",
+          "dtype": "float32",
+          "elements": 1024,
+          "mismatches": 0,
+          "reference_sha256": "f11be121908d79f47ee5c08a567839948d1764a72bdca15573a234892802e278",
+          "actual_sha256": "f11be121908d79f47ee5c08a567839948d1764a72bdca15573a234892802e278"
+        },
+        {
+          "seed": null,
+          "name": "out8",
+          "dtype": "float32",
+          "elements": 4,
+          "mismatches": 0,
+          "reference_sha256": "30cb744594d5a9c821ba2f9ceebee4ccf53e8a5b6a8954197c590cdf3c7ebfb0",
+          "actual_sha256": "30cb744594d5a9c821ba2f9ceebee4ccf53e8a5b6a8954197c590cdf3c7ebfb0"
+        },
+        {
+          "seed": null,
+          "name": "out9",
+          "dtype": "float32",
+          "elements": 4,
+          "mismatches": 0,
+          "reference_sha256": "e4b1618c25b15b522f400bde87a23891bd064be0bdd4fed2e24337bd77d67cf9",
+          "actual_sha256": "d1a263a7c58dacb9ddc2cbdaf138de89919e7c449f471fbf18cd883ae195ea3b"
+        },
+        {
+          "seed": null,
+          "name": "out10",
+          "dtype": "float32",
+          "elements": 4,
+          "mismatches": 0,
+          "reference_sha256": "c4256c8ecbd239509e84310997def3ede66787f768cf426e8d8d62dfa99a1389",
+          "actual_sha256": "10de1280a653ed0abf710afd79880fb81e6d7ecb0f398b2a0df8c00a9081e1ac"
+        },
+        {
+          "seed": null,
+          "name": "out11",
+          "dtype": "float32",
+          "elements": 4,
+          "mismatches": 0,
+          "reference_sha256": "695cac3eab9b9ee8a6cc1b2fe650c6988c3a3e405082c3ea5ea920d1937a3f1a",
+          "actual_sha256": "df0ceb20f57ffcbfb6731bb17eec6fd1fd1bad55ac9c795fff21f15559fddeff"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          4755383
+        ],
+        [
+          4755383
+        ]
+      ],
+      "correct": true
+    }
+  },
+  "status": "regression",
+  "saved_percent": -1.028
+}

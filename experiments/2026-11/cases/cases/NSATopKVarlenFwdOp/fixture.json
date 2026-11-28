@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "int32",
+      "shape": [
+        16,
+        1,
+        2
+      ],
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "7ca4b9ab757d03ce4b42b98baf6fedf802bc5b4fd14588b8bf4bbdf68695a359",
+  "upstream_test": "TileOps/test_nsa_topk.py::test_nsa_topk_varlen_float32_runtime_compare",
+  "catalog_item": "TileOps/NSATopKVarlenFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

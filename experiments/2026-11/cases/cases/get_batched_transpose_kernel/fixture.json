@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out1",
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "f75398245c2468e5c7614aa744206660c4f98cb44a875633d60db3f2e0d23d95",
+  "upstream_test": "TileKernels/test_batched_transpose_kernel.py::test_batched_transpose_kernel_runtime_compare[torch_dtype0-float32-1.3e-06-1e-05]",
+  "catalog_item": "TileKernels/get_batched_transpose_kernel",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "在连续的 2×64×64 FP32 输入上按块转置写回；其他布局走原实现",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

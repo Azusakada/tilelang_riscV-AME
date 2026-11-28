@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "6c7d963a172e628964799c877c56c7f701a50971651d707b188e3ef7f60912cc",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SeluFwdKernel-<lambda>-selu-1e-05-1e-05]"
+}

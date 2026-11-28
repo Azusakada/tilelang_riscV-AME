@@ -1,0 +1,19 @@
+--- 006_tl.InjectAssumes.py
++++ 007_tl.Simplify.py
+@@ -16,12 +16,12 @@
+         ty = T.launch_thread("threadIdx.y", 1)
+         tz = T.launch_thread("threadIdx.z", 1)
+         with T.block("tilelang_root"):
+-            T.reads(weight_hidden[bx, by * 256 + tid * 8:by * 256 + tid * 8 + 8], weight_embed[bx, by * 256 + tid * 8:by * 256 + tid * 8 + 8])
+-            T.writes(weight_fused[bx, by * 256 + tid * 8:by * 256 + tid * 8 + 8])
++            T.reads(weight_hidden[bx, tid * 8:tid * 8 + 8], weight_embed[bx, tid * 8:tid * 8 + 8])
++            T.writes(weight_fused[bx, tid * 8:tid * 8 + 8])
+             a_local = T.alloc_buffer((8,), scope="local")
+             b_local = T.alloc_buffer((8,), scope="local")
+             for i_k in T.vectorized(8):
+-                a_local[i_k] = T.Cast("float32", weight_hidden[bx, by * 256 + tid * 8 + i_k])
+-                b_local[i_k] = T.Cast("float32", weight_embed[bx, by * 256 + tid * 8 + i_k])
++                a_local[i_k] = T.Cast("float32", weight_hidden[bx, tid * 8 + i_k])
++                b_local[i_k] = T.Cast("float32", weight_embed[bx, tid * 8 + i_k])
+             for i_k in T.vectorized(8):
+-                weight_fused[bx, by * 256 + tid * 8 + i_k] = a_local[i_k] * b_local[i_k]+                weight_fused[bx, tid * 8 + i_k] = a_local[i_k] * b_local[i_k]

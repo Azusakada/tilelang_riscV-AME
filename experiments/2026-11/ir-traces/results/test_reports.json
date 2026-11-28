@@ -1,0 +1,56 @@
+[
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_fused_weight_kernel.py::test_engram_fused_weight_kernel_runtime_compare",
+    "when": "setup",
+    "outcome": "passed",
+    "duration": 0.0020334639120846987
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_fused_weight_kernel.py::test_engram_fused_weight_kernel_runtime_compare",
+    "when": "call",
+    "outcome": "passed",
+    "duration": 2.169122108956799
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_fused_weight_kernel.py::test_engram_fused_weight_kernel_runtime_compare",
+    "when": "teardown",
+    "outcome": "passed",
+    "duration": 0.0012594549916684628
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_gate_kernel.py::test_engram_gate_kernel_runtime_compare",
+    "when": "setup",
+    "outcome": "passed",
+    "duration": 0.001670080004259944
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_gate_kernel.py::test_engram_gate_kernel_runtime_compare",
+    "when": "call",
+    "outcome": "passed",
+    "duration": 3.009374071843922
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_gate_kernel.py::test_engram_gate_kernel_runtime_compare",
+    "when": "teardown",
+    "outcome": "passed",
+    "duration": 0.0013265348970890045
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_gate_kernel.py::test_engram_gate_backward_runtime_compare",
+    "when": "setup",
+    "outcome": "passed",
+    "duration": 0.001583258854225278
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_gate_kernel.py::test_engram_gate_backward_runtime_compare",
+    "when": "call",
+    "outcome": "passed",
+    "duration": 4.45196077786386
+  },
+  {
+    "nodeid": "testing/python/riscv/TileKernels/test_engram_gate_kernel.py::test_engram_gate_backward_runtime_compare",
+    "when": "teardown",
+    "outcome": "passed",
+    "duration": 0.0011965739540755749
+  }
+]

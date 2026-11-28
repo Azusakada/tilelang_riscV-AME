@@ -1,0 +1,34 @@
+{
+  "case": "AllFwdOp",
+  "backend": "ztt",
+  "hypothesis": "\u590d\u6d4b\u4e0a\u8f6e\u5019\u9009",
+  "stage": "baseline: gem5 and numerical check",
+  "directory": "work/ako-catalog-review/runs/TileOps--AllFwdOp/rounds/20261128-201204-0zacgoi1",
+  "fixture_sha256": "4af9a8440ffbdc016d64cdd0751abdc66026dae1d9cbcce11de7739fcef7efdd",
+  "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+  "config_sha256": "8f7b55f8c97f2eb1163e8c97219826b86423badf08f68b5428bf89bc04c347a6",
+  "simulator_options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "timing": "guest rdcycle per complete call; score is sum over inputs per repeat",
+  "seeds": null,
+  "variants": {
+    "baseline": {
+      "cycles": [],
+      "mlir_sha256": "34349ee055703870e4094c5d5ea7e2371931512d4fb832e64d3381472bc799ac",
+      "static_operations": {
+        "scf.for": 18,
+        "memref.store": 10,
+        "memref.load": 11,
+        "memref.copy": 1,
+        "scf.if": 4
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "0118ecf89130625fdcff3cd6a4f3a58cabd79d79162b72bfd9f079752bef6c0f"
+    }
+  },
+  "status": "failed",
+  "error": "unexpected simulator memory access or excessive logging: src/dev/isa_fake.cc:62: warn: Device system.membus.badaddr_responder accessed by read to address 0x60 size=4. Access message: warn"
+}

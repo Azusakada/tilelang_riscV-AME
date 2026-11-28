@@ -1,0 +1,32 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out3",
+      "shape": [
+        2,
+        256
+      ],
+      "dtype": "float32",
+      "rtol": 0.0001,
+      "atol": 0.0001
+    },
+    {
+      "name": "out4",
+      "shape": [
+        2,
+        256
+      ],
+      "dtype": "float32",
+      "rtol": 1e-06,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "46244253c4dcb701247bb3455da1886c72a5ddb2d3f0dd9825cd5bafdcbce629",
+  "upstream_test": "TileOps/test_norm.py::test_fused_add_rms_norm_float32_runtime_compare",
+  "catalog_item": "TileOps/FusedAddRMSNormFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

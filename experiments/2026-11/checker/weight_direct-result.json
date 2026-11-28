@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "layer": "dialect",
+  "mode": "check",
+  "tool_version": "0.12.0",
+  "tool_status": "unsupported",
+  "exit_code": 4,
+  "dialect_status": "unsupported",
+  "semantic_conclusion": "unsupported",
+  "profile": {
+    "name": "ame-candidate",
+    "version": "0.1",
+    "status": "candidate",
+    "pending_items": 6
+  },
+  "profile_notes": [
+    "本 profile 是骨架，不是结论；未确认项的违反只报 uncertain。",
+    "拿到厂商文档后优先修改 profile 数据，不改检查器代码。"
+  ],
+  "backend": "text",
+  "module": {
+    "path": "outputs/AME手写对照/完整算子/weight_direct.mlir",
+    "sha256": "47178e3dbcb2507c21d0fe1f7174d1698a83f60ca40b5305755ac0a299879e33",
+    "backend": "text",
+    "parse_mode": "text",
+    "dialects": [
+      "arith",
+      "bosc_ame",
+      "builtin",
+      "func",
+      "memref",
+      "scf"
+    ],
+    "op_count": 42,
+    "entry_symbols": [
+      "fused_weight",
+      "single"
+    ],
+    "nonstandard_dialects": [
+      "bosc_ame"
+    ],
+    "fallback_reason": null,
+    "limits": [
+      "text 后端看不到隐式 region/terminator（如 buffer 形式 linalg.fill 内部的 linalg.yield）",
+      "elided 操作名按别名表规范化（return→func.return）；其余未打印前缀的写法无法识别",
+      "操作数/结果/region 计数与属性字典为同行近似解析；arity 判定仅在 official 后端启用",
+      "跨行操作签名（如 func.func 的参数表折行）只按首行解析，region 层级可能不完整"
+    ]
+  },
+  "stage": null,
+  "summary": {
+    "mismatch": 0,
+    "uncertain": 1,
+    "unsupported": 1,
+    "findings": 2,
+    "ops": 42,
+    "dialects": 6
+  },
+  "findings": [
+    {
+      "rule_id": "DIA-DIALECT-UNKNOWN",
+      "status": "unsupported",
+      "method": "dialect-contract",
+      "message": "未登记方言 bosc_ame：既不在内置标准方言集中，也无 profile 条款",
+      "stage": null,
+      "locations": [
+        {
+          "file": "outputs/AME手写对照/完整算子/weight_direct.mlir",
+          "line": 4,
+          "node_path": "module/op1/op3",
+          "node_frontend": "mlir",
+          "excerpt": "%va = \"bosc_ame.mlce32.m\"(%a, %s) : (memref<4x4xf32>, i64) -> vector<4x4xf32>"
+        }
+      ],
+      "details": {
+        "dialect": "bosc_ame",
+        "backend": "text"
+      },
+      "scope": "未知方言只报告不判定；未知不等于错误。",
+      "next_action": "在 profile 中登记该方言（命名空间/操作/属性）后重跑。"
+    },
+    {
+      "rule_id": "DIA-PROFILE-PENDING",
+      "status": "uncertain",
+      "method": "dialect-contract",
+      "message": "契约仍有 10 项未确认条款",
+      "stage": null,
+      "locations": [],
+      "details": {
+        "count": 10,
+        "pending": [
+          "profile ame-candidate:0.1 整体状态=candidate",
+          "方言 ame: candidate（命名空间、操作集合、属性均待厂商口径；当前任何 ame.* 都只能算未确认。）",
+          "dtype 策略: candidate",
+          "对齐策略: pending",
+          "AME 方言命名空间（当前按 'ame' 占位）",
+          "AME 操作集合与各自的操作数/结果/region 契约",
+          "AME 属性集合与必填项",
+          "dtype 细则（舍入模式、饱和/NaN、转换点）",
+          "存储层次与对齐要求",
+          "入口符号与 ABI 类型约定"
+        ]
+      },
+      "scope": "未确认条款既不构成通过，也不构成错误。",
+      "next_action": "以厂商文档确认后更新 profile；不要为取得通过而删除 pending 项。"
+    }
+  ],
+  "scope": "当前模块的方言/操作结构与 profile 条款；不执行数值，不证明跨阶段语义等价或机器码正确。",
+  "next_step": "按 rule/location 回查原始行或 node_path；uncertain 与 pending 不是通过，也不是错误。证据位置以 artifacts 为准。",
+  "agent_diagnostics": [
+    {
+      "id": "F001",
+      "severity": "remark",
+      "rule_id": "DIA-DIALECT-UNKNOWN",
+      "status": "unsupported",
+      "method": "dialect-contract",
+      "message": "未登记方言 bosc_ame：既不在内置标准方言集中，也无 profile 条款",
+      "location": {
+        "file": "outputs/AME手写对照/完整算子/weight_direct.mlir",
+        "line": 4,
+        "node_path": "module/op1/op3",
+        "node_frontend": "mlir",
+        "excerpt": "%va = \"bosc_ame.mlce32.m\"(%a, %s) : (memref<4x4xf32>, i64) -> vector<4x4xf32>"
+      },
+      "notes": [],
+      "details": {
+        "dialect": "bosc_ame",
+        "backend": "text"
+      },
+      "scope": "未知方言只报告不判定；未知不等于错误。",
+      "next_action": "在 profile 中登记该方言（命名空间/操作/属性）后重跑。",
+      "evidence_ref": "result.json#/findings/0"
+    },
+    {
+      "id": "F002",
+      "severity": "warning",
+      "rule_id": "DIA-PROFILE-PENDING",
+      "status": "uncertain",
+      "method": "dialect-contract",
+      "message": "契约仍有 10 项未确认条款",
+      "location": null,
+      "notes": [],
+      "details": {
+        "count": 10,
+        "pending": [
+          "profile ame-candidate:0.1 整体状态=candidate",
+          "方言 ame: candidate（命名空间、操作集合、属性均待厂商口径；当前任何 ame.* 都只能算未确认。）",
+          "dtype 策略: candidate",
+          "对齐策略: pending",
+          "AME 方言命名空间（当前按 'ame' 占位）",
+          "AME 操作集合与各自的操作数/结果/region 契约",
+          "AME 属性集合与必填项",
+          "dtype 细则（舍入模式、饱和/NaN、转换点）",
+          "存储层次与对齐要求",
+          "入口符号与 ABI 类型约定"
+        ]
+      },
+      "scope": "未确认条款既不构成通过，也不构成错误。",
+      "next_action": "以厂商文档确认后更新 profile；不要为取得通过而删除 pending 项。",
+      "evidence_ref": "result.json#/findings/1"
+    }
+  ],
+  "diagnostics_text": "outputs/AME手写对照/完整算子/weight_direct.mlir:4: remark: 未登记方言 bosc_ame：既不在内置标准方言集中，也无 profile 条款 [DIA-DIALECT-UNKNOWN; unsupported]\n  %va = \"bosc_ame.mlce32.m\"(%a, %s) : (memref<4x4xf32>, i64) -> vector<4x4xf32>\n  note: MLIR operation module/op1/op3\n<checker>:?: warning: 契约仍有 10 项未确认条款 [DIA-PROFILE-PENDING; uncertain]\n",
+  "artifacts": {
+    "result": "work/checker-ame-1124-results/weight_direct/check/dialect-result.json",
+    "report": "work/checker-ame-1124-results/weight_direct/check/dialect-report.md"
+  }
+}

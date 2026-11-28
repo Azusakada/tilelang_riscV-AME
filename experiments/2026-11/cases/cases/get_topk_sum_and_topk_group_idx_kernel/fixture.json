@@ -1,0 +1,22 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out1",
+      "shape": [
+        2,
+        2
+      ],
+      "dtype": "int64",
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "8a9c6ed3b25913e2753aba0a77ca48f0cf7539e05793a7b1ada20ae6ec022e10",
+  "upstream_test": "TileKernels/test_topk_sum_and_topk_group_idx_kernel.py::test_topk_sum_and_topk_group_idx_kernel_runtime_compare",
+  "catalog_item": "TileKernels/get_topk_sum_and_topk_group_idx_kernel",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

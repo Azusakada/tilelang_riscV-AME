@@ -1,0 +1,31 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out3",
+      "shape": [
+        4,
+        256
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    },
+    {
+      "name": "out4",
+      "shape": [
+        256
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "8b9cf7412dd8c65b0317dc5e38677964abee19d2ef03a72f313cb2ba193db259",
+  "upstream_test": "TileKernels/test_mhc_backward.py::test_normw_merge_backward_accumulates",
+  "catalog_item": "TileKernels/_mhc_fn_normw_merge_bwd",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

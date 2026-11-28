@@ -1,0 +1,23 @@
+{
+  "source": "baseline.mlir",
+  "backend": "ztt",
+  "upstream_test": "TileOps/test_norm.py::test_rms_norm_float32_runtime_compare",
+  "program_id": "d38a370a65101a839ff72d268aed8e6066e6d3a9e14d216733a5eece6f632978",
+  "seeds": [
+    7,
+    29,
+    101
+  ],
+  "outputs": [
+    {
+      "name": "buffer-2",
+      "shape": [
+        2,
+        257
+      ],
+      "dtype": "float32",
+      "atol": 0.0001,
+      "rtol": 0.0001
+    }
+  ]
+}

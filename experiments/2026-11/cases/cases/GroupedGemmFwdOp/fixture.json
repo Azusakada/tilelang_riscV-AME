@@ -1,0 +1,22 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out2",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "8176222debdd0c83149890cc627a4c3ade21d7a8d5dafe2ff38cae9439f6960d",
+  "upstream_test": "TileOps/test_grouped_gemm.py::test_grouped_gemm_nt_float32_runtime_compare",
+  "catalog_item": "TileOps/GroupedGemmFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

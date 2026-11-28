@@ -1,0 +1,117 @@
+{
+  "case": "BmmFwdOp",
+  "backend": "ztt",
+  "hypothesis": "\u5bf9\u540c\u4e00\u4efd MLIR \u505a\u8303\u56f4\u5206\u6790\u4e0e\u5faa\u73af\u4e0d\u53d8\u91cf\u5916\u63d0",
+  "stage": "complete",
+  "directory": "work/ako-catalog-review/runs/TileOps--BmmFwdOp/rounds/20261128-201627-8ja238bz",
+  "fixture_sha256": "875b0e0b5f20956345d7c17f5317caf3f2ea5affc2b7250d9ca23e78ed2d5c98",
+  "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+  "config_sha256": "8f7b55f8c97f2eb1163e8c97219826b86423badf08f68b5428bf89bc04c347a6",
+  "simulator_options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "timing": "guest rdcycle per complete call; score is sum over inputs per repeat",
+  "seeds": null,
+  "variants": {
+    "baseline": {
+      "cycles": [
+        632068,
+        632068
+      ],
+      "mlir_sha256": "64e049c5cd5e6589ec4e4568dbdc0787b1e22c641f8b5b81cd0281b18e038825",
+      "static_operations": {
+        "scf.for": 5,
+        "memref.store": 2,
+        "memref.copy": 3,
+        "scf.parallel": 2,
+        "memref.load": 1
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "62d71ee5cd08d10255bab74f9a95a9025e0608c3113d050035a2b41e2165e642",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out",
+          "dtype": "float32",
+          "elements": 64,
+          "mismatches": 0,
+          "reference_sha256": "792505e237f11635d32d919c9405e254f2658c28a20c23e39fea89218e466d5d",
+          "actual_sha256": "113fb5db6d9e385bb0962241d076b90513b1b090c377b5cb775a321d6db66393"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          632068
+        ],
+        [
+          632068
+        ]
+      ],
+      "correct": true
+    },
+    "candidate": {
+      "cycles": [
+        632068,
+        632068
+      ],
+      "mlir_sha256": "40f2f93dc725b6fe99fc4994ad808f97484fba4ae4aabe06e43de87d34bc1d1d",
+      "static_operations": {
+        "scf.for": 2,
+        "memref.store": 2,
+        "memref.copy": 3,
+        "scf.parallel": 1,
+        "memref.load": 1
+      },
+      "emitted_tile_instructions": [],
+      "elf_sha256": "62d71ee5cd08d10255bab74f9a95a9025e0608c3113d050035a2b41e2165e642",
+      "simulator_matrix_counters": [
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        },
+        {
+          "Matrix": 0,
+          "MatrixMov": 0,
+          "MatrixOP": 0
+        }
+      ],
+      "output_checks": [
+        {
+          "seed": null,
+          "name": "out",
+          "dtype": "float32",
+          "elements": 64,
+          "mismatches": 0,
+          "reference_sha256": "792505e237f11635d32d919c9405e254f2658c28a20c23e39fea89218e466d5d",
+          "actual_sha256": "113fb5db6d9e385bb0962241d076b90513b1b090c377b5cb775a321d6db66393"
+        }
+      ],
+      "cycles_per_input": [
+        [
+          632068
+        ],
+        [
+          632068
+        ]
+      ],
+      "correct": true
+    }
+  },
+  "status": "unchanged",
+  "saved_percent": 0.0
+}

@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-06,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "bb3263228f7b639a2e8e9e5121a57968fe3a2453f8e2da12d473a26822fa6b00",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SignFwdKernel-<lambda>-sign-1e-06-1e-06]"
+}

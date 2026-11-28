@@ -1,0 +1,1162 @@
+{
+  "TileKernels/_mhc_fn_normw_merge_bwd": {
+    "case": "_mhc_fn_normw_merge_bwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "c735839e12f6cb879cfd79dc472abf119078fcbdc4c3781a464445b0946ae65b",
+    "candidate_sha256": "99bfe06b02965dae6ef64179091a9d2f4646a14606005188f9b24087cc4c6f3c",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileKernels/_mhc_fn_normw_merge_fwd": {
+    "case": "_mhc_fn_normw_merge_fwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2859d299b80068e0d4d7e81111f0d7f33fcf7d36ef118e42639a464cb594b663",
+    "candidate_sha256": "c2f26874ddd1d70efd0f26f16b26a1c811301eee47043e659cf42a6c7469d94d",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileKernels/_mhc_head_compute_mix_fwd": {
+    "case": "_mhc_head_compute_mix_fwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "a28403faa00cf891892abb6c215c6f6c6f41714fdc97bd4412c446710ecdea41",
+    "candidate_sha256": "f429930ae8ac1d54c66010b683f938fbaf6a553053016fd20227591be55e7f30",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileKernels/_mhc_post_bwd": {
+    "case": "_mhc_post_bwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "79ac93d487a5646e07e029f7e27e65cd7ce7843e267c741a3135e09365e8da32",
+    "candidate_sha256": "7d69b7287614d82141d58879ab972bd38dd5bf828fcf851f969e303c2ffdcc44",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/_mhc_post_fwd": {
+    "case": "_mhc_post_fwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2fc6be40842ac753755465562e2a1e1df60339ace409e7ab268ecf401537e305",
+    "candidate_sha256": "6305c1c87156cc0ae12d2105ce3bf84c5b04c7e061c0de3896b643613d3683de",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/_mhc_pre_apply_mix_fwd": {
+    "case": "_mhc_pre_apply_mix_fwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "5f2bc881276f4a0b3bdb06b170fe133a9f84f015c99d3f1cb5441b6870b9dd49",
+    "candidate_sha256": "8bd2063aee0898fb00681c6acc2a73a2034fae5e6d6e2efd9140f926ca7e30fa",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/_mhc_pre_big_fuse": {
+    "case": "_mhc_pre_big_fuse",
+    "bundled_in_tool": false,
+    "fixture_sha256": "0acab1f890ae34c553a3d4ef428d8f105ccddf98f9e999d345a13e4c7e307a35",
+    "candidate_sha256": "f93da73f27fb85b2b94c98ad146444f637fa4f7a5fac3dee7d5c383fabb68242",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/_mhc_pre_split_mixes_fwd": {
+    "case": "_mhc_pre_split_mixes_fwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "73669cf74b60d94da8d95a71ea6550c5b76dd5020a086021ca8bffc21aa8f8ab",
+    "candidate_sha256": "f2c3245496555d845c8fbfd55b5a8dd4d8a71e66fde12c72588a48e57fb1c6db",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/_mhc_sinkhorn_bwd": {
+    "case": "_mhc_sinkhorn_bwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "98b8de64b8ea3ec5d5980eeab2349de47ecc3e880433cb47386eed066d97538f",
+    "candidate_sha256": "7f8a301b942290ff4e46ddd359db23aa9881de1c699e5b1a64d7decb9d0e87e5",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/_mhc_sinkhorn_fwd": {
+    "case": "_mhc_sinkhorn_fwd",
+    "bundled_in_tool": false,
+    "fixture_sha256": "07ed551f607d320e670ee1bcdd4dc4942a6475a2ce54081f2e6b7bc0b4362bba",
+    "candidate_sha256": "0bb22c964211cbd9bc3ac724f8cf14e970749ffbfa926ae42ec9fc7f7b9fbdc5",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/expand_to_mhc_bwd_tl": {
+    "case": "expand_to_mhc_bwd_tl",
+    "bundled_in_tool": false,
+    "fixture_sha256": "e2c0b9c7f785b088c23007d7c6980edc6fea0c204d580669975c73676dc52716",
+    "candidate_sha256": "847c578fe9ecf7d3e1df0031b268ce6a93fbe94ef8954271ee2db3313f48f66e",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/expand_to_mhc_fwd_tl": {
+    "case": "expand_to_mhc_fwd_tl",
+    "bundled_in_tool": false,
+    "fixture_sha256": "23fb820d23209e6e46ee97c9ccdd4d5e16b03a3d96677eacc27c5801084193f1",
+    "candidate_sha256": "e034baa582cd29fe0aa7e8b8bf39785bae57d64119f5bc6507c55237952d02cf",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileKernels/get_aux_fi_kernel": {
+    "case": "get_aux_fi_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "08b1d17427084c721db239b9ade8345fe5aa322760a72aeb3d7808a29c031247",
+    "candidate_sha256": "1b93431ab8d51533611823707bffca770d54bd9273ffdc30e9cba1a2a4921064",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_batched_transpose_kernel": {
+    "case": "get_batched_transpose_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "6351e3a59913fa1ebdaa9de2e5d0d14ff9a3f22eca6b387f0abe3e26a540be88",
+    "candidate_sha256": "4287f84fae9aac5ab0cc016f08162fb994be8b1078ca43526cb6ecfaa105ba5f",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_engram_fused_weight_kernel": {
+    "case": "weight",
+    "bundled_in_tool": true,
+    "fixture_sha256": "c83ae6eb5271b31cffd1db6d25b3e9be0c7b147265bed106361fb3f550c23f3e",
+    "candidate_sha256": "53e95ba7c6110f7542e87666b283669f24c0bd5e310999d651b3e9ec19a1e1c8",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_engram_gate_fwd_kernel": {
+    "case": "gate",
+    "bundled_in_tool": true,
+    "fixture_sha256": "75fe3d74b2885a03e2f06d679eb850097e565e3df074ac7f58d19ff8a0e65650",
+    "candidate_sha256": "c921027bab43e02c25c1a5e209c3ae49108baf8cd5e0e57ca305ddf3d1ee4664",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_engram_grad_w_reduce_kernel": {
+    "case": "get_engram_grad_w_reduce_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "ac94d84a5860ea5d118fc73cf00b38edff43c860837b0371e6039ae173de1bd2",
+    "candidate_sha256": "61d2503f0993b70370eaa869b090352b1bee5d4082e029a057fad4b05bda5036",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_engram_hash_kernel": {
+    "case": "get_engram_hash_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2b32c1d4862ab98ad808d1965039f344dcbfd16debd48a0b23db668503b76f51",
+    "candidate_sha256": "063f2e820245631f4ccea02d95e4071c7975eb48604cb2faa0f312fc75b29664",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_expand_to_fused_kernel": {
+    "case": "get_expand_to_fused_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "c05bffc3557aeea97117d3c16ec8810ab3d2fc62aa7670ce992f669f11f21ecd",
+    "candidate_sha256": "43ba251e20c4c4a45888d328827df29532f59c7bc03e3221589285a3965eb7fe",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileKernels/get_group_count_kernel": {
+    "case": "get_group_count_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "6c2f20c8f27e40778df6b251cb43638047f9084d00dd7704709cf754d2194d50",
+    "candidate_sha256": "a221467447281647d7693af297c1a14e5a46eb3e7c4a80729068e206c1d01d07",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_inplace_unique_group_indices_kernel": {
+    "case": "get_inplace_unique_group_indices_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "ad02f3917d962fda3be0e42fd742babd2722d5eefdea0a5dfe752c3692b4af54",
+    "candidate_sha256": "744880bd8c60218b5d14bfe698cf86c8f0080e96e64739a2298e39bfb9e1ce5a",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_mask_indices_by_tp_kernel": {
+    "case": "get_mask_indices_by_tp_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "66ca88a3f934751e4b2cf3d882c3cce5652a837a3fedaa4b3be6beba9cbb44a7",
+    "candidate_sha256": "9b77ef09de03c511876b78fbd7ea2711c4d152cd2ffdce618bd2144850994440",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileKernels/get_normalize_weight_kernel": {
+    "case": "get_normalize_weight_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "27d7e67337e84c7d4a020679a00f5543952f3354a2da70d44ca15af6229fabdc",
+    "candidate_sha256": "8682790eaf5b1a1a2366db1a7f62cd2ffd07da2631b0cc82a94f1c633a9b021a",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileKernels/get_reduce_fused_kernel": {
+    "case": "get_reduce_fused_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "b92c6141c85b4cab69fdadceaadef7e293731c68a4b799db72554da9bb1916fb",
+    "candidate_sha256": "d06544e44334dd8942051a6f4af194bb3544d908dcc0e1851f8c8165cefb616c",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_topk_gate_kernel": {
+    "case": "get_topk_gate_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "e0658503fecb854c972f0b6ce28a351998ae6cf32e41c76c7a67112f588c1d99",
+    "candidate_sha256": "8d713188fd5d2015006affc28f6f4f2f1eeac36768a331bfd744b9310b7d8d1c",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileKernels/get_topk_sum_and_topk_group_idx_kernel": {
+    "case": "get_topk_sum_and_topk_group_idx_kernel",
+    "bundled_in_tool": false,
+    "fixture_sha256": "a64e7c67b23f89ba9fc2c715f89906d1024ad66f192bf848d3e6cfd18702b870",
+    "candidate_sha256": "beabcf1d0a6375493097da7f331c4d88baadd0f822333f316d2e08ec54982a3c",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/AbsFwdOp": {
+    "case": "AbsFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "b0a3d5697662c5867036eb0d8ee7b2277e2f5a548799c4fb9243baad0d9ed826",
+    "candidate_sha256": "92e1b55225bcda2c76269554a84118d166cab93b3f5c4236870f869ac8c0cc56",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/AdaLayerNormFwdOp": {
+    "case": "AdaLayerNormFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "be0825cf83ad24e851ef3a2ed23f7dc09f5ee851e0aee750979bfdb6246b5f59",
+    "candidate_sha256": "ef88c841c6aab7d75c4837f8810ff8b12d0df1c5fcc0ecc756d7edef647bd87c",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/AdaLayerNormZeroFwdOp": {
+    "case": "AdaLayerNormZeroFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "07f1d054b96e940cf4bc6b760586492dedde572eac9c2bef3bfb9807c9db8dcc",
+    "candidate_sha256": "d869a63b452273edfda1d9ec9ac911fae53e935132e8b3dfc737e557cc4f240e",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/AdaptiveAvgPool2dFwdOp": {
+    "case": "AdaptiveAvgPool2dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "0f4038cdd5f3f0be77f30d1169b98221553b754cae98ca4f0db12377bb4c2d05",
+    "candidate_sha256": "948427c44dc7ab819c8738efb90ad21a05d089a7871d50b7a0d8d5a3e41d4716",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/AdaptiveMaxPool2dFwdOp": {
+    "case": "AdaptiveMaxPool2dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "bcbe6bc8ba0c700087563294e7afb6f07da5f750c6d33a02096806a56d5de0b5",
+    "candidate_sha256": "aa538ed2e6df2f8e627f4ebd01000ad14cad119308d2c128576a6f2a0ca60efd",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/AdaptiveMaxPool2dIndicesFwdOp": {
+    "case": "AdaptiveMaxPool2dIndicesFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "5fe74473f6284c61387097b42371a541d35b19f408dd83823970714390ba8a22",
+    "candidate_sha256": "9792a2735697213d9c952e8ca164ea22e84f54bf73c6fca05bf738b5ab9adb90",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/AddFwdOp": {
+    "case": "add",
+    "bundled_in_tool": true,
+    "fixture_sha256": "100dd6e965087cc4823105e3abb6099ceceb63dbd580a6f9d43d6a2def61cc5a",
+    "candidate_sha256": "acc0344db980b5bcb9ce0544226f78d6b155c033f4d9e3eddf1cb7ee65ead68d",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/AmaxFwdOp": {
+    "case": "AmaxFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "065b99db67738f3ea9beb5e425e4ab9c4334d7a1203e222f49fbdc221bb8df7c",
+    "candidate_sha256": "5d631c6239077cd1cd8c79fb7bfbb66b47dc2d499abba12b88193d7889a1908a",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/AminFwdOp": {
+    "case": "AminFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "c3647f77bdee6a222e6b2e1520903e3c3aeccb522961b7b17fb6d1cd92c6019e",
+    "candidate_sha256": "aa862b6d98854f3f4f78606559db44ead55ceeb6ba9b54b62293cfb673694a34",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/ArgmaxFwdOp": {
+    "case": "ArgmaxFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "9749fdbfa2a029450fc783a598b95241143a1848d1d9d338198d50ff97f4ecd8",
+    "candidate_sha256": "8e2cd4c49a822284b2368833e4c2083520eab6be62d194c1b20ac42060b11e3b",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/ArgminFwdOp": {
+    "case": "ArgminFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "43ce772e16b899fbc779920b852eab07f00f331a72850dd9cb41965f68e65e9a",
+    "candidate_sha256": "0ca07f27380e8a3dbee8414b471804fddffd03d04636375b35453bb54ee8e720",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/AvgPool1dFwdOp": {
+    "case": "AvgPool1dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "ee61aea41600202a98649c22034894b49c86b9cd70298a7911234f00b4f37c58",
+    "candidate_sha256": "006034a702e3925da5b678ae0eb43b4cd6337320a90bbfdb75c70c57449e4d91",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/AvgPool2dFwdOp": {
+    "case": "AvgPool2dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "9af42c7c5ee5b31e73bae99f5a05805dd8587253754eac8d6f26a30a099d6505",
+    "candidate_sha256": "6d4c11d6a0cbd1c037b18ad7ff58e586029f3b7405cd6599f554c3fe8df52ef6",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/AvgPool3dFwdOp": {
+    "case": "AvgPool3dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "db7786cc8b0f6aa5e47379058701902250293de94f5407a91c1a2bc36edf842f",
+    "candidate_sha256": "eba7d6b073a2ac60d8415a3cc6369708abf9e9f6922e9231734dbddadca2d242",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/BitwiseAndFwdOp": {
+    "case": "BitwiseAndFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "011bef748d6b9654aa06465dd9778191d8264da6ab0b78c7d8338743b6c614fb",
+    "candidate_sha256": "cf84503b7baeffe49221f8649e3386884ac5959bbe298dfe3bbf4c40d6146b93",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/BitwiseNotFwdOp": {
+    "case": "BitwiseNotFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "381a6e051f696d5d69474b0640438d34b4b37b0b4191fe2970c1f831aa9b53bb",
+    "candidate_sha256": "bf366fb9af99c65cb1e47582c0bbf9aec0ef08fedcae8886bf404d9922be14ca",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/BitwiseOrFwdOp": {
+    "case": "BitwiseOrFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "863490f5c9edce7b3cdadb2df52bf4aca26f81b01fba971e5506a5b4898d2491",
+    "candidate_sha256": "324024176c4e56361587de7f226518e6935cc6b6c2ab5687ec81d2055da6f59d",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/BitwiseXorFwdOp": {
+    "case": "BitwiseXorFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2a613bac608fe7e22ccf5016b9a1224dc0bb08ec41864b38bdb892304bf74afe",
+    "candidate_sha256": "a8ef1d7dd69945a0b9c0857600e21d11ef4fd585c2eaf222d615157af094ffc2",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/BmmFwdOp": {
+    "case": "BmmFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "875b0e0b5f20956345d7c17f5317caf3f2ea5affc2b7250d9ca23e78ed2d5c98",
+    "candidate_sha256": "40f2f93dc725b6fe99fc4994ad808f97484fba4ae4aabe06e43de87d34bc1d1d",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/CeilFwdOp": {
+    "case": "CeilFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "8e14c656ba8c07d0776eb4d5978b11e4174c98b7ed9779e0ea4d00ac90cbc424",
+    "candidate_sha256": "bd3e273a222c45c56969c88328bca3dcfd26db5a475b09a29911a85447920bad",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/ClampScalarFwdOp": {
+    "case": "ClampScalarFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "1298f7a46034de98bba633f12a9128d40c6880fdb396b8fa2ffc521f9269730f",
+    "candidate_sha256": "9e03958715fa150b4ad3aa7efb0cb7d5b455a514d46b42c7599681a42a8bdbf7",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/ClampTensorFwdOp": {
+    "case": "ClampTensorFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2bd3c5544ec1d7637f014c8b67b135d7af60c1a2852d711dcc16d3b349c759fb",
+    "candidate_sha256": "66b3fc8328ebe0b286ca88eef892a7aacaa14bb66b02692e060e3b9252d325af",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/Conv1dFwdOp": {
+    "case": "Conv1dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "dcc8e928fb1c0a5c2a6e1de8a8f9b8ca5580eb395bbde2237ea132568ba98e07",
+    "candidate_sha256": "4d157706bc37b9f2dd3cf2f8243ac640d71a7cf8900a8e3fb5660956f5f1e15b",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/Conv2dFwdOp": {
+    "case": "Conv2dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "cca9d0caac2a8896f8d9cd2d796ac8953d245c560603a83080bfc4e47a3afef9",
+    "candidate_sha256": "cfcb3b80a326e1113c834eb0907c0c99e0e14d7ff3277dcfb85aa09017329f9f",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/Conv3dFwdOp": {
+    "case": "Conv3dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "8060c9bd7e659bb00d7c87bdb7d27e0346bc509e6df01d411726faa4413d9261",
+    "candidate_sha256": "a00484b6c7582a2098462fc9bbb8766e3419fc60a8a1836b1360430f20067483",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/CosFwdOp": {
+    "case": "CosFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "6bfea9d189133b79f14dc1f7b69a08f4f795f2e2572b6cf7faec77be0c0e0224",
+    "candidate_sha256": "0ed2ea3c9e36e5c44f1ed91648a2d8755ac532b4df20fd1025c17107c4816eda",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/CountNonzeroFwdOp": {
+    "case": "CountNonzeroFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "70087cfdd8955284b3e8e724a8dc4e22667cdf9306f8e539064531cd4d75e5e2",
+    "candidate_sha256": "1cf6e627e2f38d605fceb111557bbe8092e02456f3df305c12fa4599353bc9a1",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/DivFwdOp": {
+    "case": "DivFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "065f953b2ee4021387c2cb6215684c2363c28d8854c2e96c0645afc76b3e249e",
+    "candidate_sha256": "e97ce5dfbe1840616c37eb5ad9432b4e026edd0160a844a1becdb54f2ec24689",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/EluFwdOp": {
+    "case": "EluFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "0272dba64b5a86c040ec46fd5dfb3dbcc6622a5e80b4292c00d82fa10c513b13",
+    "candidate_sha256": "3085071d035986bf711e7eab0599af3e79542cc267e6d3cc0780da07ff3b85a8",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/EngramGateConvFwdOp": {
+    "case": "EngramGateConvFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "8968bd557347bee8a70662f85166971f0a3908fbfddef085c7456f28831d9a64",
+    "candidate_sha256": "2f5e0703a72519705db48e0ff6efa2e54e01faa8b2a69bc2aa46514ab2f35035",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/EqFwdOp": {
+    "case": "EqFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "6dae9004f4e6a764933f96fa0874fe27304cb4588e3518b84e8179b37124c4eb",
+    "candidate_sha256": "5a0f3bd0bf485f27e11fcd3b848a5a81429d10d3b5ce740ae8ac06738af1ba83",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/ErfFwdOp": {
+    "case": "ErfFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "98d9abfed0d74f5c993456bb57b8d64febc777b290490483e4f3407d42fc3fad",
+    "candidate_sha256": "ee8fe061a15f0e045665d5389c80f8ba2d57336124e79889b34b06b6640b8ba0",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/ExpFwdOp": {
+    "case": "ExpFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "3bec19d2a6834478ec3594393e746a87f31ad7c918fd64673ee09df6de36a070",
+    "candidate_sha256": "9fd2ae6b11bdbf0e9ff6095e1ec84111ce125bf4f61b8228d6f6ecf2256da75d",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/Expm1FwdOp": {
+    "case": "Expm1FwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "6cc7fbce37970d748c823f757f7c27773b60470a27435910b647c403b8179501",
+    "candidate_sha256": "37e87a2e687efb8913c109294c66325552f2802b5475138f4fc04f46e66deb42",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/FloorFwdOp": {
+    "case": "FloorFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "79657290adf395959bf829c6f1466dce5c9a397d827331013056ad0d2ecb1074",
+    "candidate_sha256": "97120d070a4a20ee1f38e6094cde70a12aa21ef0d422d23f093bfb7b7d8ba17b",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/FusedAddLayerNormFwdOp": {
+    "case": "FusedAddLayerNormFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "4c6207fda3f701e86a5da867a7f52ea84f750777b34954eb46c6d1ee616d12f6",
+    "candidate_sha256": "00a7aea757f5699669175417a6077cebf3c1ee73a14be70b362f96ad639babf8",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/FusedAddRMSNormFwdOp": {
+    "case": "FusedAddRMSNormFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "ac813eee86748a3522aea17a87ee3bca9a34e6a90e6ea4b90f8a1399e113b91b",
+    "candidate_sha256": "d7c4ce46fc37b5652c6e53281161ee2574c17023359dc8f12701144392bea073",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/GQABwdOp": {
+    "case": "GQABwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "9d2ff07be9cd229d1486aa12ecf8b4d5de0a8da4604e56157bf17441d45e10cc",
+    "candidate_sha256": "4e1ce8459a8be2a48f3e5cf6d5634db46e68b0638d5f0030225e1dbb0c63b8ca",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/GQADenseFwdOp": {
+    "case": "GQADenseFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "5a4a76834848db8cbb8f5b8f5c13e64745bb34e3ee7cba05f340c6e4d2658f69",
+    "candidate_sha256": "d24ed9f3a6e28a4d51bb326add6a52122dd1b158dd3bb3606c240e1e3907f833",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/GeFwdOp": {
+    "case": "GeFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "89cd803e1023d2c1f2242239cb01dad05716e29c3fab08ebfad9647e7c77eb89",
+    "candidate_sha256": "11b8b0fee0c6d64b9c35a0cbbeb8749490335bffcc7c473feb4ad7d2004b00c8",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/GeluAndMulFwdOp": {
+    "case": "GeluAndMulFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "e6522233e2fa909c760245b5c026c843c2e9dd7851d76222ced1336ce1ee2844",
+    "candidate_sha256": "dc55ebaff99e6a8cf3d3c15f475940726a7905ac2e5d6ed7242c76036c7f1d22",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/GeluFwdOp": {
+    "case": "GeluFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "33c8fb639b617cbcf2ddf4b6c05195ab5767aaa086c78743aaed125933b03655",
+    "candidate_sha256": "44c85c3c8534adbf0496876125feaca8510d790dfc1f0a4258ac6931cf41992b",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/GeluTanhAndMulFwdOp": {
+    "case": "GeluTanhAndMulFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "f5eed7fe9a6c5c77b56f0d547fd90c002401339e7cd303eea7f2213fff0e074d",
+    "candidate_sha256": "c14665dcdd763f784168d77341ff31aebce0927fb25e2ceecb8a3d2acad7d019",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/GemmFwdOp": {
+    "case": "gemm",
+    "bundled_in_tool": true,
+    "fixture_sha256": "47270e569edeebc3bdb561873fae300719b9ccaf03cfb26d282993611e4ac07a",
+    "candidate_sha256": "d0ce218c5611eadeac282004e57bda6f2359c60695a4ddf3f3764f36ba14f4a1",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/GroupNormFwdOp": {
+    "case": "GroupNormFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "33a9e7528de59db4a20f94f48e55b17a09f14359558bccd2d61c66b701435754",
+    "candidate_sha256": "649222a8e113b1e8aa1e3e645e694ac17f81f985734c472871e861470921b349",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/GroupedGemmFwdOp": {
+    "case": "GroupedGemmFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "f0156c987f99391e57a1bb72120ff6f332e4eaef72fead5c734b6142e9b1cd4f",
+    "candidate_sha256": "5a49a47fd25d3dc6c729a58a20a44f3d72a46ad4a9b76a06426a6d578341048f",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/GtFwdOp": {
+    "case": "GtFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "acece7b83e8e1147d36c807fdd65fbb9d230e6cff0e42f995b8592fd2487d731",
+    "candidate_sha256": "f8f11e569072d03ceabf9f74fdcba39f7ebf0e823fbe56bbbf655c01f015c0c9",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/HardsigmoidFwdOp": {
+    "case": "HardsigmoidFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "1988f87965a7ebd1474330216c8066ceacb5747ed0aa005691700b341babc74c",
+    "candidate_sha256": "81b9ab41b2df5732c4afe7f83438997939a75dbd1742b689559f2f95314adf89",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/HardswishFwdOp": {
+    "case": "HardswishFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "d5344d40e687650ece31403856fe545b7860a129ddbd4ae5c8b84eaeb62a5f41",
+    "candidate_sha256": "d67018512679c1ca8b429ee98ed290ef1deead2c0a7202b710597b1a187acb5c",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/HardtanhFwdOp": {
+    "case": "HardtanhFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "fb963c09a07d0da2f5cbc7b1de1e4862fcbbb7e14dde18edf74d790ebbf7d608",
+    "candidate_sha256": "5afe996c5265b1a33ebfa7ce97f55690a1d16b6e7cb9fda3b9f299f8eff75d65",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/INT8DequantPerBlockFwdOp": {
+    "case": "INT8DequantPerBlockFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "0dbc8d3c95c13011ecef608c988d50f0aaab9dc91f794fdec244b04c99dd3a4f",
+    "candidate_sha256": "78c6c561e4340aaec1dcca0dd3e463e38164ad05100cf401816c56110d5a66fa",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/INT8DequantPerChannelFwdOp": {
+    "case": "INT8DequantPerChannelFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "fcfeb4fe2421d3f535b630f5a55383e05b3f3e4eecb57798f30c833a1af165b0",
+    "candidate_sha256": "7efc5ddd3c5b1bc2c85ac3f71a9419c7efc68cd02272bc7d0ed2af14ebbea9e0",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/INT8DequantPerTensorFwdOp": {
+    "case": "INT8DequantPerTensorFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "22608ae881bb7b828370006340680697b1446d44875a07b348ab755e928c98ee",
+    "candidate_sha256": "5bff66038c0988e39dbb3ca611200f69891b713eeb97d49c75603727c3772f43",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/INT8QuantPerBlockFwdOp": {
+    "case": "INT8QuantPerBlockFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2c1e0523bdeadf7367fdf53d0ed36a862679ef15cf215f13377e4ac2727fc341",
+    "candidate_sha256": "4edb81d7a69c8db2ad427c9be225da3859f79950b1382081b2ad9ce13e4e4b02",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/InstanceNormFwdOp": {
+    "case": "InstanceNormFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "67b0c1fec9e5174c0270cd76119a9c2165b541de292528aaa90be89296a9a144",
+    "candidate_sha256": "649222a8e113b1e8aa1e3e645e694ac17f81f985734c472871e861470921b349",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/IsfiniteFwdOp": {
+    "case": "IsfiniteFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "4148379050f09b7f61497f38a08f5eda08d2c10374b446120cc4f2a5f39a8d22",
+    "candidate_sha256": "f05816444810b4281987549a73ebafd7b1c0a96fd9c28a931f4ad47105f69d42",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/IsinfFwdOp": {
+    "case": "IsinfFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "9a89aecc03328abb896f752cba4eca736f947f60a58aa90b644afc7a49e2840a",
+    "candidate_sha256": "02575c3953f47207978ca596c1c6b644d57a9bafe6d217e2fdf8714c3d9230f7",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/IsnanFwdOp": {
+    "case": "IsnanFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2fae084c22e96e9780b7f6abd40146ff7c49d7f5304fb3b54802c6f6791289f8",
+    "candidate_sha256": "96775f27c3dfe366614353fd382454676584787997a6e00bfd34aeda40122ee6",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/KDAFwdOp": {
+    "case": "KDAFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "aaa609fa0295ef3a4c0c273f34342571be8723e051e25b0953f21615bd1384d7",
+    "candidate_sha256": "766ca0c75c704b5e13c3b8b513e4caa90090ca231a64a6dfac8da6edc6f93f8b",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/LayerNormFwdOp": {
+    "case": "LayerNormFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "94ad2132390eeb6bc28f4ec0fbd8996434acffc0a475d1035a1e80adba283b79",
+    "candidate_sha256": "6a379e489156279b60be98ddb613ecc0438e8fce19d52a41a9c13a067a4bf66a",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/LeFwdOp": {
+    "case": "LeFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "7148d3123ff078451dc98384fe128d6258290399a923e529486a7a8df177471d",
+    "candidate_sha256": "54274c888fa000a9a47de370e64e7a883a5b06e3fea0b47003b16881052e9ccf",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/LeakyReluFwdOp": {
+    "case": "LeakyReluFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "187781ed8de8c1eb972bebc0c19b050fba6e7b9c37772e9fc637d9f2021d8cd6",
+    "candidate_sha256": "209acb84757af6a4d2b3d7d12cc9ec42f7827c22c8f79239ef95405ec4d63c06",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/LerpScalarFwdOp": {
+    "case": "LerpScalarFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "659a800fe43c173d5d6b86d1cab34e98095a897a52dd56445c74bb53b6f1f321",
+    "candidate_sha256": "3d8484e1662fd2d23d3a5a3b029105a3795a9c6e3893304ee343fbf77fed072f",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/LerpTensorFwdOp": {
+    "case": "LerpTensorFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "c28f4ce73f9eed51a04654e3a02cc151308fcb1e6e4a70e31143b63ecd858b32",
+    "candidate_sha256": "8e13057438760a809028e19be003f2b75860c187d971d3e51cd2cb04a3fe8770",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/Log1pFwdOp": {
+    "case": "Log1pFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "4b22e4da378581e5bef2653ff51852223d89903a2689c7a5ee3a0955f0c7af82",
+    "candidate_sha256": "affacbae0ea06788a7aae77366b0d4b68a2776834bbd2170951ee20dc86a92a4",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/LogFwdOp": {
+    "case": "LogFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "19fd666607b24d7efe8acd82f3074ae626cc28ddffc7292db86338b60a99d876",
+    "candidate_sha256": "fb71b00bae8404340f4344fb2e5e0694b10b8c9334eff991f23b0b269b8ac54d",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/LogSoftmaxFwdOp": {
+    "case": "LogSoftmaxFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "ef922c138a9bd548bc6783929f34c1286bbc779f5dae0cf1f8dcf0265a9e3239",
+    "candidate_sha256": "6fb21af368c201559af0461b094be8f56a85e7777ca19e0e7d0defe26114f0ea",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/LogSumExpFwdOp": {
+    "case": "LogSumExpFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "9a1fb6710898d2cc0e81662dcdf951da828b40e25a0d48e16ff6858a2a3e96c8",
+    "candidate_sha256": "beac272a6658e45bc0b1325f684af6e91dcb3d3529de6abfe9d7cd092eada121",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/LogicalAndFwdOp": {
+    "case": "LogicalAndFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "dda0b182f269545aed55bd6cd4a026e341c0e5f356f241a46c3f8ceb402c825f",
+    "candidate_sha256": "99699ec3989ea6638c357c3d24551480a708b5a67bad8580865a0dcef54ce6f1",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/LogicalNotFwdOp": {
+    "case": "LogicalNotFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2ffba1167c047bf62567bbbc17ed92f850f0ffe922686eb21f1d2d3c741d8d80",
+    "candidate_sha256": "581df1e6f426b493495b9e5e970bbd33683a99065568129f0047c218a37bba4d",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/LogicalOrFwdOp": {
+    "case": "LogicalOrFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "41ee195abe4a922fa5c418203255042b203f6c74b1573454de9fad75a1b6677d",
+    "candidate_sha256": "17d1ee0a609ea1e356be4340c7c96746e0151c6da245e47a4eeb5b096ff0b3d7",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/LtFwdOp": {
+    "case": "LtFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "de16a0c04018320988affe734934470a387d69654c519906fe0d77a1314ccfbc",
+    "candidate_sha256": "5c9c6e47af1245472f00312a5b01138dead18693a0606199b48caa532cbbd35a",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/MHCPostFwdOp": {
+    "case": "MHCPostFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "ab6bf3ed0b20dceba46a9c46feee00350228e01204e3646319e2da6203354fa0",
+    "candidate_sha256": "16caaa81bcfcc5212a0466726b26189707cb7ffdfeeda5a31986a64903aa50a2",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/MLADecodeWithKVCacheFwdOp": {
+    "case": "MLADecodeWithKVCacheFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "db9499dd508eecafb9e5d5fd84da0481205e7aebb7abf3ed5a3622820f12903f",
+    "candidate_sha256": "d495183bdda1d0c0dc76813b999cb43bc1e8c33100fdaa828a9e36eb934583b4",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/MaskedFillScalarFwdOp": {
+    "case": "MaskedFillScalarFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "74ca4edb45c1b66b0530d8ec5bbf6f52bccefe7ae9be6cd4b581a1ab567af555",
+    "candidate_sha256": "e412502543b407d0a7898a494c31b506ff8b1164b082ca9ab435fba8cb4e67a7",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/MaskedFillTensorFwdOp": {
+    "case": "MaskedFillTensorFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "7ff56fd5007c56651829f74cf7f6d73e9e483590bf57266a752899add8ff0582",
+    "candidate_sha256": "81cb19b344bc4269bbe48c2a9b162f53ed0cbc7d9b9290dbd68cd85e037f45a3",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/MaxPool1dFwdOp": {
+    "case": "MaxPool1dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "12a3bcf953a856a3672f97c17c90a900489d66bedd79c15c0f0b2a0e32688db0",
+    "candidate_sha256": "7029560305ba7f6ee29d7e96822c8f93ebf2affb371728dd20900ec55b110e12",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/MaxPool2dFwdOp": {
+    "case": "MaxPool2dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "0d7337327a8d4f3cd95c4051a8f6985320c1b19992d97099ab13aac89a6276bb",
+    "candidate_sha256": "02401392868b65790f18abea9d8d3086b54dbf5b471d646869d27c16c78705b6",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/MaxPool2dIndicesFwdOp": {
+    "case": "MaxPool2dIndicesFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "94ccfa26f59c2102c9ff78334155495a0c6f5b8f95c884a85e4e2f7dd62a2fc4",
+    "candidate_sha256": "9967309963851de40df255bfdf5ed413c07928a7d76739311aafbde5828d8374",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/MaxPool3dFwdOp": {
+    "case": "MaxPool3dFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "5b07da5adf6912b06acb509a01c2b5ca50397ed3bb2d4b254eb58f620286097e",
+    "candidate_sha256": "24b18e4c4e8577a96c9a9f4b52100a4ccb505150591a162c2141f70d9442836f",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/MaximumFwdOp": {
+    "case": "MaximumFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "a4f05717750bc50ac05d75492a251d8cc31be6f7ac43e768a219e36dff42db90",
+    "candidate_sha256": "1889830f6efa754951450b6c56c45a30e89b863a197d03aeb63db84825ae2208",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/MeanFwdOp": {
+    "case": "MeanFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "ed3b174b33eff624480bc5c5aa7d841813c05ce4a43e4b7703adc13b70a7b8be",
+    "candidate_sha256": "5403964a703f32979558c822d8236354b4a568975cc81e6819a09fdbb3c19896",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/MeanPoolingFwdOp": {
+    "case": "MeanPoolingFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "13d6239251b47b0b2797bd26288bce6646ecc0b3264029702b55a7e7578cf281",
+    "candidate_sha256": "2dd9c842db0b416dfc35b9d07a958c2a2f2d4e92f85b5b3a4d030d526462e35b",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/MinimumFwdOp": {
+    "case": "MinimumFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "890cec8d93c3623d67d59b0ffaaf022bba5324ba0fabae08dab26932b10f9b12",
+    "candidate_sha256": "decf52aefd865164c57ec0565e64ceb2a7eb672849e935071ec641b28a1275b9",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/MishFwdOp": {
+    "case": "MishFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "13704bebbdc06662cf0da9277c63e4d9fa9ceb7e20d5d0ed9fb896486da9bd21",
+    "candidate_sha256": "8a450e9ec0183c3179857a0837e5ccffc3ab4842be1220a1596ba7180fb3cea4",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/MulFwdOp": {
+    "case": "mul",
+    "bundled_in_tool": true,
+    "fixture_sha256": "68424957ddddde5c82bfdc91f8da2c179abb9df45831a11456721f272251a188",
+    "candidate_sha256": "7fb18861e735b1b0570ade355c50541870f2d766c655002f9f96ee1a0406e511",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/NSACompressedVarlenFwdOp": {
+    "case": "NSACompressedVarlenFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "49d45d13c9232d8cd0a68d38b62739fb1d82f97b05d8f29f1df2a4e5141702e4",
+    "candidate_sha256": "6ff4d278f56abfe98b04f5f0d7c57a756fda538e453c26f5ace9ca282980e3c0",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/NSATopKVarlenFwdOp": {
+    "case": "NSATopKVarlenFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "f69ee665d008c9452086c9eb23f6089cbaa6834b60bf1f306b55dd717f062440",
+    "candidate_sha256": "03af0fd6deee916f30f4e0e047f6afe0dfda3cf18940d22a1148cb618fd83356",
+    "included_version": "baseline",
+    "status": "failed"
+  },
+  "TileOps/NSAVarlenFwdOp": {
+    "case": "NSAVarlenFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "08e9c133f390540c89126fc4c3fa8c8f50b680acf0ee5a308042d82ce63ed462",
+    "candidate_sha256": "342d94e79b113b30664ed5f02acfc7dbb5e4c1757809349ceba68e727c64df85",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/NanToNumFwdOp": {
+    "case": "NanToNumFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "9b6724a7cba73ae5ae4bb2e655198e41539e378dbb4007d81ca1288f3410e1ac",
+    "candidate_sha256": "73f49702971af1f4ac99f6b469e5b6bef9f94818c39214072e1306ed1830ab67",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/NeFwdOp": {
+    "case": "NeFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "98117f2f60701707ea58c43b2af5c099439b50ed35cea4fa5d6f50afc1671716",
+    "candidate_sha256": "397306a0fe08fc0dca48a16a82ced5a03597ea0eb369c61b9e5070aa323f5b90",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/NegFwdOp": {
+    "case": "neg",
+    "bundled_in_tool": true,
+    "fixture_sha256": "3a65e0f3ad4557842b5efdca05c8322223fcb8a4fddef8c155e260486914aaae",
+    "candidate_sha256": "e4796e53e40b2af5ec3bc377ab0886d957038f6aad2c2976b69fdb8d29b99e3e",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/PreluFwdOp": {
+    "case": "PreluFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "d46f10dc7903ffb7216999b5d593c5a31cc0ad404b53ccf5817e07f5c34d0c97",
+    "candidate_sha256": "6ba362c5235095a00222ee07ee90e1d53b0d2d13d7598e625125ec2c4801e70f",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/ProdFwdOp": {
+    "case": "ProdFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "9ac0f6feff246e5765b6652474ad79a925523f593f82b023e8ea516f7ac4564a",
+    "candidate_sha256": "14923c08bcec9986929912b8189817cbecd526c15cc9cd2c5143312ada86373a",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/RMSNormFwdOp": {
+    "case": "rms_norm",
+    "bundled_in_tool": true,
+    "fixture_sha256": "debb74d073f2fc34f9c52bc6e9c06dd73db26dc5e0da9a4583dff45a81f8ef5e",
+    "candidate_sha256": "44c31db1ae011859cc57979215eea11dcc611f6d2c467fb58ffd5e6d1b0851b7",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/ReciprocalFwdOp": {
+    "case": "ReciprocalFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "7f37efeb703bd4df7e305662514ae41b027533dbd943cbc0f5d834a35042836e",
+    "candidate_sha256": "6c8de1eaf792eb0338a860bc2f9864ef1515bf9d8945a3f37bbccb5764cf91b3",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/ReluFwdOp": {
+    "case": "ReluFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "8d3775f08d968e2d2f440eeaf0b23e87634fe075472fb2aa878247e09df5148c",
+    "candidate_sha256": "5bac435f63690d18ff6090c50b2f2417a82ea024232f439684e39c17c67adce1",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/RemainderFwdOp": {
+    "case": "RemainderFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "896554b045b276262e343a5634b4df4ce49f0a4bb60a11ada84752e7727186fb",
+    "candidate_sha256": "523e0d3a5a9fb0509454b90fc956936f07d6d47e81ae2d7d86d96268207acadd",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/RoPEFwdOp": {
+    "case": "RoPEFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "faaaca59cb9f0887ec6eee3dbfbb29ec3307f061125e88dc92b9ba59a90b7962",
+    "candidate_sha256": "6e31cc9fde2bb7b10cf9c0dab906dfcd8c70ccef881b886f0aca61ab693ff32a",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/RoPENeoxPositionIdsFwdOp": {
+    "case": "RoPENeoxPositionIdsFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "813814e123616b151a4aec2aecb00757088274e2d723df993dfb5888dca8d1b1",
+    "candidate_sha256": "f7f6b6682ff2b0178a7c5a96289a4a63ae95e844949fc0d564b21d0396cf0668",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/RoundFwdOp": {
+    "case": "RoundFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "2514d0ac75070b74e4b8aa996089ae942eb4fdbd25405d4bbb1a6a11ddea839d",
+    "candidate_sha256": "48cad584bbaa050d64c7c65824a8d60119b38579c689f75e4d123ff7c7c933b3",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/RsqrtFwdOp": {
+    "case": "RsqrtFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "9687ad81f36c707ce564c6246f0482f9f98e30f69415a5d6bd21c079c14a8761",
+    "candidate_sha256": "b179e13303c3eee66ae21454733f01768a126abe26d24e07deb3b6921a3f3786",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/SeluFwdOp": {
+    "case": "SeluFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "84dd07025276061fec85e70bc7d0b3f6a8675343f1e88424027d18aab1469a66",
+    "candidate_sha256": "bd31bc98e9bbd86e04c740715d2f13db8aee67929c2405478a4aedb63e2f4cca",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/SigmoidFwdOp": {
+    "case": "SigmoidFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "1b27431c3828c9ff1baf9586fa653eb6caf1aaadff5a956fd49e72098da2a82f",
+    "candidate_sha256": "224a3743ff66bcc8eafac5d4fca5cdc024c2558c9090eb71edf878f62983abbd",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/SignFwdOp": {
+    "case": "SignFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "392cef890923388fffbf7b135405628e77b1e006618b067ca9a3fb69ae0ccad7",
+    "candidate_sha256": "42f7fdb06cea2b4eb9d8b5160f70e3142491977d64d91fd15f153ade3738d1dd",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/SiluAndMulFwdOp": {
+    "case": "SiluAndMulFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "59f7795025475cfbe1e94bd7afdd1ab467cb267482d321aa541ea496b68e8836",
+    "candidate_sha256": "1848d195628fea2bf77474457bae81a3b0755fc19b9c779cb909b0e3dc224ba5",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/SiluFwdOp": {
+    "case": "SiluFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "d0c4c9e7fe5e497f2596835461fa9d45d00e35f97c4e5002129b3903f33d8955",
+    "candidate_sha256": "289c1b1ae06ff9aaeee34dfb8b910e53ec8a183561dc711e5e097d856f994920",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/SinFwdOp": {
+    "case": "SinFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "8ade7f308a73de2a93e3aaea5d053d774144bf3ee3238f64456f01f02726cb43",
+    "candidate_sha256": "cc3a4ba5a37599402408f20ae3349eb0e4e133924fddda9c58f1d00a12a595ce",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/SoftmaxFwdOp": {
+    "case": "SoftmaxFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "a562c58c4557f17165125d9c18008e69e9b3f5cc5f4b865c78b2bf10627d535b",
+    "candidate_sha256": "36bb1994c3c26980c49464fb99c6b5e8d248ae36fee9ce88c821f7ce033bd9da",
+    "included_version": "candidate",
+    "status": "unchanged"
+  },
+  "TileOps/SoftplusFwdOp": {
+    "case": "SoftplusFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "e78a1f5d7e031400f864f202b61cd52aa59c77185692d67c6c8a076fc7796a10",
+    "candidate_sha256": "ceb7fe453cb1b0555760d5b54ce55d14f285fc85e00cf14775fd23223f4cb4ed",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/SqrtFwdOp": {
+    "case": "SqrtFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "3bf56a785ec651ba9744c61f5a0cfd249e7019297fced5903397676965b0e908",
+    "candidate_sha256": "b4afc09f83128a9fe53fb6d7f79c16967d8a838a2a9f7ecdef9a209b3569a257",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/StdFwdOp": {
+    "case": "StdFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "61a3184e65436a514d05392b26d3680ac92cde62bec9b64fcf1418092587a0fc",
+    "candidate_sha256": "93b2b23dba21c0f62bf033708311ac9b749e808fe7b694a5dffe7fa677585313",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/SubFwdOp": {
+    "case": "sub",
+    "bundled_in_tool": true,
+    "fixture_sha256": "316a1be799e01c32ac85a5a462477940a896498c772493dd7043541504fd06ae",
+    "candidate_sha256": "0a899b11b1d4d6ebf5f7e8ec9568baeac69fc378e53c3718d33d3d42e732f355",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/SumFwdOp": {
+    "case": "SumFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "47afdfd0a1b6c270dc23ace99d6790ff9628fd17fad19a9a4d9fdd124ed1f89f",
+    "candidate_sha256": "8e8eff0ec2fd290e8750c55dfbeefdb48b05ccec612cd837e8f4b86df3992aff",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/TanhFwdOp": {
+    "case": "TanhFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "8dccab82f472749354e871bc5839658ad042bed0ef71245e00eb9059dac19962",
+    "candidate_sha256": "0094664a901b10c26091b560a28490ab3a7a6698925f2c2ebe74e146b2b196ad",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/TruncFwdOp": {
+    "case": "TruncFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "727823eba713b87204d76423be4c30774ef8eaf8f038076cbdbeb9144aa8edd4",
+    "candidate_sha256": "0e0182a0f22cbcb7e90e0a0f1f770abe486312b4ef0686779738a17b92d096d7",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/VarFwdOp": {
+    "case": "VarFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "92932c4ee5c9a1be619f562aaede7935fc760b1ac4c75e359bde7227e31ea35f",
+    "candidate_sha256": "4a4d995458c822e519124f4011886aa823e5c7f03344d7a9ebf700acf8e4071a",
+    "included_version": "candidate",
+    "status": "regression"
+  },
+  "TileOps/VectorNormFwdOp": {
+    "case": "VectorNormFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "aa8869881cc23a7c7a3f45c428283bc031417c52a9a14e12240108692e1249c1",
+    "candidate_sha256": "798bae8968857883d2bedfa5202a24195ed0a706d5c7ad730a5a956daf76fa09",
+    "included_version": "candidate",
+    "status": "improved"
+  },
+  "TileOps/WhereFwdOp": {
+    "case": "WhereFwdOp",
+    "bundled_in_tool": false,
+    "fixture_sha256": "54ab0d6e02e0caba224a95f047d89563a783e374c542a4f21203c3955073fbb0",
+    "candidate_sha256": "e6630d33dda7916b19602c64e9ba2f1b9ca26b3113676a4add7e62e105d176a7",
+    "included_version": "candidate",
+    "status": "improved"
+  }
+}

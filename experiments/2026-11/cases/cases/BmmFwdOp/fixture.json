@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        1,
+        8,
+        8
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "99809a3a4711ed33ef4ff279a3cbe961feb5e442ab7e5ae5d75215c9cf379d87",
+  "upstream_test": "TileOps/test_bmm.py::test_bmm_float32_runtime_compare",
+  "catalog_item": "TileOps/BmmFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

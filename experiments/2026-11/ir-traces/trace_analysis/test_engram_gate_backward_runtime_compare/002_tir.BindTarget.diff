@@ -1,0 +1,10 @@
+--- 001_pass_fn.py
++++ 002_tir.BindTarget.py
+@@ -5,6 +5,7 @@
+ class Module:
+     @T.prim_func
+     def engram_gate_bwd_kernel(grad_out_handle: T.handle, hidden_states_handle: T.handle, k_handle: T.handle, v_handle: T.handle, weight_fused_handle: T.handle, dot_in_handle: T.handle, gate_in_handle: T.handle, rstd_x_in_handle: T.handle, rstd_k_in_handle: T.handle, grad_x_handle: T.handle, grad_k_handle: T.handle, grad_v_handle: T.handle, grad_w_partial_handle: T.handle):
++        T.func_attr({"target": T.target({"host": {"keys": ["cpu"], "kind": "c", "tag": ""}, "keys": [], "kind": "riscv", "tag": ""})})
+         num_tokens = T.int32()
+         grad_out = T.match_buffer(grad_out_handle, (num_tokens, 4, 1024), "bfloat16", strides=(4096, 1024, 1))
+         hidden_states = T.match_buffer(hidden_states_handle, (num_tokens, 4, 1024), "bfloat16", strides=(4096, 1024, 1))

@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "2deafd9e7f835e36fcd8178e1bc607c1e9eda3138eb024e6acf8b85bf5cddab8",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SinFwdKernel-<lambda>-sin-1e-05-1e-05]"
+}

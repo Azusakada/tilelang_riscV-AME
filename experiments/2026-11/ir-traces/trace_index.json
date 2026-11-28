@@ -1,0 +1,554 @@
+{
+  "verified_original_sha256_files": 65,
+  "capture_contract": "Original TIR + all 16 observed TVM after-pass events per compilation + first emitted MLIR. Cross-IR emission is a separate boundary; no claim to capture uninstrumented internal microsteps.",
+  "cases": [
+    {
+      "case": "test_engram_fused_weight_kernel_runtime_compare",
+      "events": [
+        {
+          "sequence": 0,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/000_pass_fn.py",
+          "sha256": "105e49974aca62bb6cd6be621584b3638cf818b812d2b2c24e3f2c0f7c0972d0",
+          "lines": 26,
+          "text_changed_from_previous_event": null
+        },
+        {
+          "sequence": 1,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/001_pass_fn.py",
+          "sha256": "105e49974aca62bb6cd6be621584b3638cf818b812d2b2c24e3f2c0f7c0972d0",
+          "lines": 26,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 2,
+          "event": "after_pass",
+          "pass_name": "tir.BindTarget",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/002_tir.BindTarget.py",
+          "sha256": "ee1432806671d30796b5b9425225e3c067f02d562d9089019fd2e89a18660a94",
+          "lines": 27,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_fused_weight_kernel_runtime_compare/002_tir.BindTarget.diff"
+        },
+        {
+          "sequence": 3,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/003_pass_fn.py",
+          "sha256": "ee1432806671d30796b5b9425225e3c067f02d562d9089019fd2e89a18660a94",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 4,
+          "event": "after_pass",
+          "pass_name": "tl.LegalizeNegativeIndex",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/004_tl.LegalizeNegativeIndex.py",
+          "sha256": "ee1432806671d30796b5b9425225e3c067f02d562d9089019fd2e89a18660a94",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 5,
+          "event": "after_pass",
+          "pass_name": "tl.VerifyParallelLoop",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/005_tl.VerifyParallelLoop.py",
+          "sha256": "ee1432806671d30796b5b9425225e3c067f02d562d9089019fd2e89a18660a94",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 6,
+          "event": "after_pass",
+          "pass_name": "tl.InjectAssumes",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/006_tl.InjectAssumes.py",
+          "sha256": "ee1432806671d30796b5b9425225e3c067f02d562d9089019fd2e89a18660a94",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 7,
+          "event": "after_pass",
+          "pass_name": "tl.Simplify",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/007_tl.Simplify.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_fused_weight_kernel_runtime_compare/007_tl.Simplify.diff"
+        },
+        {
+          "sequence": 8,
+          "event": "after_pass",
+          "pass_name": "tl.LowerAccessPtr",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/008_tl.LowerAccessPtr.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 9,
+          "event": "after_pass",
+          "pass_name": "tl.LegalizeSafeMemoryAccess",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/009_tl.LegalizeSafeMemoryAccess.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 10,
+          "event": "after_pass",
+          "pass_name": "tl.Simplify",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/010_tl.Simplify.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 11,
+          "event": "after_pass",
+          "pass_name": "tl.HoistNonRestrictParams",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/011_tl.HoistNonRestrictParams.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 12,
+          "event": "after_pass",
+          "pass_name": "tir.LowerInitBlock",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/012_tir.LowerInitBlock.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 13,
+          "event": "after_pass",
+          "pass_name": "tir.Simplify",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/013_tir.Simplify.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 14,
+          "event": "after_pass",
+          "pass_name": "tir.RemoveNoOp",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/014_tir.RemoveNoOp.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 15,
+          "event": "after_pass",
+          "pass_name": "tir.LowerInitBlock",
+          "path": "results/test_engram_fused_weight_kernel_runtime_compare/tir_passes/015_tir.LowerInitBlock.py",
+          "sha256": "c05aa91b97342e73d7db3ebf8f3b10952e1e3b1d7da1e7d279d5423ee9f3b63c",
+          "lines": 27,
+          "text_changed_from_previous_event": false
+        }
+      ],
+      "final_snapshot_equals_artifact_device_mod": true,
+      "mlir": "results/test_engram_fused_weight_kernel_runtime_compare/02_structured.mlir",
+      "mlir_text_operation_mentions": {
+        "arith.addi": 5,
+        "arith.constant": 24,
+        "arith.extf": 2,
+        "arith.index_cast": 17,
+        "arith.mulf": 1,
+        "arith.muli": 3,
+        "func.func": 1,
+        "memref.alloca": 2,
+        "memref.load": 4,
+        "memref.store": 3,
+        "scf.for": 6
+      },
+      "counting_note": "Textual operation-name counts, not a parsed MLIR proof. Identical text is recorded without claiming every unchanged pass is unnecessary."
+    },
+    {
+      "case": "test_engram_gate_backward_runtime_compare",
+      "events": [
+        {
+          "sequence": 0,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/000_pass_fn.py",
+          "sha256": "2d7625ba8735324774bde1bc9f393e9849e81a71d98d7a90a829136fe1ffea73",
+          "lines": 160,
+          "text_changed_from_previous_event": null
+        },
+        {
+          "sequence": 1,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/001_pass_fn.py",
+          "sha256": "2d7625ba8735324774bde1bc9f393e9849e81a71d98d7a90a829136fe1ffea73",
+          "lines": 160,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 2,
+          "event": "after_pass",
+          "pass_name": "tir.BindTarget",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/002_tir.BindTarget.py",
+          "sha256": "e190e06a99f7bb7437fd9b01f833981c2fa7e7861d92ad2cd9ebdb576616938a",
+          "lines": 161,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_gate_backward_runtime_compare/002_tir.BindTarget.diff"
+        },
+        {
+          "sequence": 3,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/003_pass_fn.py",
+          "sha256": "e190e06a99f7bb7437fd9b01f833981c2fa7e7861d92ad2cd9ebdb576616938a",
+          "lines": 161,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 4,
+          "event": "after_pass",
+          "pass_name": "tl.LegalizeNegativeIndex",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/004_tl.LegalizeNegativeIndex.py",
+          "sha256": "e190e06a99f7bb7437fd9b01f833981c2fa7e7861d92ad2cd9ebdb576616938a",
+          "lines": 161,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 5,
+          "event": "after_pass",
+          "pass_name": "tl.VerifyParallelLoop",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/005_tl.VerifyParallelLoop.py",
+          "sha256": "e190e06a99f7bb7437fd9b01f833981c2fa7e7861d92ad2cd9ebdb576616938a",
+          "lines": 161,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 6,
+          "event": "after_pass",
+          "pass_name": "tl.InjectAssumes",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/006_tl.InjectAssumes.py",
+          "sha256": "f74cabc99870acd7eb659786cc6ac88e6f253a77bbca04c41eca628f62ea5920",
+          "lines": 162,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_gate_backward_runtime_compare/006_tl.InjectAssumes.diff"
+        },
+        {
+          "sequence": 7,
+          "event": "after_pass",
+          "pass_name": "tl.Simplify",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/007_tl.Simplify.py",
+          "sha256": "9e6eb98599774241901cc9533c04f4c8eb8413e0b60199c2d0340cbbf981a679",
+          "lines": 144,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_gate_backward_runtime_compare/007_tl.Simplify.diff"
+        },
+        {
+          "sequence": 8,
+          "event": "after_pass",
+          "pass_name": "tl.LowerAccessPtr",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/008_tl.LowerAccessPtr.py",
+          "sha256": "9e6eb98599774241901cc9533c04f4c8eb8413e0b60199c2d0340cbbf981a679",
+          "lines": 144,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 9,
+          "event": "after_pass",
+          "pass_name": "tl.LegalizeSafeMemoryAccess",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/009_tl.LegalizeSafeMemoryAccess.py",
+          "sha256": "4332326a9ab50dba9a41b13550a53a659dc22ebe2886bd8aae1f0f3a5abd1f0d",
+          "lines": 154,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_gate_backward_runtime_compare/009_tl.LegalizeSafeMemoryAccess.diff"
+        },
+        {
+          "sequence": 10,
+          "event": "after_pass",
+          "pass_name": "tl.Simplify",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/010_tl.Simplify.py",
+          "sha256": "e74a23250afd3ae19dca5c4fd2ae652cf9b68c2427d596cf4f55797a5a2a3c51",
+          "lines": 154,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_gate_backward_runtime_compare/010_tl.Simplify.diff"
+        },
+        {
+          "sequence": 11,
+          "event": "after_pass",
+          "pass_name": "tl.HoistNonRestrictParams",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/011_tl.HoistNonRestrictParams.py",
+          "sha256": "e74a23250afd3ae19dca5c4fd2ae652cf9b68c2427d596cf4f55797a5a2a3c51",
+          "lines": 154,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 12,
+          "event": "after_pass",
+          "pass_name": "tir.LowerInitBlock",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/012_tir.LowerInitBlock.py",
+          "sha256": "e74a23250afd3ae19dca5c4fd2ae652cf9b68c2427d596cf4f55797a5a2a3c51",
+          "lines": 154,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 13,
+          "event": "after_pass",
+          "pass_name": "tir.Simplify",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/013_tir.Simplify.py",
+          "sha256": "e74a23250afd3ae19dca5c4fd2ae652cf9b68c2427d596cf4f55797a5a2a3c51",
+          "lines": 154,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 14,
+          "event": "after_pass",
+          "pass_name": "tir.RemoveNoOp",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/014_tir.RemoveNoOp.py",
+          "sha256": "e74a23250afd3ae19dca5c4fd2ae652cf9b68c2427d596cf4f55797a5a2a3c51",
+          "lines": 154,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 15,
+          "event": "after_pass",
+          "pass_name": "tir.LowerInitBlock",
+          "path": "results/test_engram_gate_backward_runtime_compare/tir_passes/015_tir.LowerInitBlock.py",
+          "sha256": "e74a23250afd3ae19dca5c4fd2ae652cf9b68c2427d596cf4f55797a5a2a3c51",
+          "lines": 154,
+          "text_changed_from_previous_event": false
+        }
+      ],
+      "final_snapshot_equals_artifact_device_mod": true,
+      "mlir": "results/test_engram_gate_backward_runtime_compare/02_structured.mlir",
+      "mlir_text_operation_mentions": {
+        "arith.addf": 40,
+        "arith.addi": 159,
+        "arith.andi": 130,
+        "arith.cmpf": 1,
+        "arith.cmpi": 182,
+        "arith.constant": 769,
+        "arith.divf": 3,
+        "arith.divui": 50,
+        "arith.extf": 11,
+        "arith.floordivsi": 57,
+        "arith.index_cast": 437,
+        "arith.mulf": 32,
+        "arith.muli": 109,
+        "arith.remui": 29,
+        "arith.select": 5,
+        "arith.sitofp": 3,
+        "arith.subf": 5,
+        "arith.subi": 30,
+        "arith.truncf": 5,
+        "func.func": 1,
+        "linalg.fill": 6,
+        "math.absf": 2,
+        "math.sqrt": 1,
+        "memref.alloca": 26,
+        "memref.copy": 3,
+        "memref.dim": 1,
+        "memref.load": 152,
+        "memref.store": 98,
+        "memref.subview": 158,
+        "scf.for": 79,
+        "scf.if": 68,
+        "scf.yield": 22
+      },
+      "counting_note": "Textual operation-name counts, not a parsed MLIR proof. Identical text is recorded without claiming every unchanged pass is unnecessary."
+    },
+    {
+      "case": "test_engram_gate_kernel_runtime_compare",
+      "events": [
+        {
+          "sequence": 0,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/000_pass_fn.py",
+          "sha256": "12212824f8afa3fbc8c0c7188a1ef6348d6ed463102590aab07e29c744560917",
+          "lines": 112,
+          "text_changed_from_previous_event": null
+        },
+        {
+          "sequence": 1,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/001_pass_fn.py",
+          "sha256": "12212824f8afa3fbc8c0c7188a1ef6348d6ed463102590aab07e29c744560917",
+          "lines": 112,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 2,
+          "event": "after_pass",
+          "pass_name": "tir.BindTarget",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/002_tir.BindTarget.py",
+          "sha256": "4fafc7218e502912298b9014ec8db9c1d244d7c9ef625b74f47e8b2b66cb7958",
+          "lines": 113,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_gate_kernel_runtime_compare/002_tir.BindTarget.diff"
+        },
+        {
+          "sequence": 3,
+          "event": "after_pass",
+          "pass_name": "pass_fn",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/003_pass_fn.py",
+          "sha256": "4fafc7218e502912298b9014ec8db9c1d244d7c9ef625b74f47e8b2b66cb7958",
+          "lines": 113,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 4,
+          "event": "after_pass",
+          "pass_name": "tl.LegalizeNegativeIndex",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/004_tl.LegalizeNegativeIndex.py",
+          "sha256": "4fafc7218e502912298b9014ec8db9c1d244d7c9ef625b74f47e8b2b66cb7958",
+          "lines": 113,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 5,
+          "event": "after_pass",
+          "pass_name": "tl.VerifyParallelLoop",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/005_tl.VerifyParallelLoop.py",
+          "sha256": "4fafc7218e502912298b9014ec8db9c1d244d7c9ef625b74f47e8b2b66cb7958",
+          "lines": 113,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 6,
+          "event": "after_pass",
+          "pass_name": "tl.InjectAssumes",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/006_tl.InjectAssumes.py",
+          "sha256": "339b1be0f1c15613758152b4495c72958de1466e7ac20fd7331649df492af347",
+          "lines": 114,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_gate_kernel_runtime_compare/006_tl.InjectAssumes.diff"
+        },
+        {
+          "sequence": 7,
+          "event": "after_pass",
+          "pass_name": "tl.Simplify",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/007_tl.Simplify.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": true,
+          "text_diff": "trace_analysis/test_engram_gate_kernel_runtime_compare/007_tl.Simplify.diff"
+        },
+        {
+          "sequence": 8,
+          "event": "after_pass",
+          "pass_name": "tl.LowerAccessPtr",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/008_tl.LowerAccessPtr.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 9,
+          "event": "after_pass",
+          "pass_name": "tl.LegalizeSafeMemoryAccess",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/009_tl.LegalizeSafeMemoryAccess.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 10,
+          "event": "after_pass",
+          "pass_name": "tl.Simplify",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/010_tl.Simplify.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 11,
+          "event": "after_pass",
+          "pass_name": "tl.HoistNonRestrictParams",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/011_tl.HoistNonRestrictParams.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 12,
+          "event": "after_pass",
+          "pass_name": "tir.LowerInitBlock",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/012_tir.LowerInitBlock.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 13,
+          "event": "after_pass",
+          "pass_name": "tir.Simplify",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/013_tir.Simplify.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 14,
+          "event": "after_pass",
+          "pass_name": "tir.RemoveNoOp",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/014_tir.RemoveNoOp.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": false
+        },
+        {
+          "sequence": 15,
+          "event": "after_pass",
+          "pass_name": "tir.LowerInitBlock",
+          "path": "results/test_engram_gate_kernel_runtime_compare/tir_passes/015_tir.LowerInitBlock.py",
+          "sha256": "d5a2f67d4f39758893bd6291b02f7b49fb22f8256ce30536594c48b5a0cd4e79",
+          "lines": 103,
+          "text_changed_from_previous_event": false
+        }
+      ],
+      "final_snapshot_equals_artifact_device_mod": true,
+      "mlir": "results/test_engram_gate_kernel_runtime_compare/02_structured.mlir",
+      "mlir_text_operation_mentions": {
+        "arith.addf": 106,
+        "arith.addi": 131,
+        "arith.andi": 166,
+        "arith.cmpf": 2,
+        "arith.cmpi": 267,
+        "arith.constant": 517,
+        "arith.divf": 3,
+        "arith.extf": 6,
+        "arith.index_cast": 262,
+        "arith.mulf": 12,
+        "arith.muli": 11,
+        "arith.remui": 3,
+        "arith.select": 2,
+        "arith.sitofp": 3,
+        "arith.subf": 1,
+        "arith.subi": 3,
+        "arith.truncf": 1,
+        "func.func": 1,
+        "linalg.fill": 2,
+        "math.absf": 1,
+        "math.copysign": 1,
+        "math.exp": 1,
+        "math.rsqrt": 2,
+        "math.sqrt": 1,
+        "memref.alloca": 18,
+        "memref.copy": 3,
+        "memref.dim": 1,
+        "memref.load": 248,
+        "memref.store": 146,
+        "memref.subview": 146,
+        "scf.for": 43,
+        "scf.if": 117,
+        "scf.yield": 16
+      },
+      "counting_note": "Textual operation-name counts, not a parsed MLIR proof. Identical text is recorded without claiming every unchanged pass is unnecessary."
+    }
+  ]
+}

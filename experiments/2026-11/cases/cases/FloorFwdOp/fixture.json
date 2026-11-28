@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-06,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "1a5817021557fce35461c737b180611bb3c50fb8d71406e21406609e9c1fa802",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[FloorFwdKernel-<lambda>-floor-1e-06-1e-06]"
+}

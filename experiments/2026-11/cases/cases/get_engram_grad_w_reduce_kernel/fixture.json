@@ -1,0 +1,32 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out3",
+      "shape": [
+        4,
+        512
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    },
+    {
+      "name": "out4",
+      "shape": [
+        4,
+        512
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "9f44cfd87a1026c2ce4383c02b4d9e6c09fe14e89e7bc50a4e9afa395cb46469",
+  "upstream_test": "TileKernels/test_engram_grad_w_reduce_kernel.py::test_engram_grad_w_reduce_kernel_runtime_compare",
+  "catalog_item": "TileKernels/get_engram_grad_w_reduce_kernel",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

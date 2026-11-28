@@ -1,0 +1,228 @@
+[
+  {
+    "num_tokens": 1,
+    "input": "x[token]=token+1; k=1; v=0; w=1; hidden=512; heads=4; scalar=.75; eps=clamp=1e-6",
+    "outputs": {
+      "output": {
+        "shape": [
+          1,
+          4,
+          512
+        ],
+        "dtype": "torch.bfloat16",
+        "max_abs_error": 0.0,
+        "unequal_elements_exact": 0,
+        "assert_close": "passed",
+        "identity_out_equals_x": true,
+        "actual_token0_head0_0_16": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "expected_token0_head0_0_16": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "dot": {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs_error": 0.0,
+        "unequal_elements_exact": 0,
+        "assert_close": "passed"
+      },
+      "gate_score": {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs_error": 0.0,
+        "unequal_elements_exact": 0,
+        "assert_close": "passed"
+      },
+      "rstd_x": {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs_error": 0.0,
+        "unequal_elements_exact": 0,
+        "assert_close": "passed"
+      },
+      "rstd_k": {
+        "shape": [
+          1,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs_error": 0.0,
+        "unequal_elements_exact": 0,
+        "assert_close": "passed"
+      }
+    },
+    "all_outputs_passed": true
+  },
+  {
+    "num_tokens": 2,
+    "input": "x[token]=token+1; k=1; v=0; w=1; hidden=512; heads=4; scalar=.75; eps=clamp=1e-6",
+    "outputs": {
+      "output": {
+        "shape": [
+          2,
+          4,
+          512
+        ],
+        "dtype": "torch.bfloat16",
+        "max_abs_error": 2.0,
+        "unequal_elements_exact": 992,
+        "assert_close": "failed",
+        "assertion": "Tensor-likes are not close!\n\nMismatched elements: 992 / 4096 (24.2%)\nGreatest absolute difference: 2.0 at index (0, 0, 8) (up to 1e-05 allowed)\nGreatest relative difference: 2.0 at index (0, 0, 8) (up to 0.016 allowed)",
+        "first_unequal": {
+          "index": [
+            0,
+            0,
+            8
+          ],
+          "actual": 3.0,
+          "expected": 1.0
+        },
+        "identity_out_equals_x": false,
+        "actual_token0_head0_0_16": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        "expected_token0_head0_0_16": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "dot": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs_error": 496.0,
+        "unequal_elements_exact": 4,
+        "assert_close": "failed",
+        "assertion": "Tensor-likes are not close!\n\nMismatched elements: 4 / 8 (50.0%)\nGreatest absolute difference: 496.0 at index (1, 0) (up to 1e-05 allowed)\nGreatest relative difference: 0.484375 at index (1, 0) (up to 1.3e-06 allowed)",
+        "first_unequal": {
+          "index": [
+            1,
+            0
+          ],
+          "actual": 528.0,
+          "expected": 1024.0
+        }
+      },
+      "gate_score": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs_error": 1.1920928955078125e-07,
+        "unequal_elements_exact": 4,
+        "assert_close": "passed",
+        "first_unequal": {
+          "index": [
+            1,
+            0
+          ],
+          "actual": 0.9999998807907104,
+          "expected": 1.0
+        }
+      },
+      "rstd_x": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs_error": 0.0,
+        "unequal_elements_exact": 0,
+        "assert_close": "passed"
+      },
+      "rstd_k": {
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "torch.float32",
+        "max_abs_error": 0.392620325088501,
+        "unequal_elements_exact": 4,
+        "assert_close": "failed",
+        "assertion": "Tensor-likes are not close!\n\nMismatched elements: 4 / 8 (50.0%)\nGreatest absolute difference: 0.392620325088501 at index (1, 0) (up to 1e-05 allowed)\nGreatest relative difference: 0.3926205039024353 at index (1, 0) (up to 1.3e-06 allowed)",
+        "first_unequal": {
+          "index": [
+            1,
+            0
+          ],
+          "actual": 1.3926198482513428,
+          "expected": 0.9999995231628418
+        }
+      }
+    },
+    "all_outputs_passed": false
+  }
+]

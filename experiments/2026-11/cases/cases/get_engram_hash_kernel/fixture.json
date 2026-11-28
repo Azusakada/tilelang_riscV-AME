@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out4",
+      "shape": [
+        2,
+        7,
+        16
+      ],
+      "dtype": "int32",
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "98ef1c7998a28825a064b83764be67d4c8e089f99403706f758dddad8facdfc8",
+  "upstream_test": "TileKernels/test_engram_hash_kernel.py::test_engram_hash_kernel_runtime_compare",
+  "catalog_item": "TileKernels/get_engram_hash_kernel",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

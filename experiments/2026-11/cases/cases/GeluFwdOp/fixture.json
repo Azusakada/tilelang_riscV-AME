@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "d94964b668e8233d744984e5edd6711f55b331e2bf120d6c3763d2e868709eed",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[GeluTanhFwdKernel-<lambda>-<lambda>-1e-05-1e-05]"
+}

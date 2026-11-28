@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "int32",
+      "shape": [
+        256
+      ],
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "4eed8d151e6de07cac85fdaef3c765fe15ba239429f651b88c7cd2a701f1b5c1",
+  "upstream_test": "TileOps/test_elementwise_misc.py::test_bitwise_not_int32_runtime_compare"
+}

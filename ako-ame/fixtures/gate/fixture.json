@@ -1,0 +1,58 @@
+{
+  "kind": "forward",
+  "n": 2,
+  "variant": "hand",
+  "outputs": [
+    {
+      "name": "y",
+      "shape": [
+        2,
+        4,
+        512
+      ],
+      "dtype": "bfloat16",
+      "atol": 1e-05,
+      "rtol": 0.016
+    },
+    {
+      "name": "dot",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "atol": 2e-05,
+      "rtol": 0.0001
+    },
+    {
+      "name": "gate",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "atol": 2e-05,
+      "rtol": 0.0001
+    },
+    {
+      "name": "rx",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "atol": 2e-05,
+      "rtol": 0.0001
+    },
+    {
+      "name": "rk",
+      "shape": [
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "atol": 2e-05,
+      "rtol": 0.0001
+    }
+  ]
+}

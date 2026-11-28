@@ -1,0 +1,21 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "int8",
+      "shape": [
+        256
+      ],
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "82c6006486da3fc08c056bdcd89a2dc768ea2e86239f88ef7095977a161f20ec",
+  "upstream_test": "TileOps/test_elementwise_misc.py::test_comparison_float32_runtime_compare[LeFwdKernel-le]",
+  "catalog_item": "TileOps/LeFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

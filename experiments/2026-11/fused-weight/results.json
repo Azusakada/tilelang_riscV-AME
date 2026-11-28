@@ -1,0 +1,225 @@
+{
+  "summary": {
+    "weight": {
+      "baseline": "copy",
+      "candidate": "direct",
+      "cycles": [
+        375063,
+        210917
+      ],
+      "percent_saved": 43.76
+    },
+    "gate": {
+      "baseline": "spill",
+      "candidate": "keep",
+      "cycles": [
+        6282055,
+        5944212
+      ],
+      "percent_saved": 5.38
+    }
+  },
+  "runs": {
+    "weight": {
+      "copy": [
+        {
+          "cycles": 375063,
+          "status": 0,
+          "guards": 1,
+          "errors": {
+            "weight": 0
+          },
+          "counts": {
+            "Matrix": 67,
+            "MatrixMov": 0,
+            "MatrixOP": 0,
+            "MemRead": 231623,
+            "MemWrite": 379833
+          },
+          "output_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb"
+        },
+        {
+          "cycles": 375063,
+          "status": 0,
+          "guards": 1,
+          "errors": {
+            "weight": 0
+          },
+          "counts": {
+            "Matrix": 67,
+            "MatrixMov": 0,
+            "MatrixOP": 0,
+            "MemRead": 231623,
+            "MemWrite": 379833
+          },
+          "output_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb"
+        }
+      ],
+      "direct": [
+        {
+          "cycles": 210917,
+          "status": 0,
+          "guards": 1,
+          "errors": {
+            "weight": 0
+          },
+          "counts": {
+            "Matrix": 67,
+            "MatrixMov": 0,
+            "MatrixOP": 0,
+            "MemRead": 231616,
+            "MemWrite": 379825
+          },
+          "output_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb"
+        },
+        {
+          "cycles": 210917,
+          "status": 0,
+          "guards": 1,
+          "errors": {
+            "weight": 0
+          },
+          "counts": {
+            "Matrix": 67,
+            "MatrixMov": 0,
+            "MatrixOP": 0,
+            "MemRead": 231616,
+            "MemWrite": 379825
+          },
+          "output_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb"
+        }
+      ]
+    },
+    "gate": {
+      "spill": [
+        {
+          "cycles": 6282055,
+          "status": 0,
+          "guards": 1,
+          "errors": {
+            "y": 0,
+            "dot": 0,
+            "gate": 0,
+            "rx": 0,
+            "rk": 0
+          },
+          "counts": {
+            "Matrix": 1027,
+            "MatrixMov": 0,
+            "MatrixOP": 0,
+            "MemRead": 494702,
+            "MemWrite": 518404
+          },
+          "output_sha256": "2b0f8ca12fe71d8f65c85895e647fe9ff4987c0c0958ec21324cf7292a4b8e91"
+        },
+        {
+          "cycles": 6282055,
+          "status": 0,
+          "guards": 1,
+          "errors": {
+            "y": 0,
+            "dot": 0,
+            "gate": 0,
+            "rx": 0,
+            "rk": 0
+          },
+          "counts": {
+            "Matrix": 1027,
+            "MatrixMov": 0,
+            "MatrixOP": 0,
+            "MemRead": 494702,
+            "MemWrite": 518404
+          },
+          "output_sha256": "2b0f8ca12fe71d8f65c85895e647fe9ff4987c0c0958ec21324cf7292a4b8e91"
+        }
+      ],
+      "keep": [
+        {
+          "cycles": 5944212,
+          "status": 0,
+          "guards": 1,
+          "errors": {
+            "y": 0,
+            "dot": 0,
+            "gate": 0,
+            "rx": 0,
+            "rk": 0
+          },
+          "counts": {
+            "Matrix": 1027,
+            "MatrixMov": 0,
+            "MatrixOP": 0,
+            "MemRead": 494446,
+            "MemWrite": 518148
+          },
+          "output_sha256": "2b0f8ca12fe71d8f65c85895e647fe9ff4987c0c0958ec21324cf7292a4b8e91"
+        },
+        {
+          "cycles": 5944212,
+          "status": 0,
+          "guards": 1,
+          "errors": {
+            "y": 0,
+            "dot": 0,
+            "gate": 0,
+            "rx": 0,
+            "rk": 0
+          },
+          "counts": {
+            "Matrix": 1027,
+            "MatrixMov": 0,
+            "MatrixOP": 0,
+            "MemRead": 494446,
+            "MemWrite": 518148
+          },
+          "output_sha256": "2b0f8ca12fe71d8f65c85895e647fe9ff4987c0c0958ec21324cf7292a4b8e91"
+        }
+      ]
+    }
+  },
+  "options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "provenance": {
+    "simulator_source": "AME_gem5-ca5dfffe0db6327e345c12aa49a080373ff419ee",
+    "gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+    "timed_region": "One complete kernel call between two rdcycle instructions",
+    "lowering": "Standard MLIR for loops and scalar operations; fixed local mapping for the handwritten 4x4 FP32 AME operations",
+    "inputs": {
+      "weight": {
+        "buf0.bin": "59df89f575b3a3d62919f3d8c152f42212df1518fc18e7b788b4b220a82e678c",
+        "buf1.bin": "04fe465ca62456b888892ebe877b3be65aa88f47dde5d8f6fbef3764b7dc4bf5"
+      },
+      "gate": {
+        "buf0.bin": "0415d96dfb65ba9970630e395187bd177772b4087369b34a65b1934ec0cb2978",
+        "buf1.bin": "12d50484a61656c0186af22caa36adb12a3f79e298a245e83df7dc9bf610dd5a",
+        "buf2.bin": "76ddace050193392c514136a0a609729566ffe46f333ac7780c75b42aca81338",
+        "buf3.bin": "d0d0d62c976e205c8ce2f2c822a84e5ba8a75b5222012bc13c48ee0b938618f4"
+      }
+    },
+    "artifacts": {
+      "weight": {
+        "copy": {
+          "full.mlir": "4685b84b99bef31549848ebaefae72e98cb09aae867222004c6691e19f34a26a",
+          "kernel.elf": "464432b359833f81f58d98fbea3794fabd2d60c80e7e738754c07906e793542f"
+        },
+        "direct": {
+          "full.mlir": "47178e3dbcb2507c21d0fe1f7174d1698a83f60ca40b5305755ac0a299879e33",
+          "kernel.elf": "4301939f19ef9cf8af730deb18c6532ab4715273b0bc7a3cabdbdd635c82e3fc"
+        }
+      },
+      "gate": {
+        "spill": {
+          "full.mlir": "8ee6b3e4812ba9d5fe9087ed33aa43d2a0ee41a6e9346dc137dfca1ad4542838",
+          "kernel.elf": "ace6c3e0e5b0c5a022e62ec3b963b2688b08b3f7281cd344fd0a29420ea13b28"
+        },
+        "keep": {
+          "full.mlir": "ac73313569af41c1c2293d2ee6ee0cca148ad35713fecf4bed6f8fe35ab1e4ed",
+          "kernel.elf": "b5470183fa7509933ff9d40aa1b4167b47f938ef3410ef7d39901237ff3a13b4"
+        }
+      }
+    }
+  }
+}

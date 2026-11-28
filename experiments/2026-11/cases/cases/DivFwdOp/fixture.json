@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "9df1976340c706190a38180a27d93cacbc1c09e352fd5ed89dfda32fef641a69",
+  "upstream_test": "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[DivFwdKernel-div-1e-05-1e-05]"
+}

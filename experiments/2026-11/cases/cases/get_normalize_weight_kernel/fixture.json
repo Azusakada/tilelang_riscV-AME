@@ -1,0 +1,31 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out1",
+      "shape": [
+        5
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    },
+    {
+      "name": "out2",
+      "shape": [
+        5,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "bded40a696f761a170c0262b3fb7fb3cd473d37e2c1347a59d2d1551684be17c",
+  "upstream_test": "TileKernels/test_normalize_weight_kernel.py::test_normalize_weight_kernel_runtime_compare",
+  "catalog_item": "TileKernels/get_normalize_weight_kernel",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

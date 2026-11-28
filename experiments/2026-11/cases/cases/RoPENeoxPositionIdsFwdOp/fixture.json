@@ -1,0 +1,21 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        64
+      ],
+      "rtol": 0.0001,
+      "atol": 0.0001
+    }
+  ],
+  "program_id": "10236ac901177060b08150869b5e739b0eb6255ef1a558409caaf269a3512bdd",
+  "upstream_test": "TileOps/test_dropout_rope.py::test_rope_neox_position_ids_float32_runtime_compare",
+  "catalog_item": "TileOps/RoPENeoxPositionIdsFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

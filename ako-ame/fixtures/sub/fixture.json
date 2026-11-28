@@ -1,0 +1,22 @@
+{
+  "source": "baseline.mlir",
+  "backend": "ztt",
+  "upstream_test": "TileOps/test_elementwise_arithmetic.py::test_binary_float32_runtime_compare[SubFwdKernel-sub-1e-06-1e-06]",
+  "program_id": "7e39a08754abf26c29896f5ce36553d1218d24564b602883405bfcfb00bffb39",
+  "seeds": [
+    7,
+    29,
+    101
+  ],
+  "outputs": [
+    {
+      "name": "buffer-2",
+      "shape": [
+        256
+      ],
+      "dtype": "float32",
+      "atol": 1e-06,
+      "rtol": 1e-06
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "a73b2ac238eb9c0a7496881ae078621f42cec9fd05618975e4a58d3fb5b891ce",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[LogFwdKernel-<lambda>-log-1e-05-1e-05]"
+}

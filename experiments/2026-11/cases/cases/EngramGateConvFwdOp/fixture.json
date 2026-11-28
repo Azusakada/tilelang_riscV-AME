@@ -1,0 +1,74 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out6",
+      "shape": [
+        1,
+        4,
+        256
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    },
+    {
+      "name": "out7",
+      "shape": [
+        1,
+        4,
+        256
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    },
+    {
+      "name": "out8",
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    },
+    {
+      "name": "out9",
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    },
+    {
+      "name": "out10",
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    },
+    {
+      "name": "out11",
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "222a1526a727d84ee234f9500b7053733bb69885c8ee24648310730e9e89bf5b",
+  "upstream_test": "TileOps/test_engram.py::test_engram_gate_conv_fwd_float32_runtime_compare",
+  "catalog_item": "TileOps/EngramGateConvFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

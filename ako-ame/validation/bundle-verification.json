@@ -1,0 +1,14 @@
+{
+  "positive": {
+    "cycles": [
+      19057,
+      19057
+    ],
+    "sha256": "a8ef1d7dd69945a0b9c0857600e21d11ef4fd585c2eaf222d615157af094ffc2"
+  },
+  "negative": {
+    "stage": "candidate: gem5 and numerical check",
+    "mismatches": 255
+  },
+  "verified_operators": 145
+}

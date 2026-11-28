@@ -1,0 +1,22 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        4,
+        64
+      ],
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "00ac42cf0d746cabb1064377a089b04e1b2a1acd9a8f200438d46330687aeec8",
+  "upstream_test": "TileKernels/test_norm_fn_kernel.py::test_norm_fn_kernel_runtime_compare",
+  "catalog_item": "TileKernels/_mhc_fn_normw_merge_fwd",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

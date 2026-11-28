@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out2",
+      "shape": [
+        3,
+        4,
+        4
+      ],
+      "dtype": "float32",
+      "rtol": 0.0001,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "5c39a7459057f87b98177ef2316ff5d9388e4c69669fe55560803d253ff3d3ae",
+  "upstream_test": "TileKernels/test_mhc_backward.py::test_sinkhorn_backward[1]",
+  "catalog_item": "TileKernels/_mhc_sinkhorn_bwd",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

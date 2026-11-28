@@ -1,0 +1,23 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out3",
+      "shape": [
+        1,
+        2,
+        16
+      ],
+      "dtype": "float32",
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "f09cca50b118d01e2839d4943a59f1cc713749f89cf744f7d7ac5f0ab3decaee",
+  "upstream_test": "TileOps/test_gqa_decode.py::test_gqa_decode_no_split_float32_runtime_compare",
+  "catalog_item": "TileOps/GQADenseFwdOp",
+  "attribution": "已有唯一程序归属及精确测试标识",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

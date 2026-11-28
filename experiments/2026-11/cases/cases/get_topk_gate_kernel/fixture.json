@@ -1,0 +1,22 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out1",
+      "shape": [
+        5,
+        2
+      ],
+      "dtype": "int64",
+      "rtol": 0.0,
+      "atol": 0.0
+    }
+  ],
+  "program_id": "8f6c8650b9bf928b9673916fa3bb2fa9fab5412942975f52717206f08c52a5df",
+  "upstream_test": "TileKernels/test_topk_gate_kernel.py::test_topk_gate_kernel_runtime_compare",
+  "catalog_item": "TileKernels/get_topk_gate_kernel",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

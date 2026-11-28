@@ -1,0 +1,22 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out3",
+      "shape": [
+        3,
+        256
+      ],
+      "dtype": "float32",
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "49020f47fb827f5d6b819b9b4fd84d55e891a41a9e3c99523529166acdd58ddb",
+  "upstream_test": "TileKernels/test_reduce_fused_kernel.py::test_reduce_fused_kernel_runtime_compare",
+  "catalog_item": "TileKernels/get_reduce_fused_kernel",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "范围分析与循环不变量外提",
+  "oracle": "independent complete upstream expected tensors, original argument order and concrete dense strides"
+}

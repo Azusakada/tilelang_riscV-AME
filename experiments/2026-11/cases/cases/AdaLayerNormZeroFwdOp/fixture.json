@@ -1,0 +1,22 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float16",
+      "shape": [
+        3,
+        19
+      ],
+      "rtol": 0.02,
+      "atol": 0.003
+    }
+  ],
+  "program_id": "fe798167b65feebd87eb1a70b978b95e9961207410f5a3e348c284e73b405a57",
+  "upstream_test": "TileOps/test_ada_layer_norm_zero.py::test_ada_layer_norm_zero_runtime_compare[19-dtype0]",
+  "catalog_item": "TileOps/AdaLayerNormZeroFwdOp",
+  "attribution": "上游测试中的算子类或工厂",
+  "hypothesis": "对同一份 MLIR 做范围分析与循环不变量外提",
+  "oracle": "pinned upstream torch.testing.assert_close expected tensor; actual produced separately by gem5"
+}

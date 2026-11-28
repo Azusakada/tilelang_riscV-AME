@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        256
+      ],
+      "rtol": 1e-06,
+      "atol": 1e-06
+    }
+  ],
+  "program_id": "021261940ab959b116e1265d9adbda801ea4ef474fa441bf98e3f508f77a031b",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[RoundFwdKernel-<lambda>-round-1e-06-1e-06]"
+}

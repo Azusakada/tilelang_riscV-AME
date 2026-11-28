@@ -1,5 +1,7 @@
 # tilelang_riscV-AME
 
+[2026 年 11 月算子代码与实验记录](experiments/2026-11/README.md)
+
 ## TileLang 到 RISC-V AME v0.6 的算子实验
 
 本仓库保存 Engram 融合权重、门控算子的编译器修改，以及扩展算子覆盖率的工作。历史路径沿用原型目录名，方便与已验证的产物对应。

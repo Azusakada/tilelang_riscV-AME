@@ -1,0 +1,17 @@
+{
+  "backend": "ztt",
+  "source": "baseline.mlir",
+  "outputs": [
+    {
+      "name": "out",
+      "dtype": "float32",
+      "shape": [
+        257
+      ],
+      "rtol": 1e-05,
+      "atol": 1e-05
+    }
+  ],
+  "program_id": "f5efe615bd02d89d2a822bc84bca19367a239b5dc509a3ebfa05dc75f12dc5c5",
+  "upstream_test": "TileOps/test_elementwise_activations.py::test_unary_float32_runtime_compare[SigmoidFwdKernel-<lambda>-sigmoid-1e-05-1e-05]"
+}

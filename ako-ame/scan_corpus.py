@@ -23,7 +23,7 @@ def main():
     tools=paths(ROOT)
     env=dict(os.environ)
     loader='DYLD_LIBRARY_PATH' if sys.platform=='darwin' else 'LD_LIBRARY_PATH'
-    env[loader]=os.pathsep.join(filter(None,[str(tools['llvm'].parent/'lib'),os.getenv('AME_MLIR_LIB','/private/tmp/engram-mlir-20-lib/lib'),env.get(loader)]))
+    env[loader]=os.pathsep.join(filter(None,[str(tools['llvm'].parent/'lib'),os.getenv('AME_MLIR_LIB',str(tools['mlir'].parent/'lib')),env.get(loader)]))
     def compile_program(key):
         src=args.corpus/key/'structured.mlir'
         if not src.is_file():

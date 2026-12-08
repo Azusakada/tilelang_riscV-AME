@@ -23,7 +23,7 @@ Agent 直接读工作区里的文件。AGENTS.md 指向实验步骤，source/bas
 
 ## 换算子时谁做什么
 
-内置算例为 transpose、prefix、gate、weight、add、sub、mul、neg、gemm、rms_norm。prefix 测按行前缀和，gate 测前向。加减乘、取负、GEMM、RMSNorm 来自 TileLang-RISCV 实际生成的结构化 MLIR，带三组输入和独立参考输出。转置和前缀和使用一组确定性输入，转置核对完整输出的每个位。两个 Engram 沿用其已有测试数据和容差。
+内置算例为 transpose、prefix、gate、gate_backward、weight、add、sub、mul、neg、gemm、rms_norm。prefix 测按行前缀和，gate 和 gate_backward 分别测试前向和反向。加减乘、取负、GEMM、RMSNorm 来自 TileLang-RISCV 实际生成的结构化 MLIR，带三组输入和独立参考输出。转置和前缀和使用一组确定性输入，转置核对完整输出的每个位。Engram 使用固定测试输入。各算例的参考输出类型和容差见对应的 fixture.json。
 
 接入新算子时，可以复制一个最接近的 fixtures 子目录。提供 baseline.mlir、fixture.json、driver.c（或目标平台 driver.o）、测试输入和每个输出对应的 .torch 原始字节。单组参考输出放算例目录，多组按 seeds 的值建子目录。驱动为每个输入输出 3 个小端 uint64，依次为完整调用周期、AME 状态、保护区检查结果，后面紧跟该输入的各输出张量。若有独立分块 C 对照，提供相同函数接口的 reference.c 即可。外部目录和共享算例目录都能接入。
 
@@ -50,9 +50,11 @@ validate.py 从算例源码重跑正确候选和故意改错的候选。两个 c
 | AME_LLVM_BIN | 含 llc 和 llvm-mc 的目录 |
 | AME_MLIR_BIN | 含 mlir-opt 和 mlir-translate 的目录 |
 | AME_MLIR_LIB | MLIR 工具需要的动态库目录（系统已配置时可省略） |
+| AME_CLANG | clang 可执行路径（默认优先使用 AME_MLIR_BIN 同目录的 clang） |
+| AME_LLD_LIB | ld.lld 所需的额外动态库目录（可省略） |
 | AME_LLD | ld.lld 程序（也可在 PATH 中查找） |
 | AME_PICOLIBC_LIB | RISC-V 目标的 libc.a 和 libm.a 所在目录 |
 | AME_LINK_SCRIPT | 裸机链接脚本，默认取模拟器 example/common/link.ld |
 
-clang 需在 PATH 中。实验用 AME_gem5 版本 ca5dfffe0db6327e345c12aa49a080373ff419ee。固定设备配置为 Minor CPU、矩阵操作延迟 16、向量操作延迟 6。doctor 检查路径，真正能否运行以首次 bench 为准。复用原实验目录时也支持设置 AME_LAB_ROOT，自动定位原目录中的工具。
+建议将 AME_MLIR_BIN 和 AME_LLVM_BIN 指向同一版本的 LLVM/MLIR。Mac 复跑使用 LLVM 23 的 MLIR、LLVM IR 生成和汇编工具。实验用 AME_gem5 版本 ca5dfffe0db6327e345c12aa49a080373ff419ee。固定设备配置为 Minor CPU、矩阵操作延迟 16、向量操作延迟 6。doctor 检查路径，真正能否运行以首次 bench 为准。复用原实验目录时也支持设置 AME_LAB_ROOT，自动定位原目录中的工具。
 

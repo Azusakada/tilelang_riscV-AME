@@ -1,0 +1,955 @@
+{
+  "recorded_on": "2026-12-06",
+  "comparison": "same RISC-V ELF on SG2044 and Mac",
+  "mac_gem5_sha256": "43cb7460497e39526d41caf9556e8d906b99af31578403e018cf3a5b2c9a7532",
+  "config_sha256": "8f7b55f8c97f2eb1163e8c97219826b86423badf08f68b5428bf89bc04c347a6",
+  "simulator_options": [
+    "--cpu=minor",
+    "--matrix-op-lat=16",
+    "--vector-op-lat=6"
+  ],
+  "results": [
+    {
+      "case": "weight",
+      "variant": "baseline",
+      "source_run": "20261205-205311-d2lps6i4",
+      "elf_sha256": "4dba43605c51f538ecee87e65e149a293e8e1665f198533fd4f198a15815ca58",
+      "sg2044_gem5_sha256": "e8bb6e2dd1def07bbc4019ab149008ba6c8b45286325ff81e2ef4c37528005bb",
+      "repeats": [
+        {
+          "mac": {
+            "cycles": 210991,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "weight": {
+                "output_errors": 0,
+                "sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "reference_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "bitwise_reference": true
+              }
+            },
+            "guest_sha256": "7d299634a65cfea1ba8603a65fcbb2d34c6fc002f785102adf86b3a1dcf5cef0",
+            "matrix_counters": {
+              "Matrix": 67,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 210991,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "weight": {
+                "output_errors": 0,
+                "sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "reference_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "bitwise_reference": true
+              }
+            },
+            "guest_sha256": "7d299634a65cfea1ba8603a65fcbb2d34c6fc002f785102adf86b3a1dcf5cef0",
+            "matrix_counters": {
+              "Matrix": 67,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        },
+        {
+          "mac": {
+            "cycles": 210991,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "weight": {
+                "output_errors": 0,
+                "sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "reference_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "bitwise_reference": true
+              }
+            },
+            "guest_sha256": "7d299634a65cfea1ba8603a65fcbb2d34c6fc002f785102adf86b3a1dcf5cef0",
+            "matrix_counters": {
+              "Matrix": 67,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 210991,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "weight": {
+                "output_errors": 0,
+                "sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "reference_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "bitwise_reference": true
+              }
+            },
+            "guest_sha256": "7d299634a65cfea1ba8603a65fcbb2d34c6fc002f785102adf86b3a1dcf5cef0",
+            "matrix_counters": {
+              "Matrix": 67,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        }
+      ]
+    },
+    {
+      "case": "weight",
+      "variant": "candidate",
+      "source_run": "20261205-205311-d2lps6i4",
+      "elf_sha256": "4a0f70bfb29e6f19c95cc02e30dd0b11f902ffa9496570f4720e1372484be8dc",
+      "sg2044_gem5_sha256": "e8bb6e2dd1def07bbc4019ab149008ba6c8b45286325ff81e2ef4c37528005bb",
+      "repeats": [
+        {
+          "mac": {
+            "cycles": 13358,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "weight": {
+                "output_errors": 0,
+                "sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "reference_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "bitwise_reference": true
+              }
+            },
+            "guest_sha256": "d61226639c2b84cef1e1b08dd9db91eb1ce5568d3642db459e57493fe4829408",
+            "matrix_counters": {
+              "Matrix": 57,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 13358,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "weight": {
+                "output_errors": 0,
+                "sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "reference_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "bitwise_reference": true
+              }
+            },
+            "guest_sha256": "d61226639c2b84cef1e1b08dd9db91eb1ce5568d3642db459e57493fe4829408",
+            "matrix_counters": {
+              "Matrix": 57,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        },
+        {
+          "mac": {
+            "cycles": 13358,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "weight": {
+                "output_errors": 0,
+                "sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "reference_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "bitwise_reference": true
+              }
+            },
+            "guest_sha256": "d61226639c2b84cef1e1b08dd9db91eb1ce5568d3642db459e57493fe4829408",
+            "matrix_counters": {
+              "Matrix": 57,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 13358,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "weight": {
+                "output_errors": 0,
+                "sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "reference_sha256": "ba9db116e1e94607ce85bd27a92f5fc562a877edba9ea59ef0de01a2987bbcbb",
+                "bitwise_reference": true
+              }
+            },
+            "guest_sha256": "d61226639c2b84cef1e1b08dd9db91eb1ce5568d3642db459e57493fe4829408",
+            "matrix_counters": {
+              "Matrix": 57,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        }
+      ]
+    },
+    {
+      "case": "gate",
+      "variant": "baseline",
+      "source_run": "20261205-223109-ick6jqqp",
+      "elf_sha256": "510557dfec9e8d2e490d3302c1756ac4eace8701fdb6d8b10b676df475a68a64",
+      "sg2044_gem5_sha256": "e8bb6e2dd1def07bbc4019ab149008ba6c8b45286325ff81e2ef4c37528005bb",
+      "repeats": [
+        {
+          "mac": {
+            "cycles": 5905352,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "y": {
+                "output_errors": 0,
+                "sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "reference_sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "bitwise_reference": true
+              },
+              "dot": {
+                "output_errors": 0,
+                "sha256": "129e1bbbfa36874f33cb0c959c0e592df74eb2029187071068a8eae80bfe23f5",
+                "reference_sha256": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+                "bitwise_reference": false
+              },
+              "gate": {
+                "output_errors": 0,
+                "sha256": "1f9ba5718271613c0de573475c70b292018e0bfe21d8b4823d43d85e7dcbea58",
+                "reference_sha256": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+                "bitwise_reference": false
+              },
+              "rx": {
+                "output_errors": 0,
+                "sha256": "529469625bcf73b0943acbe265bcbcf35d0b22a989234735d1e42bbf1547b699",
+                "reference_sha256": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+                "bitwise_reference": false
+              },
+              "rk": {
+                "output_errors": 0,
+                "sha256": "79b7a04e5c76128b4a91ae1d293be0d2cbf5de3450fe584b48db3e23228f9bdf",
+                "reference_sha256": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "a460d73f326c0bf6d63b4f6018e34f13f927116cc1e4abefcbd81131fad5f1cb",
+            "matrix_counters": {
+              "Matrix": 1027,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 5905352,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "y": {
+                "output_errors": 0,
+                "sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "reference_sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "bitwise_reference": true
+              },
+              "dot": {
+                "output_errors": 0,
+                "sha256": "129e1bbbfa36874f33cb0c959c0e592df74eb2029187071068a8eae80bfe23f5",
+                "reference_sha256": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+                "bitwise_reference": false
+              },
+              "gate": {
+                "output_errors": 0,
+                "sha256": "1f9ba5718271613c0de573475c70b292018e0bfe21d8b4823d43d85e7dcbea58",
+                "reference_sha256": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+                "bitwise_reference": false
+              },
+              "rx": {
+                "output_errors": 0,
+                "sha256": "529469625bcf73b0943acbe265bcbcf35d0b22a989234735d1e42bbf1547b699",
+                "reference_sha256": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+                "bitwise_reference": false
+              },
+              "rk": {
+                "output_errors": 0,
+                "sha256": "79b7a04e5c76128b4a91ae1d293be0d2cbf5de3450fe584b48db3e23228f9bdf",
+                "reference_sha256": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "a460d73f326c0bf6d63b4f6018e34f13f927116cc1e4abefcbd81131fad5f1cb",
+            "matrix_counters": {
+              "Matrix": 1027,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        },
+        {
+          "mac": {
+            "cycles": 5905352,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "y": {
+                "output_errors": 0,
+                "sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "reference_sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "bitwise_reference": true
+              },
+              "dot": {
+                "output_errors": 0,
+                "sha256": "129e1bbbfa36874f33cb0c959c0e592df74eb2029187071068a8eae80bfe23f5",
+                "reference_sha256": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+                "bitwise_reference": false
+              },
+              "gate": {
+                "output_errors": 0,
+                "sha256": "1f9ba5718271613c0de573475c70b292018e0bfe21d8b4823d43d85e7dcbea58",
+                "reference_sha256": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+                "bitwise_reference": false
+              },
+              "rx": {
+                "output_errors": 0,
+                "sha256": "529469625bcf73b0943acbe265bcbcf35d0b22a989234735d1e42bbf1547b699",
+                "reference_sha256": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+                "bitwise_reference": false
+              },
+              "rk": {
+                "output_errors": 0,
+                "sha256": "79b7a04e5c76128b4a91ae1d293be0d2cbf5de3450fe584b48db3e23228f9bdf",
+                "reference_sha256": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "a460d73f326c0bf6d63b4f6018e34f13f927116cc1e4abefcbd81131fad5f1cb",
+            "matrix_counters": {
+              "Matrix": 1027,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 5905352,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "y": {
+                "output_errors": 0,
+                "sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "reference_sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "bitwise_reference": true
+              },
+              "dot": {
+                "output_errors": 0,
+                "sha256": "129e1bbbfa36874f33cb0c959c0e592df74eb2029187071068a8eae80bfe23f5",
+                "reference_sha256": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+                "bitwise_reference": false
+              },
+              "gate": {
+                "output_errors": 0,
+                "sha256": "1f9ba5718271613c0de573475c70b292018e0bfe21d8b4823d43d85e7dcbea58",
+                "reference_sha256": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+                "bitwise_reference": false
+              },
+              "rx": {
+                "output_errors": 0,
+                "sha256": "529469625bcf73b0943acbe265bcbcf35d0b22a989234735d1e42bbf1547b699",
+                "reference_sha256": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+                "bitwise_reference": false
+              },
+              "rk": {
+                "output_errors": 0,
+                "sha256": "79b7a04e5c76128b4a91ae1d293be0d2cbf5de3450fe584b48db3e23228f9bdf",
+                "reference_sha256": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "a460d73f326c0bf6d63b4f6018e34f13f927116cc1e4abefcbd81131fad5f1cb",
+            "matrix_counters": {
+              "Matrix": 1027,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        }
+      ]
+    },
+    {
+      "case": "gate",
+      "variant": "candidate",
+      "source_run": "20261205-223109-ick6jqqp",
+      "elf_sha256": "64162cffea4687e9f72abdd5e04f2ea55d1bb608e9275fdb90699fd165a0956d",
+      "sg2044_gem5_sha256": "e8bb6e2dd1def07bbc4019ab149008ba6c8b45286325ff81e2ef4c37528005bb",
+      "repeats": [
+        {
+          "mac": {
+            "cycles": 134013,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "y": {
+                "output_errors": 0,
+                "sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "reference_sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "bitwise_reference": true
+              },
+              "dot": {
+                "output_errors": 0,
+                "sha256": "fd805ece8914b0408e915f8ad1d9993cb242c783dda54f1527e512c691d2bc1a",
+                "reference_sha256": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+                "bitwise_reference": false
+              },
+              "gate": {
+                "output_errors": 0,
+                "sha256": "e5580f2197403364948d27d8ac5897f82d455de924ff9def0f9557fd7a6fbfb6",
+                "reference_sha256": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+                "bitwise_reference": false
+              },
+              "rx": {
+                "output_errors": 0,
+                "sha256": "ef32a5e98600dd8d4a01763b7334807a80fd24ee04edd04f83b6e0c056734c54",
+                "reference_sha256": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+                "bitwise_reference": false
+              },
+              "rk": {
+                "output_errors": 0,
+                "sha256": "2e4637edef62a7d7594c541805ed9fc5911b79f0cc3f00bf25f4669da8f805ac",
+                "reference_sha256": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "a034f7fccd7a4a6c10401f805f20b150681a49c013bac706cc0f7b4e1d867dc9",
+            "matrix_counters": {
+              "Matrix": 803,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 134013,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "y": {
+                "output_errors": 0,
+                "sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "reference_sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "bitwise_reference": true
+              },
+              "dot": {
+                "output_errors": 0,
+                "sha256": "fd805ece8914b0408e915f8ad1d9993cb242c783dda54f1527e512c691d2bc1a",
+                "reference_sha256": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+                "bitwise_reference": false
+              },
+              "gate": {
+                "output_errors": 0,
+                "sha256": "e5580f2197403364948d27d8ac5897f82d455de924ff9def0f9557fd7a6fbfb6",
+                "reference_sha256": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+                "bitwise_reference": false
+              },
+              "rx": {
+                "output_errors": 0,
+                "sha256": "ef32a5e98600dd8d4a01763b7334807a80fd24ee04edd04f83b6e0c056734c54",
+                "reference_sha256": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+                "bitwise_reference": false
+              },
+              "rk": {
+                "output_errors": 0,
+                "sha256": "2e4637edef62a7d7594c541805ed9fc5911b79f0cc3f00bf25f4669da8f805ac",
+                "reference_sha256": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "a034f7fccd7a4a6c10401f805f20b150681a49c013bac706cc0f7b4e1d867dc9",
+            "matrix_counters": {
+              "Matrix": 803,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        },
+        {
+          "mac": {
+            "cycles": 134013,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "y": {
+                "output_errors": 0,
+                "sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "reference_sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "bitwise_reference": true
+              },
+              "dot": {
+                "output_errors": 0,
+                "sha256": "fd805ece8914b0408e915f8ad1d9993cb242c783dda54f1527e512c691d2bc1a",
+                "reference_sha256": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+                "bitwise_reference": false
+              },
+              "gate": {
+                "output_errors": 0,
+                "sha256": "e5580f2197403364948d27d8ac5897f82d455de924ff9def0f9557fd7a6fbfb6",
+                "reference_sha256": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+                "bitwise_reference": false
+              },
+              "rx": {
+                "output_errors": 0,
+                "sha256": "ef32a5e98600dd8d4a01763b7334807a80fd24ee04edd04f83b6e0c056734c54",
+                "reference_sha256": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+                "bitwise_reference": false
+              },
+              "rk": {
+                "output_errors": 0,
+                "sha256": "2e4637edef62a7d7594c541805ed9fc5911b79f0cc3f00bf25f4669da8f805ac",
+                "reference_sha256": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "a034f7fccd7a4a6c10401f805f20b150681a49c013bac706cc0f7b4e1d867dc9",
+            "matrix_counters": {
+              "Matrix": 803,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 134013,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "y": {
+                "output_errors": 0,
+                "sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "reference_sha256": "2fa487a299be1936e67f9a16ecd78f172335c816d57b0f6a477d56fdb76b59ea",
+                "bitwise_reference": true
+              },
+              "dot": {
+                "output_errors": 0,
+                "sha256": "fd805ece8914b0408e915f8ad1d9993cb242c783dda54f1527e512c691d2bc1a",
+                "reference_sha256": "2e1a90be37dbd730f3c4f14b8851014999a1b771f0a691b8b9d84e5d23aabd71",
+                "bitwise_reference": false
+              },
+              "gate": {
+                "output_errors": 0,
+                "sha256": "e5580f2197403364948d27d8ac5897f82d455de924ff9def0f9557fd7a6fbfb6",
+                "reference_sha256": "6a62f9511c75348d55a4cae689bd280e6ba4ddabdf28e32782aec70a459628cd",
+                "bitwise_reference": false
+              },
+              "rx": {
+                "output_errors": 0,
+                "sha256": "ef32a5e98600dd8d4a01763b7334807a80fd24ee04edd04f83b6e0c056734c54",
+                "reference_sha256": "d3e460feff367a2fbf4d1615666e936a57e77bbdd4622e2030f1f7218ccfc84d",
+                "bitwise_reference": false
+              },
+              "rk": {
+                "output_errors": 0,
+                "sha256": "2e4637edef62a7d7594c541805ed9fc5911b79f0cc3f00bf25f4669da8f805ac",
+                "reference_sha256": "04abd24325f67ff551b45f9356e6bb16e2c32e7d64858a2921e3e78f20868a22",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "a034f7fccd7a4a6c10401f805f20b150681a49c013bac706cc0f7b4e1d867dc9",
+            "matrix_counters": {
+              "Matrix": 803,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        }
+      ]
+    },
+    {
+      "case": "gate_backward",
+      "variant": "baseline",
+      "source_run": "20261206-121241-nnky3l4v",
+      "elf_sha256": "aa5fce516118bc12fdb57707e5930d58451cea73e2a757624e6312d51ff3d8bf",
+      "sg2044_gem5_sha256": "e8bb6e2dd1def07bbc4019ab149008ba6c8b45286325ff81e2ef4c37528005bb",
+      "repeats": [
+        {
+          "mac": {
+            "cycles": 19856710,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "dx": {
+                "output_errors": 0,
+                "sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "reference_sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "bitwise_reference": true
+              },
+              "dk": {
+                "output_errors": 0,
+                "sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "reference_sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "bitwise_reference": true
+              },
+              "dv": {
+                "output_errors": 0,
+                "sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "reference_sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "bitwise_reference": true
+              },
+              "dw_by_block": {
+                "output_errors": 0,
+                "sha256": "6e512183aa1c39663e8bb219a345f1b927056c75fe4f90b7da3821c992facddf",
+                "reference_sha256": "a68e1974b1aecc5353916155d753ef2b411eb4047f7e1e75dff39b53137f7059",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "7ccd0ea732cdb1503c84d5f6576b4ce0b1c2a938540e1827de78744b02360819",
+            "matrix_counters": {
+              "Matrix": 515,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 19856710,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "dx": {
+                "output_errors": 0,
+                "sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "reference_sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "bitwise_reference": true
+              },
+              "dk": {
+                "output_errors": 0,
+                "sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "reference_sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "bitwise_reference": true
+              },
+              "dv": {
+                "output_errors": 0,
+                "sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "reference_sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "bitwise_reference": true
+              },
+              "dw_by_block": {
+                "output_errors": 0,
+                "sha256": "6e512183aa1c39663e8bb219a345f1b927056c75fe4f90b7da3821c992facddf",
+                "reference_sha256": "a68e1974b1aecc5353916155d753ef2b411eb4047f7e1e75dff39b53137f7059",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "7ccd0ea732cdb1503c84d5f6576b4ce0b1c2a938540e1827de78744b02360819",
+            "matrix_counters": {
+              "Matrix": 515,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        },
+        {
+          "mac": {
+            "cycles": 19856710,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "dx": {
+                "output_errors": 0,
+                "sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "reference_sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "bitwise_reference": true
+              },
+              "dk": {
+                "output_errors": 0,
+                "sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "reference_sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "bitwise_reference": true
+              },
+              "dv": {
+                "output_errors": 0,
+                "sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "reference_sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "bitwise_reference": true
+              },
+              "dw_by_block": {
+                "output_errors": 0,
+                "sha256": "6e512183aa1c39663e8bb219a345f1b927056c75fe4f90b7da3821c992facddf",
+                "reference_sha256": "a68e1974b1aecc5353916155d753ef2b411eb4047f7e1e75dff39b53137f7059",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "7ccd0ea732cdb1503c84d5f6576b4ce0b1c2a938540e1827de78744b02360819",
+            "matrix_counters": {
+              "Matrix": 515,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 19856710,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "dx": {
+                "output_errors": 0,
+                "sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "reference_sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "bitwise_reference": true
+              },
+              "dk": {
+                "output_errors": 0,
+                "sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "reference_sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "bitwise_reference": true
+              },
+              "dv": {
+                "output_errors": 0,
+                "sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "reference_sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "bitwise_reference": true
+              },
+              "dw_by_block": {
+                "output_errors": 0,
+                "sha256": "6e512183aa1c39663e8bb219a345f1b927056c75fe4f90b7da3821c992facddf",
+                "reference_sha256": "a68e1974b1aecc5353916155d753ef2b411eb4047f7e1e75dff39b53137f7059",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "7ccd0ea732cdb1503c84d5f6576b4ce0b1c2a938540e1827de78744b02360819",
+            "matrix_counters": {
+              "Matrix": 515,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        }
+      ]
+    },
+    {
+      "case": "gate_backward",
+      "variant": "candidate",
+      "source_run": "20261206-121241-nnky3l4v",
+      "elf_sha256": "68f72fd83ac1bbf415877661ce94647185761ebb7c074a8b3e4b2b1a379b5621",
+      "sg2044_gem5_sha256": "e8bb6e2dd1def07bbc4019ab149008ba6c8b45286325ff81e2ef4c37528005bb",
+      "repeats": [
+        {
+          "mac": {
+            "cycles": 449529,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "dx": {
+                "output_errors": 0,
+                "sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "reference_sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "bitwise_reference": true
+              },
+              "dk": {
+                "output_errors": 0,
+                "sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "reference_sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "bitwise_reference": true
+              },
+              "dv": {
+                "output_errors": 0,
+                "sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "reference_sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "bitwise_reference": true
+              },
+              "dw_by_block": {
+                "output_errors": 0,
+                "sha256": "12ea890c0cbf1fae3aa37c9dc5d990366a720724c694192acb893a472878ba7e",
+                "reference_sha256": "a68e1974b1aecc5353916155d753ef2b411eb4047f7e1e75dff39b53137f7059",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "074e5f5a987ff79e9e00943d4b41d47901d3313942a4a3b265ff17381eedaa2d",
+            "matrix_counters": {
+              "Matrix": 2572,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 449529,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "dx": {
+                "output_errors": 0,
+                "sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "reference_sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "bitwise_reference": true
+              },
+              "dk": {
+                "output_errors": 0,
+                "sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "reference_sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "bitwise_reference": true
+              },
+              "dv": {
+                "output_errors": 0,
+                "sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "reference_sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "bitwise_reference": true
+              },
+              "dw_by_block": {
+                "output_errors": 0,
+                "sha256": "12ea890c0cbf1fae3aa37c9dc5d990366a720724c694192acb893a472878ba7e",
+                "reference_sha256": "a68e1974b1aecc5353916155d753ef2b411eb4047f7e1e75dff39b53137f7059",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "074e5f5a987ff79e9e00943d4b41d47901d3313942a4a3b265ff17381eedaa2d",
+            "matrix_counters": {
+              "Matrix": 2572,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        },
+        {
+          "mac": {
+            "cycles": 449529,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "dx": {
+                "output_errors": 0,
+                "sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "reference_sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "bitwise_reference": true
+              },
+              "dk": {
+                "output_errors": 0,
+                "sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "reference_sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "bitwise_reference": true
+              },
+              "dv": {
+                "output_errors": 0,
+                "sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "reference_sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "bitwise_reference": true
+              },
+              "dw_by_block": {
+                "output_errors": 0,
+                "sha256": "12ea890c0cbf1fae3aa37c9dc5d990366a720724c694192acb893a472878ba7e",
+                "reference_sha256": "a68e1974b1aecc5353916155d753ef2b411eb4047f7e1e75dff39b53137f7059",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "074e5f5a987ff79e9e00943d4b41d47901d3313942a4a3b265ff17381eedaa2d",
+            "matrix_counters": {
+              "Matrix": 2572,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "sg2044": {
+            "cycles": 449529,
+            "status": 0,
+            "guard_ok": 1,
+            "outputs": {
+              "dx": {
+                "output_errors": 0,
+                "sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "reference_sha256": "dfff253f9c39bd342d050ca21c740ef8d370cee1514c03e977f547f19c3b8f12",
+                "bitwise_reference": true
+              },
+              "dk": {
+                "output_errors": 0,
+                "sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "reference_sha256": "b1155c0dd93e05dd514c313d8f3cab0bea484d91ace47f2178fb9558858da3f0",
+                "bitwise_reference": true
+              },
+              "dv": {
+                "output_errors": 0,
+                "sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "reference_sha256": "6abdde4fdefde3feb75256c9504a35c2e720fd6a60f5c4603874d9b984ae5a04",
+                "bitwise_reference": true
+              },
+              "dw_by_block": {
+                "output_errors": 0,
+                "sha256": "12ea890c0cbf1fae3aa37c9dc5d990366a720724c694192acb893a472878ba7e",
+                "reference_sha256": "a68e1974b1aecc5353916155d753ef2b411eb4047f7e1e75dff39b53137f7059",
+                "bitwise_reference": false
+              }
+            },
+            "guest_sha256": "074e5f5a987ff79e9e00943d4b41d47901d3313942a4a3b265ff17381eedaa2d",
+            "matrix_counters": {
+              "Matrix": 2572,
+              "MatrixMov": 0,
+              "MatrixOP": 0
+            },
+            "bad_address_read_warnings": 0,
+            "correct": true
+          },
+          "cycle_delta": 0,
+          "identical": true
+        }
+      ]
+    }
+  ]
+}

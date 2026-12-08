@@ -4,3 +4,7 @@ __pycache__/
 .venv/
 venv/
 *.sock
+
+# Local benchmark workspaces and simulator outputs
+/runs/
+/m5out/

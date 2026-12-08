@@ -22,11 +22,36 @@ import ztt_lower
 import workspace
 
 PROJECT = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get('AME_LAB_ROOT', PROJECT.parents[1])).resolve()
+ROOT = Path(os.environ.get('AME_LAB_ROOT', PROJECT.parent)).resolve()
 ARCHIVE = PROJECT/'fixtures'
 CONFIG = ['--cpu=minor','--matrix-op-lat=16','--vector-op-lat=6']
 PRE='canonicalize,cse,func.func(convert-linalg-to-loops),canonicalize,cse'
 PIPELINE='convert-scf-to-cf,expand-strided-metadata,lower-affine,finalize-memref-to-llvm,arith-expand,convert-math-to-libm,convert-math-to-llvm,convert-arith-to-llvm,convert-func-to-llvm,convert-cf-to-llvm,reconcile-unrealized-casts'
+
+
+# mlir-opt prints a definition's complete signature on one line, even when the
+# original had comments, aliases or multiline arguments. Declarations have no body.
+FUNCTION_HEADER = re.compile(
+    r'^ *func\.func\s+(?:(?P<visibility>private|public|nested)\s+)?@(?P<name>[\w.$-]+)'
+    r'\((?P<args>[^\n]*?)\)(?: -> (?P<result>[^\n]*?))?'
+    r'(?: attributes \{(?P<attrs>[^\n]*)\})? (?P<body>\{)$', re.M)
+
+
+def has_c_interface(header):
+    return re.search(r'(?:^|, )llvm\.emit_c_interface(?:,|$)', header['attrs'] or '') is not None
+
+
+def request_entry_interface(parsed, entry):
+    for header in FUNCTION_HEADER.finditer(parsed):
+        if header['name'] == entry:
+            if has_c_interface(header):
+                return parsed
+            if header['attrs'] is None:
+                pos, insertion = header.start('body'), 'attributes {llvm.emit_c_interface} '
+            else:
+                pos, insertion = header.start('attrs'), 'llvm.emit_c_interface, '
+            return parsed[:pos] + insertion + parsed[pos:]
+    raise ValueError(f'no func.func definition for fixture entry @{entry}')
 
 
 def prepare_host(run, mlir, src, folder):
@@ -35,7 +60,6 @@ def prepare_host(run, mlir, src, folder):
     loops=(folder/'loops.mlir').read_text()
     (folder/'legal.mlir').write_text(_legalize_unsupported_math_ops_for_riscv(_legalize_low_precision_conversions_for_riscv(loops)))
     return folder/'legal.mlir'
-
 
 
 def digest(p):
@@ -50,11 +74,14 @@ def evaluate(case, folder, report, data, backend):
     cfg,gem5,mlir=tools['config'],tools['gem5'],tools['mlir']
     optimizer=Path(os.getenv('AME_NATIVE_OPT',mlir/'mlir-opt')) if backend=='native' else mlir/'mlir-opt'
     translator=Path(os.getenv('AME_NATIVE_TRANSLATE',mlir/'mlir-translate')) if backend=='native' else mlir/'mlir-translate'
-    libs=os.getenv('AME_MLIR_LIB','/private/tmp/engram-mlir-20-lib/lib')
+    libs=os.getenv('AME_MLIR_LIB',str(mlir.parent/'lib'))
     env=dict(os.environ)
+    env['PATH']=os.pathsep.join(filter(None,[str(mlir),env.get('PATH')]))
     loader='DYLD_LIBRARY_PATH' if sys.platform=='darwin' else 'LD_LIBRARY_PATH'
-    env[loader]=os.pathsep.join(filter(None,[str(tools['llvm'].parent/'lib'),libs,env.get(loader)]))
-    run,obj,c_object,assemble=lab.compiler_tools(tools['llvm'],cfg.parent/'common',env)
+    # ld.lld's own libraries come from a different prefix than llc, and macOS
+    # strips DYLD_* variables when exec'ing the system python, so name them here.
+    env[loader]=os.pathsep.join(filter(None,[tools['lld_lib'],str(tools['llvm'].parent/'lib'),libs,env.get(loader)]))
+    run,obj,c_object,assemble=lab.compiler_tools(tools['llvm'],cfg.parent/'common',env,clang=tools['clang'])
     shared=support=ARCHIVE
     libc=tools['libc']
     manifest=json.loads((data/'fixture.json').read_text())
@@ -72,6 +99,7 @@ def evaluate(case, folder, report, data, backend):
         row={'cycles':[]}
         report['variants'][variant]=row
         asm=''
+        inline_instructions=[]
         if variant=='reference':
             d.mkdir()
             shutil.copyfile(reference,d/'reference.c')
@@ -85,15 +113,21 @@ def evaluate(case, folder, report, data, backend):
             report['stage']=variant+': parse and lower'
             run(optimizer,*dialects,'--allow-unregistered-dialect',src,'-o',d/'parsed.mlir')
             parsed=(d/'parsed.mlir').read_text()
+            if 'entry' in manifest:
+                parsed=request_entry_interface(parsed,manifest['entry'])
             row['static_operations']=dict(Counter(re.findall(r'\b(?:scf\.(?:for|parallel|if)|memref\.(?:load|store|copy)|(?:bosc_ame|ame)\.[\w.]+)(?=\b)',parsed)))
             if backend=='engram':
-                host,asm=lower(src.read_text(),case,lab.host_lower)
+                host,asm=lower(parsed if 'entry' in manifest else src.read_text(),case,lab.host_lower)
                 if '"ame.' in host:
+                    # Lower tile helpers before mlir-opt parses anything: parsing
+                    # renumbers SSA values, which would erase the %group<N> names
+                    # that pin a helper's physical matrix registers.
+                    host,extra=ztt_lower.lower(host)
+                    asm+='\n'+extra
                     tmp=d/'mixed.mlir'
                     tmp.write_text(host)
                     run(mlir/'mlir-opt','--allow-unregistered-dialect',tmp,'-o',d/'mixed-parsed.mlir')
-                    host,extra=ztt_lower.lower((d/'mixed-parsed.mlir').read_text())
-                    asm+='\n'+extra
+                    host=(d/'mixed-parsed.mlir').read_text()
             elif backend=='ztt':
                 host,asm=ztt_lower.lower(parsed)
             elif backend=='native':
@@ -106,7 +140,13 @@ def evaluate(case, folder, report, data, backend):
             pipeline=manifest.get('pipeline',PIPELINE) if backend=='native' else PIPELINE
             input_mlir=d/'host.mlir' if backend=='native' else prepare_host(run,mlir,d/'host.mlir',d)
             run(optimizer,*plugins,*dialects,input_mlir,'--pass-pipeline=builtin.module('+pipeline+')','-o',d/'llvm.mlir')
-            run(translator,'--mlir-to-llvmir',d/'llvm.mlir','-o',d/'kernel.ll')
+            use_inliner = backend != 'native' and 'ame.inline' in parsed and 'llvm.always_inline' in host
+            ir = d/('before-inline.ll' if use_inliner else 'kernel.ll')
+            run(translator,'--mlir-to-llvmir',d/'llvm.mlir','-o',ir)
+            if use_inliner:
+                # llc -O2 runs code generation, so run the LLVM IR inliner first.
+                run(mlir/'opt','-passes=always-inline','-S',ir,'-o',d/'kernel.ll')
+                inline_instructions = ztt_lower.inline_mnemonics((d/'kernel.ll').read_text())
             target_flags=json.loads((data/'fixture.json').read_text()).get('llc_args',[]) if backend=='native' else []
             obj(d/'kernel.ll',d/'kernel.o',target_flags)
         driver=data/'driver.o'
@@ -117,7 +157,7 @@ def evaluate(case, folder, report, data, backend):
         if variant!='reference' and re.search(r'@tilelang_riscv_(f[48]|f32_to_f[48])', (d/'kernel.ll').read_text()):
             c_object(shared/'low_precision.c',d/'low_precision.o')
             inputs.append(d/'low_precision.o')
-        row['emitted_tile_instructions']=re.findall(r'# ([\w.]+)$',asm,re.M)
+        row['emitted_tile_instructions']=re.findall(r'# ([\w.]+)$',asm,re.M) + inline_instructions
         if asm.strip():
             row['tile_assembly']='tiles.s'
         elf=d/'kernel.elf'
@@ -129,7 +169,8 @@ def evaluate(case, folder, report, data, backend):
         for i in range(2):
             dst=d/str(i)
             dst.mkdir()
-            lab.simulate(gem5,cfg,CONFIG,elf,dst)
+            read_warnings = lab.simulate(gem5,cfg,CONFIG,elf,dst)
+            row.setdefault('bad_address_read_warnings_per_repeat', []).append(read_warnings)
             stats=(dst/'m5'/'stats.txt').read_text()
             counters=dict(re.findall(r'^system\.cpu\.commitStats0\.committedInstType::(Matrix(?:Mov|OP)?)\s+(\d+)',stats,re.M))
             if counters:
@@ -149,11 +190,7 @@ def evaluate(case, folder, report, data, backend):
                     expected=(refdir/(output['name']+'.torch')).read_bytes()
                     if len(actual)!=size or len(expected)!=size:
                         raise ValueError('output size mismatch: '+output['name'])
-                    if output.get('compare')=='bits' or output['dtype'].startswith(('int','uint')):
-                        width=lab.element_size(output['dtype'])
-                        mismatches=sum(actual[j:j+width]!=expected[j:j+width] for j in range(0,size,width))
-                    else:
-                        mismatches=lab.errors(lab.values(actual,output['dtype']),lab.values(expected,output['dtype']),output['atol'],output['rtol'])
+                    mismatches=lab.output_errors(actual,expected,output)
                     if i==0:
                         row.setdefault('output_checks',[]).append({
                             'seed':seed,'name':output['name'],'dtype':output['dtype'],'elements':math.prod(output['shape']),
@@ -284,6 +321,7 @@ def main():
             print(f"RUNTIME={med} cycles SPEEDUP={base/med:.6f}",file=sys.stderr)
     print(json.dumps(report,ensure_ascii=False))
     return int(report['status']=='failed')
+
 
 if __name__=='__main__':
     sys.exit(main())

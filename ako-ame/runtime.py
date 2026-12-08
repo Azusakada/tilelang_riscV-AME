@@ -32,25 +32,79 @@ def host_lower(text):
         fn.extend([f"    func.call @{target}({values}) : ({arity}) -> ()","    return","  }"])
         return "\n".join(fn)
     return re.sub(r"  func.func (?:private )?@(single|product)\((.*?)\) \{\n.*?\n  \}",lower,text,flags=re.S)
-FORMATS={'uint32':'I','int32':'i','int8':'b','uint8':'B','int16':'h','uint16':'H','int64':'q','uint64':'Q','float64':'d','float16':'e','float32':'f','bfloat16':'H'}
+
+
+FORMATS = {
+    'int8': 'b', 'uint8': 'B', 'int16': 'h', 'uint16': 'H', 'int32': 'i',
+    'uint32': 'I', 'int64': 'q', 'uint64': 'Q', 'bool': '?', 'float16': 'e',
+    'float32': 'f', 'float64': 'd', 'bfloat16': 'H', 'float8_e4m3fn': 'B',
+    'float8_e4m3fnuz': 'B', 'float8_e5m2': 'B', 'float4_e2m1fn': 'B',
+}
+
 
 def element_size(dtype):
-    return struct.calcsize('<'+FORMATS[dtype])
+    return struct.calcsize('<' + FORMATS[dtype])
 
-def values(raw,dtype):
-    if dtype!="bfloat16":return [v for v, in struct.iter_unpack("<"+FORMATS[dtype],raw)]
-    return [struct.unpack("<f",b"\x00\x00"+v)[0] for v, in struct.iter_unpack("<2s",raw)]
+
+def _e4m3(raw, bias, fnuz):
+    if (fnuz and raw == 0x80) or (not fnuz and (raw & 0x7f) == 0x7f):
+        return math.nan
+    exponent, mantissa = (raw >> 3) & 15, raw & 7
+    magnitude = math.ldexp(mantissa if exponent == 0 else 8 + mantissa,
+                           max(exponent, 1) - bias - 3)
+    return -magnitude if raw & 0x80 else magnitude
+
+
+# E5M2 has the binary16 sign, exponent and top two fraction bits.
+_BYTE_FLOATS = {
+    'float8_e4m3fn': tuple(_e4m3(b, 7, False) for b in range(256)),
+    'float8_e4m3fnuz': tuple(_e4m3(b, 8, True) for b in range(256)),
+    'float8_e5m2': tuple(struct.unpack('<e', bytes((0, b)))[0] for b in range(256)),
+    'float4_e2m1fn': tuple((-1 if b & 8 else 1) * (0., .5, 1., 1.5, 2., 3., 4., 6.)[b & 7]
+                           for b in range(256)),
+}
+
+
+def values(raw, dtype):
+    if dtype in _BYTE_FLOATS:
+        table = _BYTE_FLOATS[dtype]
+        return [table[b] for b in raw]
+    if dtype == 'bfloat16':
+        return [struct.unpack('<f', b'\x00\x00' + v)[0] for v, in struct.iter_unpack('<2s', raw)]
+    return [v for v, in struct.iter_unpack('<' + FORMATS[dtype], raw)]
+
 
 def rounded(f):return struct.unpack("<f",struct.pack("<f",f))[0]
 
-def errors(lhs,rhs,atol,rtol):
-    return sum(not math.isfinite(x) or not math.isfinite(y) or
-               abs(x-y)>atol+rtol*abs(y) for x,y in zip(lhs,rhs))
+
+def errors(lhs, rhs, atol, rtol, *, match_nonfinite=False):
+    bad = abs(len(lhs) - len(rhs))
+    for actual, expected in zip(lhs, rhs):
+        if math.isfinite(actual) and math.isfinite(expected):
+            bad += abs(actual - expected) > atol + rtol * abs(expected)
+        elif not (match_nonfinite and (actual == expected or
+                                       (math.isnan(actual) and math.isnan(expected)))):
+            bad += 1
+    return bad
+
+
+def output_errors(actual, expected, output):
+    """Count element mismatches in two size-checked guest/reference payloads."""
+    dtype = output['dtype']
+    if output.get('compare') == 'bits' or dtype == 'bool' or dtype.startswith(('int', 'uint')):
+        width = element_size(dtype)
+        return sum(actual[j:j+width] != expected[j:j+width] for j in range(0, len(actual), width))
+    return errors(values(actual, dtype), values(expected, dtype), output['atol'], output['rtol'],
+                  match_nonfinite=dtype in _BYTE_FLOATS)
+
+
 def simulate(gem5,config,cfg,elf,d,timeout=1200):
     # Filename lengths in the semihosted argv affect the guest stack address.
     # Give every variant equal-length guest arguments, independent of --out.
-    with tempfile.TemporaryDirectory(prefix="tl-ame-") as tmp:
-        stage = Path(tmp).resolve()
+    # /tmp matches the SG2044 argv lengths (32/30 bytes). Keep the /tmp
+    # spelling: resolving it on macOS adds /private to guest argv.
+    with tempfile.TemporaryDirectory(prefix="tl-ame-", dir="/tmp") as tmp:
+        stage = Path(tmp)
         image = stage/"program.elf"
         output = stage/"guest.bin"
         image.symlink_to(elf.resolve())
@@ -60,18 +114,26 @@ def simulate(gem5,config,cfg,elf,d,timeout=1200):
                 cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) as sim:
             watchdog = threading.Timer(timeout, sim.kill)
             watchdog.start()
+            read_warnings = 0
             try:
                 for line in sim.stdout:
                     log.write(line)
-                    if "badaddr_responder accessed" in line or log.tell() > 4_000_000:
+                    # MinorCPU can discard a speculative read after the bus reports it.
+                    if "badaddr_responder accessed by read to address " in line:
+                        read_warnings += 1
+                    elif "badaddr_responder accessed" in line:
                         sim.kill()
-                        raise ValueError("unexpected simulator memory access or excessive logging: "+line.strip())
+                        raise ValueError("unexpected simulator memory access: "+line.strip())
+                    if log.tell() > 4_000_000:
+                        sim.kill()
+                        raise ValueError("gem5 log exceeded 4 MB")
                 if sim.wait() != 0:
                     raise ValueError(f"gem5 exited with {sim.returncode}")
             finally:
                 watchdog.cancel()
         shutil.move(output, d/"guest.bin")
-def compiler_tools(llvm, common, env):
+        return read_warnings
+def compiler_tools(llvm, common, env, *, clang="clang"):
     def run(*cmd, **kwargs): return subprocess.run(cmd,check=True,env=env,**kwargs)
     flags=['--target=riscv64-unknown-elf','-march=rv64gc_zfh','-mabi=lp64d','-O2',
            '-ffreestanding','-mcmodel=medany','-ffp-contract=off','-fno-vectorize','-fno-slp-vectorize',
@@ -81,11 +143,11 @@ def compiler_tools(llvm, common, env):
             '-code-model=medium',*options,'-filetype=obj',src,'-o',obj)
     def c_object(src,obj,*more,backend=()):
         ir=obj.with_suffix('.ll')
-        run('clang',*flags,*more,'-S','-emit-llvm',src,'-o',ir)
+        run(clang,*flags,*more,'-S','-emit-llvm',src,'-o',ir)
         object_from_ir(ir,obj,backend)
     def assemble(src,obj):
         asm=obj.with_suffix('.pre.s')
-        run('clang','-E','-P','-x','assembler-with-cpp',src,'-o',asm)
+        run(clang,'-E','-P','-x','assembler-with-cpp',src,'-o',asm)
         run(llvm/'llvm-mc','-triple=riscv64-unknown-elf','-mattr=+m,+a,+f,+d,+c,+zfh',
             '-target-abi=lp64d','-filetype=obj',asm,'-o',obj)
     return run,object_from_ir,c_object,assemble

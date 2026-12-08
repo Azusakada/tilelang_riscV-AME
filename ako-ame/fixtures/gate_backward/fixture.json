@@ -1,0 +1,52 @@
+{
+  "kind": "backward",
+  "n": 2,
+  "variant": "hand",
+  "outputs": [
+    {
+      "name": "dx",
+      "shape": [
+        2,
+        4,
+        1024
+      ],
+      "dtype": "bfloat16",
+      "atol": 0.002,
+      "rtol": 0.02
+    },
+    {
+      "name": "dk",
+      "shape": [
+        2,
+        4,
+        1024
+      ],
+      "dtype": "bfloat16",
+      "atol": 0.002,
+      "rtol": 0.02
+    },
+    {
+      "name": "dv",
+      "shape": [
+        2,
+        1024
+      ],
+      "dtype": "bfloat16",
+      "atol": 0.002,
+      "rtol": 0.02
+    },
+    {
+      "name": "dw_by_block",
+      "shape": [
+        2,
+        4,
+        1024
+      ],
+      "dtype": "float32",
+      "atol": 0.002,
+      "rtol": 0.02
+    }
+  ],
+  "source": "baseline.mlir",
+  "backend": "engram"
+}

@@ -1,0 +1,247 @@
+Gate 前向的 TileLang 编译器前端补丁与验证记录
+2026 年 12 月
+
+12 月 29 日，Patch18 模拟器。原始前端版本为 23984e73683976e956a75339c8a0ee0881e18d0f。下列对照全部使用补齐栈页表后的同一启动程序。没有改动算子源码。补丁由主开发会话手工试验，未合入。
+
+在默认开发输入上，原始前端为 3,445,974 周期。省去重复清零后为 1,840,514 周期，再调整浮点转换后为 475,233 周期，改为边算边求和后为 176,436 周期。三步合计加速 19.53×。
+
+最终版通过开发输入、改变符号与数值、随机输入和同一随机输入改变代码位置共 4 组数值校验。只有开发输入做了原始前端对照。
+
+--- a/src/target/codegen_riscv.cc
++++ b/src/target/codegen_riscv.cc
+@@ -28,6 +28,7 @@
+ #include <mlir/Dialect/Vector/IR/VectorOps.h>
+ #include <mlir/IR/AffineMap.h>
+ #include <mlir/IR/Builders.h>
++#include <mlir/IR/IRMapping.h>
+ #include <mlir/IR/BuiltinOps.h>
+ #include <mlir/IR/BuiltinTypes.h>
+ #include <mlir/IR/DialectRegistry.h>
+@@ -6338,6 +6339,44 @@
+ 
+     if (mlir::isa<mlir::FloatType>(source_type) &&
+         mlir::isa<mlir::FloatType>(target_type)) {
++      // Scalar conversions in parallel loops on the non-native BF16 target.
++      // Leave structured linalg bodies and vector casts available to Buddy.
++      if (mlir::isa<mlir::scf::ParallelOp>(
++              builder_.getInsertionBlock()->getParentOp())) {
++        using namespace mlir::arith;
++        auto i32 = builder_.getI32Type();
++        auto i16 = builder_.getIntegerType(16);
++        auto imm = [&](int64_t n) { return ConstantIntLike(n, i32); };
++        if (source_type.isBF16() && target_type.isF32()) {
++          // BF16 holds the upper half of an IEEE binary32 bit pattern.
++          auto raw = builder_.create<BitcastOp>(loc_, i16, value);
++          auto bits = builder_.create<ExtUIOp>(loc_, i32, raw);
++          auto high = builder_.create<ShLIOp>(loc_, bits, imm(16));
++          return builder_.create<BitcastOp>(loc_, target_type, high);
++        }
++        if (source_type.isF32() && target_type.isBF16()) {
++          // Round to nearest, ties to even. All additions wrap modulo 2^32.
++          auto bits = builder_.create<BitcastOp>(loc_, i32, value);
++          auto high = builder_.create<ShRUIOp>(loc_, bits, imm(16));
++          auto lsb = builder_.create<AndIOp>(loc_, high, imm(1));
++          auto bias = builder_.create<AddIOp>(loc_, lsb, imm(0x7fff));
++          auto sum = builder_.create<AddIOp>(loc_, bits, bias);
++          auto rounded = builder_.create<ShRUIOp>(loc_, sum, imm(16));
++          // Preserve the sign and high payload bits. Like the linked
++          // __truncsfbf2, keep already exact encodings, quiet inexact NaNs.
++          auto mag = builder_.create<AndIOp>(loc_, bits, imm(0x7fffffff));
++          auto nan = builder_.create<CmpIOp>(
++              loc_, CmpIPredicate::ugt, mag, imm(0x7f800000));
++          auto low = builder_.create<AndIOp>(loc_, bits, imm(0xffff));
++          auto lost = builder_.create<CmpIOp>(
++              loc_, CmpIPredicate::ne, low, imm(0));
++          auto quiet = builder_.create<OrIOp>(loc_, high, imm(0x40));
++          auto fix = builder_.create<AndIOp>(loc_, nan, lost);
++          auto result = builder_.create<SelectOp>(loc_, fix, quiet, rounded);
++          auto small = builder_.create<TruncIOp>(loc_, i16, result);
++          return builder_.create<BitcastOp>(loc_, target_type, small);
++        }
++      }
+       unsigned source_width =
+           mlir::cast<mlir::FloatType>(source_type).getWidth();
+       unsigned target_width =
+@@ -7824,7 +7863,56 @@
+     return CreateScratchAlloca(memref_type, dynamic_sizes);
+   }
+ 
+-  mlir::Value CreateAlloca(const tir::Buffer &buffer) {
++  // Drop the implicit CPU scratch clear only when a straight-line prefix
++  // proves the first use writes every element of this private fragment.
++  bool FirstUseOverwritesFragment(const tir::BlockNode *block,
++                                  const tir::Buffer &buffer) const {
++    if (buffer.scope() != "local.fragment" || buffer->shape.size() != 1 ||
++        buffer->dtype.lanes() != 1 || !HasCompactRowMajorLayout(buffer) ||
++        !tir::is_zero(buffer->elem_offset) || block->init.defined() ||
++        !block->match_buffers.empty() || InNonUnitLogicalThreadRegion()) {
++      return false;
++    }
++    const auto *size = buffer->shape[0].as<IntImmNode>();
++    const auto *seq = block->body.as<tir::SeqStmtNode>();
++    if (!seq || !size || size->value <= 0) {
++      return false;
++    }
++    for (const tir::Stmt &stmt : seq->seq) {
++      const auto *loop = stmt.as<tir::ForNode>();
++      if (!loop || loop->kind != tir::ForKind::kParallel ||
++          !tir::is_zero(loop->min) ||
++          (loop->step.defined() && !tir::is_one(loop->step.value()))) {
++        return false;
++      }
++      const auto *extent = loop->extent.as<IntImmNode>();
++      const auto *store = loop->body.as<tir::BufferStoreNode>();
++      if (!extent || !store || store->predicate.defined() ||
++          store->indices.size() != 1 ||
++          !store->indices[0].same_as(loop->loop_var)) {
++        return false;
++      }
++      // Reject opaque calls, pointer escapes, and reads through aliases,
++      // including a read-modify-write in the first store itself.
++      bool unsafe = false;
++      tir::PostOrderVisit(store->value, [&](const ObjectRef &node) {
++        const auto *load = node.as<tir::BufferLoadNode>();
++        unsafe |= node.as<tir::CallNode>() != nullptr ||
++                  node.get() == buffer->data.get() ||
++                  (load && SameBuffer(load->buffer, buffer));
++      });
++      if (unsafe) {
++        return false;
++      }
++      if (SameBuffer(store->buffer, buffer)) {
++        return store->buffer.same_as(buffer) && extent->value == size->value;
++      }
++    }
++    return false;
++  }
++
++  mlir::Value CreateAlloca(const tir::Buffer &buffer,
++                           bool fully_overwritten = false) {
+     mlir::MemRefType memref_type = LowerBufferMemRefType(buffer);
+     llvm::SmallVector<mlir::Value, 4> dynamic_sizes =
+         LowerDynamicSizes(buffer->shape);
+@@ -7832,7 +7920,10 @@
+         LowerDynamicLayoutSymbols(buffer);
+     mlir::Value alloc =
+         CreateScratchAlloca(memref_type, dynamic_sizes, symbol_operands);
+-    if (tl::IsSharedBuffer(buffer) || buffer.scope() == "local.fragment") {
++    if (fully_overwritten)
++      covered_fragments_.insert(alloc.getAsOpaquePointer());
++    if (tl::IsSharedBuffer(buffer) ||
++        (buffer.scope() == "local.fragment" && !fully_overwritten)) {
+       // Give CPU scratch storage deterministic contents. Partially populated
+       // tiles may still participate in a full GEMM with masked accumulators;
+       // stale stack NaNs would otherwise contaminate reductions even when the
+@@ -8347,6 +8438,68 @@
+       ++output_dim;
+     }
+     ICHECK_EQ(output_dim, output.lane_counts.size());
++  }
++
++  // Filled by the first-write proof. Only a fresh, private 1-D allocation is
++  // eligible. Retain its stores until all possible later uses are visible.
++  std::unordered_set<const void *> covered_fragments_;
++  std::vector<mlir::memref::StoreOp> folded_stores_;
++
++  mlir::Value TryFoldOrderedSum(const tir::BufferLoadNode *input,
++                                size_t lanes, DataType dtype) {
++    if (input->indices.size() != 1 || !dtype.is_float() || dtype.bits() != 32 ||
++        input->buffer->dtype != dtype || input->buffer.scope() != "local.fragment" ||
++        ResolvePackedScalarViewBinding(input->buffer)) {
++      return {};
++    }
++    auto *ramp = ResolveRampExpr(input->indices[0]);
++    if (!ramp || !tir::is_zero(ramp->base) || !tir::is_one(ramp->stride)) {
++      return {};
++    }
++    auto mem = LookupBufferValue(input->buffer);
++    auto type = mlir::dyn_cast<mlir::MemRefType>(mem.getType());
++    if (!covered_fragments_.count(mem.getAsOpaquePointer()) ||
++        !mem.getDefiningOp<mlir::memref::AllocaOp>() || !mem.hasOneUse() ||
++        !type || type.getRank() != 1 || type.getDimSize(0) != int64_t(lanes)) {
++      return {};
++    }
++    auto store = mlir::dyn_cast<mlir::memref::StoreOp>(*mem.getUsers().begin());
++    if (!store) return {};
++    auto par = mlir::dyn_cast<mlir::scf::ParallelOp>(store->getParentOp());
++    if (!par || par->getBlock() != builder_.getInsertionBlock() ||
++        par.getNumLoops() != 1 || par->getNumResults() != 0 ||
++        store.getIndices().size() != 1 ||
++        store.getIndices()[0] != par.getInductionVars()[0]) {
++      return {};
++    }
++    for (auto &op : par.getBody()->without_terminator()) {
++      if (&op != store.getOperation() && !mlir::isa<mlir::memref::LoadOp>(op) &&
++          op.getName().getDialectNamespace() != "arith") return {};
++    }
++    // Keep all reads at the producer site, with a left-to-right FP32 sum.
++    // Only the final scalar becomes visible at the original reduction site.
++    mlir::OpBuilder::InsertionGuard guard(builder_);
++    builder_.setInsertionPoint(par);
++    auto zero = CreateZeroValue(dtype);
++    auto sum = builder_.create<mlir::scf::ForOp>(
++        loc_, par.getLowerBound()[0], par.getUpperBound()[0], par.getStep()[0],
++        mlir::ValueRange{zero},
++        [&](mlir::OpBuilder &b, mlir::Location loc, mlir::Value iv,
++            mlir::ValueRange acc) {
++          mlir::IRMapping map;
++          map.map(par.getInductionVars()[0], iv);
++          for (auto &op : par.getBody()->without_terminator()) {
++            auto *copy = b.clone(op, map);
++            if (&op == store.getOperation())
++              folded_stores_.push_back(mlir::cast<mlir::memref::StoreOp>(copy));
++          }
++          auto term = map.lookupOrDefault(store.getValue());
++          mlir::Value next = b.create<mlir::arith::AddFOp>(loc, acc[0], term);
++          b.create<mlir::scf::YieldOp>(loc, next);
++        });
++    par.erase();
++    covered_fragments_.erase(mem.getAsOpaquePointer());
++    return sum.getResult(0);
+   }
+ 
+   void LowerTileReduce(const tir::CallNode *op) {
+@@ -8421,6 +8574,13 @@
+               BuildTileReduceOutputIndices(output, input.lane_counts.size(),
+                                            reduce_dim, output_coords,
+                                            output_keeps_reduced_dim);
++          if (clear && kind_name == "sum" && input.lane_counts.size() == 1) {
++            if (auto sum = TryFoldOrderedSum(input_load, reduce_lanes, result_dtype)) {
++              StoreScalarTileReduceValue(output.buffer, output_indices, sum,
++                                         result_dtype);
++              return;
++            }
++          }
+           mlir::Value acc;
+           size_t start_lane = 0;
+           if (clear && TileReductionCanUseZeroIdentity(kind)) {
+@@ -10470,8 +10630,19 @@
+         }
+       }
+ 
++      covered_fragments_.clear();
++      folded_stores_.clear();
+       VisitStmt(func->body);
+       builder_.create<mlir::func::ReturnOp>(loc_);
++      for (auto store : folded_stores_) {
++        auto mem = store.getMemRef();
++        if (mem.hasOneUse()) {
++          store.erase();
++          mem.getDefiningOp()->erase();
++        }
++      }
++      folded_stores_.clear();
++      covered_fragments_.clear();
+     }
+   }
+ 
+@@ -12399,7 +12570,8 @@
+         continue;
+       }
+       ValidateAllocaBufferLayout(buffer);
+-      mlir::Value alloc = CreateAlloca(buffer);
++      mlir::Value alloc =
++          CreateAlloca(buffer, FirstUseOverwritesFragment(op, buffer));
+       if (std::optional<PrimExpr> init = LookupLocalVarInitFromAnnotations(
+               op->annotations, buffer->data)) {
+         InitializeAllocaFromExpr(alloc, buffer->shape, buffer->dtype,
